@@ -29,6 +29,18 @@
       color: rgba(255, 255, 255, 0.9);
     }
     .teacher-btn-dimmed:hover { opacity: 0.85; }
+    .deadline-track {
+      height: 12px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+    .deadline-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.45s ease, background 0.45s ease;
+    }
     @media print { .no-print { display: none !important; } body { background: #fff !important; } }
   </style>
 </head>
@@ -64,10 +76,26 @@
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="studentView" class="fade-in space-y-5 min-w-0">
+      <!-- External / Pre-login Card -->
       <div id="studentLoginCard" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-5 min-w-0">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
           <p class="text-slate-500 text-xs sm:text-sm mt-1">أدخل رقم الهوية الوطنية ثم الرمز السري (PIN) أو آخر 4 أرقام من رقم الجوال المسجل.</p>
+        </div>
+
+        <!-- External Deadline Progress Bar -->
+        <div id="externalDeadlineBarBox" class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-slate-800 truncate" id="extDeadlineTitle">مدة تسليم الواجبات والبحوث</span>
+            <span class="font-extrabold shrink-0" id="extDeadlinePct">100%</span>
+          </div>
+          <div class="deadline-track">
+            <div id="extDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span id="extDeadlineRemaining">جاري الحساب...</span>
+            <span id="extDeadlineDate"></span>
+          </div>
         </div>
 
         <div class="space-y-4">
@@ -84,29 +112,42 @@
         </div>
       </div>
 
+      <!-- Authenticated Student Workspace -->
       <div id="studentWorkspace" class="hidden space-y-5 min-w-0">
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
             <div class="min-w-0">
               <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900 break-words">مرحباً، <span id="stuWelcomeName"></span></h2>
-              <p class="text-slate-500 text-xs sm:text-sm">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • التسليمات محفوظة بخصوصية تامة لدى المعلم</p>
+              <p class="text-slate-500 text-xs sm:text-sm">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
             </div>
             <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold shrink-0">خروج</button>
           </div>
 
-          <!-- Pending Alert (auto-hides when all done) -->
           <div id="studentPendingAlert" class="hidden mb-4 rounded-2xl p-4 border text-sm"></div>
 
-          <!-- Assignments Status Cards (Light Green = Submitted, Light Red = Not Submitted) -->
           <div class="mb-5">
             <div class="text-xs font-extrabold text-slate-600 mb-2">حالة الواجبات والبحوث الخاصة بك (انقر لاختيار التكليف):</div>
             <div id="studentAssignmentStatusGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
 
-          <div class="max-w-md mb-4">
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">اختر الواجب / البحث</label>
-            <select id="stuAssignmentSelect" onchange="renderDeadlineHint()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
-            <p id="stuDeadlineHint" class="text-xs text-slate-500 mt-1.5"></p>
+          <div class="max-w-xl mb-4 space-y-2">
+            <label class="block text-sm font-bold text-slate-700">اختر الواجب / البحث</label>
+            <select id="stuAssignmentSelect" onchange="renderDeadlineHint(); renderAllDeadlineBars();" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+
+            <!-- Internal Student Deadline Progress Bar -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-slate-800 truncate" id="stuDeadlineTitle">مدة التسليم المتبقية</span>
+                <span class="font-extrabold shrink-0" id="stuDeadlinePct">100%</span>
+              </div>
+              <div class="deadline-track">
+                <div id="stuDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span id="stuDeadlineRemaining">جاري الحساب...</span>
+                <span id="stuDeadlineHint"></span>
+              </div>
+            </div>
           </div>
 
           <div id="dropZone" onclick="document.getElementById('fileInput').click()" class="border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition">
@@ -169,6 +210,21 @@
         </div>
       </div>
 
+      <!-- Admin Deadline Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="font-extrabold text-slate-800 truncate" id="adminDeadlineTitle">مؤشر مدة تسليم التكليف المحدد</span>
+          <span class="font-extrabold shrink-0" id="adminDeadlinePct">100%</span>
+        </div>
+        <div class="deadline-track">
+          <div id="adminDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span id="adminDeadlineRemaining">جاري الحساب...</span>
+          <span id="adminDeadlineDate"></span>
+        </div>
+      </div>
+
       <div class="flex flex-wrap gap-2 no-print">
         <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">إحصائيات الإنجاز والتأخر</button>
         <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">التسليمات والملفات</button>
@@ -182,7 +238,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
           <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
             <select id="trackerSection" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
-            <select id="trackerAssignment" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
+            <select id="trackerAssignment" onchange="renderTracker(); renderAllDeadlineBars();" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
             <select id="trackerStatus" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50">
               <option value="all">الكل (منجز ومتأخر)</option>
               <option value="done">المنجزون فقط</option>
@@ -335,6 +391,10 @@
       <div id="tab-settings" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
         <h3 class="font-extrabold text-emerald-900 text-lg">إعدادات الربط السحابي (Firebase + Google Drive)</h3>
         <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">العام الدراسي (لفصل مجلدات Drive تلقائياً)</label>
+          <input id="academicYearInput" type="text" placeholder="1448هـ-2026-2027" class="w-full sm:w-64 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
           <label class="block text-sm font-bold text-slate-700 mb-1">رابط Google Apps Script Web App URL</label>
           <input id="driveUrlInput" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left" dir="ltr" />
         </div>
@@ -343,6 +403,28 @@
           <input id="adminPinInput" type="text" class="w-full sm:w-48 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
         <button onclick="saveCloudSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800">حفظ الإعدادات في Firebase</button>
+
+        <hr class="border-slate-200 my-6" />
+
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 sm:p-5 space-y-3">
+          <div>
+            <h4 class="font-extrabold text-rose-900 text-base">🧹 تصفير البيانات وإعادة الاستخدام لدفعة جديدة</h4>
+            <p class="text-xs sm:text-sm text-rose-800/90 mt-1">
+              يُنصح بتصدير ملفات CSV للأرشيف أولاً. تبقى إعدادات الربط (<code>portal/settings</code>) محفوظة دائماً.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="resetSubmissionsDoubleConfirm()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition">
+              مسح التسليمات والإحصائيات فقط
+            </button>
+            <button type="button" onclick="resetForNewCohortDoubleConfirm(false)" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold transition">
+              تصفير الطلاب والتسليمات (إبقاء الواجبات)
+            </button>
+            <button type="button" onclick="resetForNewCohortDoubleConfirm(true)" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-950 text-white text-xs sm:text-sm font-bold transition">
+              تصفير شامل لدفعة جديدة (حذف الواجبات أيضاً)
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -446,15 +528,22 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
+    function getDefaultAcademicYear() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      return m >= 8 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
+    }
+
     let state = {
       sections: { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" },
       assignments: {
-        asn1: { title: "الواجب الأول", deadline: 0 },
-        asn2: { title: "البحث الفصلي", deadline: 0 }
+        asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0 },
+        asn2: { title: "البحث الفصلي", createdAt: Date.now(), deadline: 0 }
       },
       students: {},
       submissions: {},
-      settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234" }
+      settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: getDefaultAcademicYear() }
     };
 
     let activeStudent = null;
@@ -467,9 +556,14 @@
 
     function normalizeAssignmentsMap(raw) {
       const out = {};
+      const now = Date.now();
       Object.entries(raw || {}).forEach(([k, v]) => {
-        if (typeof v === "string") out[k] = { title: v, deadline: 0 };
-        else if (v && typeof v === "object") out[k] = { title: v.title || k, deadline: Number(v.deadline || 0) };
+        if (typeof v === "string") out[k] = { title: v, createdAt: now, deadline: 0 };
+        else if (v && typeof v === "object") {
+          const dl = Number(v.deadline || 0);
+          const created = Number(v.createdAt || (dl ? dl - 7 * 86400000 : now));
+          out[k] = { title: v.title || k, createdAt: created, deadline: dl };
+        }
       });
       return out;
     }
@@ -480,6 +574,109 @@
       const pad = n => String(n).padStart(2, "0");
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return "انتهى وقت التسليم";
+      const totalMins = Math.floor(ms / 60000);
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      if (days > 0) return `متبقي ${days} يوم و ${hours} ساعة`;
+      if (hours > 0) return `متبقي ${hours} ساعة و ${mins} دقيقة`;
+      return `متبقي ${mins} دقيقة`;
+    }
+
+    function getDeadlineColor(ratio) {
+      if (ratio >= 0.78) return { bar: "linear-gradient(90deg, #4ade80, #16a34a)", text: "#15803d" };
+      if (ratio >= 0.55) return { bar: "linear-gradient(90deg, #86efac, #22c55e)", text: "#16a34a" };
+      if (ratio >= 0.35) return { bar: "linear-gradient(90deg, #fde047, #f59e0b)", text: "#b45309" };
+      if (ratio >= 0.18) return { bar: "linear-gradient(90deg, #fca5a5, #ef4444)", text: "#dc2626" };
+      return { bar: "linear-gradient(90deg, #ef4444, #991b1b)", text: "#991b1b" };
+    }
+
+    function computeDeadlineMetrics(item) {
+      if (!item || !item.deadline) {
+        return { hasDeadline: false, pct: 100, remainingText: "مفتوح — بدون موعد نهائي", dateText: "" };
+      }
+      const now = Date.now();
+      const dl = Number(item.deadline);
+      const created = Number(item.createdAt || (dl - 7 * 86400000));
+      const totalSpan = Math.max(dl - created, 3600000);
+      const rem = dl - now;
+      const ratio = rem <= 0 ? 0 : Math.min(1, Math.max(0, rem / totalSpan));
+      return {
+        hasDeadline: true,
+        pct: Math.round(ratio * 100),
+        ratio,
+        remainingText: formatRemaining(rem),
+        dateText: "الموعد: " + new Date(dl).toLocaleString("ar-SA")
+      };
+    }
+
+    function paintDeadlineBar(ids, item) {
+      const fillEl = document.getElementById(ids.fill);
+      const pctEl = document.getElementById(ids.pct);
+      const remEl = document.getElementById(ids.rem);
+      const titleEl = document.getElementById(ids.title);
+      const dateEl = document.getElementById(ids.date);
+      if (!fillEl || !pctEl || !remEl) return;
+
+      const m = computeDeadlineMetrics(item);
+      if (titleEl) titleEl.textContent = item ? `مدة التسليم: ${item.title}` : "مدة تسليم الواجبات والبحوث";
+      if (dateEl) dateEl.textContent = m.dateText;
+      remEl.textContent = m.remainingText;
+
+      if (!m.hasDeadline) {
+        fillEl.style.width = "100%";
+        fillEl.style.background = "#94a3b8";
+        pctEl.textContent = "مفتوح";
+        pctEl.style.color = "#475569";
+        return;
+      }
+
+      const c = getDeadlineColor(m.ratio);
+      fillEl.style.width = `${m.pct}%`;
+      fillEl.style.background = c.bar;
+      pctEl.textContent = `${m.pct}%`;
+      pctEl.style.color = c.text;
+    }
+
+    function pickNearestAssignment() {
+      const now = Date.now();
+      const entries = Object.entries(state.assignments || {});
+      const upcoming = entries
+        .filter(([, a]) => Number(a.deadline || 0) > now)
+        .sort((a, b) => Number(a.deadline) - Number(b.deadline));
+      if (upcoming.length) return upcoming[0][1];
+      const withDeadline = entries
+        .filter(([, a]) => Number(a.deadline || 0) > 0)
+        .sort((a, b) => Number(b.deadline) - Number(a.deadline));
+      if (withDeadline.length) return withDeadline[0][1];
+      return entries[0] ? entries[0][1] : null;
+    }
+
+    function renderAllDeadlineBars() {
+      paintDeadlineBar(
+        { fill: "extDeadlineFill", pct: "extDeadlinePct", rem: "extDeadlineRemaining", title: "extDeadlineTitle", date: "extDeadlineDate" },
+        pickNearestAssignment()
+      );
+
+      const stuSel = document.getElementById("stuAssignmentSelect");
+      const stuItem = (stuSel && state.assignments[stuSel.value]) || pickNearestAssignment();
+      paintDeadlineBar(
+        { fill: "stuDeadlineFill", pct: "stuDeadlinePct", rem: "stuDeadlineRemaining", title: "stuDeadlineTitle", date: null },
+        stuItem
+      );
+
+      const trSel = document.getElementById("trackerAssignment");
+      const adminItem = (trSel && trSel.value && state.assignments[trSel.value]) || pickNearestAssignment();
+      paintDeadlineBar(
+        { fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" },
+        adminItem
+      );
+    }
+
+    setInterval(renderAllDeadlineBars, 30000);
 
     async function sha256Hex(text) {
       const enc = new TextEncoder().encode(String(text || "").trim());
@@ -502,10 +699,10 @@
       const data = snap.val();
       if (!data) { db.ref("portal").set(state); return; }
       state.sections = data.sections || { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" };
-      state.assignments = data.assignments ? normalizeAssignmentsMap(data.assignments) : { asn1: { title: "الواجب الأول", deadline: 0 } };
+      state.assignments = data.assignments ? normalizeAssignmentsMap(data.assignments) : { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0 } };
       state.students = data.students || {};
       state.submissions = data.submissions || {};
-      state.settings = Object.assign({ driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234" }, data.settings || {});
+      state.settings = Object.assign({ driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: getDefaultAcademicYear() }, data.settings || {});
       refreshAllUI();
     });
 
@@ -515,6 +712,7 @@
       renderStudentAssignmentStatusGrid();
       renderStudentPendingAlert();
       renderDeadlineHint();
+      renderAllDeadlineBars();
       renderStudentHistory();
       renderTeacherStats();
       renderTracker();
@@ -523,6 +721,9 @@
       renderManageLists();
       document.getElementById("driveUrlInput").value = state.settings.driveUrl || DEFAULT_DRIVE_URL;
       document.getElementById("adminPinInput").value = state.settings.adminPin || "1234";
+      document.getElementById("academicYearInput").value = state.settings.academicYear || getDefaultAcademicYear();
+      const yrLbl = document.getElementById("stuAcademicYearLabel");
+      if (yrLbl) yrLbl.textContent = state.settings.academicYear || getDefaultAcademicYear();
     }
 
     function switchView(view) {
@@ -539,6 +740,7 @@
         btnT.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow";
         btnS.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/50 text-white border border-white/25";
       }
+      renderAllDeadlineBars();
     }
 
     function openTeacherLogin() {
@@ -595,9 +797,11 @@
       document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = found.name;
       document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
+      document.getElementById("stuAcademicYearLabel").textContent = state.settings.academicYear || getDefaultAcademicYear();
       renderStudentAssignmentStatusGrid();
       renderStudentPendingAlert();
       renderDeadlineHint();
+      renderAllDeadlineBars();
       renderStudentHistory();
     }
 
@@ -607,6 +811,7 @@
       document.getElementById("stuLoginSecret").value = "";
       document.getElementById("studentWorkspace").classList.add("hidden");
       document.getElementById("studentLoginCard").classList.remove("hidden");
+      renderAllDeadlineBars();
     }
 
     function populateSectionSelects() {
@@ -638,6 +843,7 @@
       if (sel && [...sel.options].some(o => o.value === asnId)) {
         sel.value = asnId;
         renderDeadlineHint();
+        renderAllDeadlineBars();
         sel.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
@@ -648,12 +854,12 @@
       if (!sel || !hint) return;
       const asn = state.assignments[sel.value];
       if (!asn || !asn.deadline) {
-        hint.textContent = "الموعد النهائي: مفتوح (لم يحدد المعلم موعداً نهائياً بعد).";
+        hint.textContent = "الموعد النهائي: مفتوح";
         return;
       }
       const overdue = Date.now() > Number(asn.deadline);
-      hint.className = `text-xs mt-1.5 font-bold ${overdue ? "text-rose-600" : "text-slate-600"}`;
-      hint.textContent = `الموعد النهائي: ${new Date(Number(asn.deadline)).toLocaleString("ar-SA")} ${overdue ? "(انتهى الموعد)" : ""}`;
+      hint.className = `text-[11px] font-bold ${overdue ? "text-rose-600" : "text-slate-600"}`;
+      hint.textContent = `الموعد: ${new Date(Number(asn.deadline)).toLocaleString("ar-SA")}`;
     }
 
     function renderStudentAssignmentStatusGrid() {
@@ -669,12 +875,8 @@
       grid.innerHTML = entries.map(([id, item]) => {
         const isDone = submittedIds.has(id);
         const isOverdue = !isDone && item.deadline && Date.now() > Number(item.deadline);
-        const boxClass = isDone
-          ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-          : "bg-rose-50 border-rose-200 text-rose-950";
-        const badgeClass = isDone
-          ? "bg-emerald-100 text-emerald-800"
-          : "bg-rose-100 text-rose-800";
+        const boxClass = isDone ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-rose-50 border-rose-200 text-rose-950";
+        const badgeClass = isDone ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800";
         const label = isDone ? "تم التسليم" : (isOverdue ? "لم يُسلّم (متأخر)" : "لم يُسلّم");
         return `
           <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="text-right p-3 rounded-2xl border ${boxClass} hover:brightness-95 transition flex flex-col gap-1">
@@ -697,11 +899,7 @@
           .map(s => s.assignmentId)
       );
       const pending = Object.entries(state.assignments || {}).filter(([id]) => !submittedIds.has(id));
-      if (!pending.length) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
-        return;
-      }
+      if (!pending.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
       box.className = "mb-4 rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 text-sm space-y-2";
       box.innerHTML = `
         <div class="font-extrabold flex items-center gap-1.5">
@@ -760,6 +958,7 @@
       const secName = state.sections[activeStudent.sectionId] || activeStudent.sectionId;
       const asnObj = state.assignments[asnId] || { title: asnId, deadline: 0 };
       const asnName = asnObj.title;
+      const academicYear = state.settings.academicYear || getDefaultAcademicYear();
       const isLateSubmission = asnObj.deadline ? Date.now() > Number(asnObj.deadline) : false;
       const driveUrl = state.settings.driveUrl || DEFAULT_DRIVE_URL;
 
@@ -777,6 +976,7 @@
         const res = await fetch(driveUrl, {
           method: "POST",
           body: JSON.stringify({
+            academicYear,
             section: secName,
             studentFolder: `${activeStudent.name} (${activeStudent.nationalId})`,
             studentName: activeStudent.name,
@@ -790,6 +990,7 @@
 
         bar.style.width = "90%"; pct.textContent = "90%"; txt.textContent = "جاري حفظ السجل...";
         const newSub = {
+          academicYear,
           sectionId: activeStudent.sectionId, sectionName: secName,
           studentId: activeStudent.id, studentName: activeStudent.name,
           assignmentId: asnId, assignmentName: asnName,
@@ -850,7 +1051,6 @@
       const fSec = document.getElementById("trackerSection").value;
       const fAsn = document.getElementById("trackerAssignment").value;
       const fStatus = document.getElementById("trackerStatus").value;
-
       const allSubs = Object.values(state.submissions).filter(s => !fAsn || s.assignmentId === fAsn);
       const secEntries = Object.entries(state.sections).filter(([k]) => !fSec || k === fSec);
 
@@ -879,8 +1079,7 @@
           const done = stuSubs.length > 0;
           const lastSub = stuSubs[0];
           rows.push({
-            name: stu.name, sectionName: secName, done,
-            count: stuSubs.length,
+            name: stu.name, sectionName: secName, done, count: stuSubs.length,
             lastTime: lastSub ? new Date(lastSub.timestamp).toLocaleString("ar-SA") : "—",
             score: lastSub?.score || "—"
           });
@@ -943,10 +1142,8 @@
       const stuEntries = Object.entries(state.students[secId] || {}).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"));
       const asnEntries = Object.entries(state.assignments || {});
       if (!stuEntries.length) return alert("لا يوجد طلاب في الشعبة المحددة.");
-
       const header = ["الشعبة", "الطالب", ...asnEntries.map(([, a]) => a.title)];
       const lines = [header.map(h => `"${String(h).replace(/"/g, '""')}"`).join(",")];
-
       stuEntries.forEach(([stuId, stu]) => {
         const row = [secName, stu.name];
         asnEntries.forEach(([asnId]) => {
@@ -955,7 +1152,6 @@
         });
         lines.push(row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
       });
-
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `كشف_الشعبة_${secName}.csv`; a.click();
     }
@@ -1288,7 +1484,7 @@
       if (!title) return;
       const dlVal = document.getElementById("newAssignmentDeadline").value;
       const deadline = dlVal ? new Date(dlVal).getTime() : 0;
-      db.ref("portal/assignments").push({ title, deadline });
+      db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline });
       document.getElementById("newAssignmentTitle").value = "";
       document.getElementById("newAssignmentDeadline").value = "";
     }
@@ -1299,20 +1495,67 @@
     }
     function setAssignmentDeadline(k, isoVal) {
       const ts = isoVal ? new Date(isoVal).getTime() : 0;
-      db.ref(`portal/assignments/${k}/deadline`).set(ts);
+      const current = state.assignments[k] || {};
+      const createdAt = current.createdAt || Date.now();
+      db.ref(`portal/assignments/${k}`).update({ deadline: ts, createdAt });
     }
     function shiftAssignmentDeadline(k, hours) {
-      const base = Number((state.assignments[k] && state.assignments[k].deadline) || Date.now());
+      const current = state.assignments[k] || {};
+      const base = Number(current.deadline || Date.now());
       const next = base + hours * 3600 * 1000;
-      db.ref(`portal/assignments/${k}/deadline`).set(next);
+      const createdAt = current.createdAt || Date.now();
+      db.ref(`portal/assignments/${k}`).update({ deadline: next, createdAt });
     }
 
     function saveCloudSettings() {
+      const yr = document.getElementById("academicYearInput").value.trim() || getDefaultAcademicYear();
       db.ref("portal/settings").set({
         driveUrl: document.getElementById("driveUrlInput").value.trim() || DEFAULT_DRIVE_URL,
-        adminPin: document.getElementById("adminPinInput").value.trim() || "1234"
+        adminPin: document.getElementById("adminPinInput").value.trim() || "1234",
+        academicYear: yr
       });
       alert("✅ تم حفظ الإعدادات بنجاح!");
+    }
+
+    async function confirmPhraseStep(firstMessage, requiredWord) {
+      if (!confirm(firstMessage)) return false;
+      const typed = prompt(`للتأكيد النهائي، اكتب كلمة (${requiredWord}) بالضبط:`);
+      if ((typed || "").trim() !== requiredWord) {
+        alert("تم إلغاء التصفير؛ لم تتطابق كلمة التأكيد.");
+        return false;
+      }
+      return true;
+    }
+
+    async function resetSubmissionsDoubleConfirm() {
+      const ok = await confirmPhraseStep(
+        "الخطوة 1 من 2: سيتم حذف جميع التسليمات والإحصائيات والدرجات الحالية نهائياً. هل صدّرت نسخة CSV للأرشيف؟",
+        "تصفير"
+      );
+      if (!ok) return;
+      await db.ref("portal/submissions").remove();
+      state.submissions = {};
+      refreshAllUI();
+      alert("✅ تم مسح التسليمات والإحصائيات بنجاح.");
+    }
+
+    async function resetForNewCohortDoubleConfirm(includeAssignments) {
+      const scopeText = includeAssignments
+        ? "الطلاب والتسليمات والواجبات (مع الإبقاء على الشعب وإعدادات الربط)"
+        : "الطلاب والتسليمات (مع الإبقاء على الشعب والواجبات وإعدادات الربط)";
+      const ok = await confirmPhraseStep(
+        `الخطوة 1 من 2: سيتم حذف ${scopeText} نهائياً لتجهيز المنصة لدفعة جديدة.`,
+        "دفعة جديدة"
+      );
+      if (!ok) return;
+      const updates = { "portal/submissions": null, "portal/students": null };
+      if (includeAssignments) updates["portal/assignments"] = null;
+      await db.ref().update(updates);
+      state.submissions = {};
+      state.students = {};
+      if (includeAssignments) state.assignments = {};
+      refreshAllUI();
+      alert("✅ تم تصفير المنصة وتجهيزها للطلاب الجدد.");
     }
   </script>
 </body>
