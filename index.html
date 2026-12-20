@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة إدارة الواجبات والبحوث | ثانوية ابن منظور بجدة</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Tajawal -->
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- SheetJS (Excel/CSV), Mammoth (Word .docx), PDF.js (PDF) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -21,10 +17,7 @@
     .gradient-edu { background: linear-gradient(135deg, #065f46 0%, #0f766e 100%); }
     .fade-in { animation: fadeIn 0.25s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
-    }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -33,9 +26,7 @@
   <header class="gradient-edu text-white shadow-lg no-print">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl font-bold border border-white/25">
-          📚
-        </div>
+        <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl font-bold border border-white/25">📚</div>
         <div>
           <h1 class="text-xl md:text-2xl font-extrabold leading-tight">منصة إدارة الواجبات والبحوث</h1>
           <p class="text-emerald-100 text-sm">ثانوية ابن منظور بجدة • إشراف المعلم: سهيل محمد أبو زهير</p>
@@ -46,85 +37,90 @@
         <span id="connStatus" class="text-xs px-3 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...
         </span>
-        <button id="btnStudentView" onclick="switchView('student')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow hover:bg-emerald-50 transition">
-          بوابة الطالب
-        </button>
-        <button id="btnTeacherView" onclick="openTeacherLogin()" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-950/50 text-white border border-white/25 hover:bg-emerald-950/70 transition">
-          لوحة المعلم
-        </button>
+        <button id="btnStudentView" onclick="switchView('student')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow hover:bg-emerald-50 transition">بوابة الطالب</button>
+        <button id="btnTeacherView" onclick="openTeacherLogin()" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-950/50 text-white border border-white/25 hover:bg-emerald-950/70 transition">لوحة المعلم</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="studentView" class="fade-in space-y-6">
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-        <h2 class="text-xl font-extrabold text-emerald-900 mb-1">مرحباً بك في بوابة تسليم الواجبات والبحوث</h2>
-        <p class="text-slate-500 text-sm mb-6">اختر شعبتك واسمك، ثم ارفع ملفك بأي صيغة (PDF، صور، Word، PowerPoint، Excel، صوت...)</p>
-
-        <div class="grid md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">1. اختر الشعبة</label>
-            <select id="stuSectionSelect" onchange="onStudentSectionChange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
-          </div>
-          <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">2. ابحث واختر اسمك</label>
-            <input id="stuSearchInput" type="text" placeholder="اكتب جزءاً من اسمك..." oninput="filterStudentDropdown()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 mb-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <select id="stuNameSelect" onchange="onStudentSelected()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
-          </div>
-          <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">3. اختر الواجب / البحث</label>
-            <select id="stuAssignmentSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
-          </div>
+      <!-- Login Card -->
+      <div id="studentLoginCard" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
+          <p class="text-slate-500 text-sm mt-1">أدخل رقم الهوية الوطنية ثم الرمز السري (PIN) أو آخر 4 أرقام من رقم الجوال المسجل.</p>
         </div>
 
-        <!-- Upload Area -->
-        <div class="mt-6">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الهوية الوطنية</label>
+            <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">الرمز السري (PIN) أو آخر 4 أرقام من الجوال</label>
+            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="10" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <p id="stuLoginError" class="hidden text-xs text-rose-600 font-bold"></p>
+          <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition">🔐 دخول إلى صفحتي</button>
+        </div>
+      </div>
+
+      <!-- Authenticated Student Workspace -->
+      <div id="studentWorkspace" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-extrabold text-emerald-900">مرحباً، <span id="stuWelcomeName"></span></h2>
+              <p class="text-slate-500 text-sm">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • التسليمات محفوظة بخصوصية تامة لدى المعلم</p>
+            </div>
+            <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">خروج</button>
+          </div>
+
+          <div class="max-w-md mb-4">
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">اختر الواجب / البحث</label>
+            <select id="stuAssignmentSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+
           <div id="dropZone" onclick="document.getElementById('fileInput').click()" class="border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl p-8 text-center cursor-pointer transition">
             <div class="text-4xl mb-2">☁️</div>
-            <p class="font-bold text-emerald-900">اضغط هنا لاختيار الملف أو اسحبه وأفلته في هذه المساحة</p>
-            <p class="text-xs text-slate-500 mt-1">يدعم جميع الصيغ: PDF, Word, PowerPoint, Excel, الصور, الصوت, الملفات المضغوطة وغيرها (يفضل حتى 20 ميجابايت للرفع السريع)</p>
+            <p class="font-bold text-emerald-900">اضغط هنا لاختيار الملف أو اسحبه وأفلته</p>
+            <p class="text-xs text-slate-500 mt-1">يدعم جميع الصيغ (يفضل حتى 20 ميجابايت). لا يُتاح استعراض ملفات Drive من بوابة الطالب.</p>
             <input id="fileInput" type="file" class="hidden" onchange="onFilePicked(this.files[0])" />
             <div id="selectedFileBadge" class="hidden mt-4 inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-emerald-200 shadow-sm text-sm font-bold text-emerald-900"></div>
           </div>
 
           <div class="mt-4">
             <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظة للمعلم (اختياري)</label>
-            <input id="stuNote" type="text" placeholder="مثال: تم حل جميع الفقرات..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="stuNote" type="text" placeholder="مثال: تم إرفاق البحث النهائي..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
 
-          <!-- Progress -->
           <div id="uploadProgressWrap" class="hidden mt-4">
             <div class="flex justify-between text-xs font-bold text-emerald-800 mb-1">
-              <span id="uploadProgressText">جاري رفع الملف إلى Google Drive...</span>
-              <span id="uploadProgressPct">30%</span>
+              <span id="uploadProgressText">جاري الرفع...</span>
+              <span id="uploadProgressPct">0%</span>
             </div>
             <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="uploadProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 30%"></div>
+              <div id="uploadProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
           <div id="uploadFeedback" class="hidden mt-4 rounded-xl p-3.5 text-sm font-bold"></div>
 
-          <button id="btnUploadSubmit" onclick="uploadSubmission()" class="mt-5 w-full md:w-auto px-8 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition flex items-center justify-center gap-2">
-            🚀 إرسال ورفع الملف الآن
-          </button>
+          <button id="btnUploadSubmit" onclick="uploadSubmission()" class="mt-5 px-8 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition">🚀 إرسال ورفع الملف الآن</button>
         </div>
-      </div>
 
-      <!-- Student History -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-        <h3 class="text-lg font-extrabold text-slate-800 mb-3">📂 سجل تسليماتي السابقة</h3>
-        <div id="studentHistoryList" class="text-sm text-slate-500">اختر شعبتك واسمك لعرض سجل تسليماتك.</div>
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+          <h3 class="text-lg font-extrabold text-slate-800 mb-3">📂 سجل تسليماتي وتقييماتي</h3>
+          <div id="studentHistoryList" class="text-sm text-slate-500">لا توجد تسليمات بعد.</div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== TEACHER PORTAL ==================== -->
     <section id="teacherView" class="hidden fade-in space-y-6">
-      <!-- Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <div class="text-slate-500 text-xs font-bold">إجمالي الشعب</div>
@@ -144,7 +140,6 @@
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="flex flex-wrap gap-2 no-print">
         <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white">التسليمات والملفات</button>
         <button onclick="switchTeacherTab('students')" id="tabBtn-students" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border">الطلاب والاستيراد</button>
@@ -173,9 +168,9 @@
                 <th class="p-3 rounded-tr-xl">الطالب</th>
                 <th class="p-3">الشعبة</th>
                 <th class="p-3">الواجب</th>
-                <th class="p-3">الملف</th>
+                <th class="p-3">الملف (Drive)</th>
                 <th class="p-3">الوقت</th>
-                <th class="p-3">الدرجة / الحالة</th>
+                <th class="p-3">الدرجة</th>
                 <th class="p-3 rounded-tl-xl no-print">إجراء</th>
               </tr>
             </thead>
@@ -187,28 +182,26 @@
       <!-- Tab: Students & Import -->
       <div id="tab-students" class="hidden bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- Import Box -->
           <div class="space-y-4">
-            <h3 class="font-extrabold text-emerald-900 text-lg">استيراد أو إضافة أسماء الطلاب</h3>
+            <h3 class="font-extrabold text-emerald-900 text-lg">استيراد بيانات الطلاب (Excel / Word / PDF)</h3>
             <div>
               <label class="block text-sm font-bold text-slate-700 mb-1">الشعبة المستهدفة</label>
               <select id="impSectionSelect" onchange="renderCurrentStudentsList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></select>
             </div>
 
             <div class="border-2 border-dashed border-teal-400 bg-teal-50/50 rounded-2xl p-5 text-center">
-              <p class="font-bold text-teal-900 text-sm mb-2">استيراد تلقائي من ملف Excel أو Word أو PDF</p>
+              <p class="font-bold text-teal-900 text-sm mb-1">رفع ملف Excel (.xlsx / .csv) بالأعمدة:</p>
+              <p class="text-xs text-slate-600 mb-2"><b>الاسم | الهوية الوطنية | الجوال | رمز PIN (اختياري)</b></p>
               <input id="importFileInput" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf" onchange="handleImportFile(this.files[0])" class="text-xs mx-auto block" />
-              <p class="text-xs text-slate-500 mt-2">يدعم: <b>.xlsx / .xls / .csv</b> و <b>.docx</b> و <b>.pdf</b></p>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1">أو الصق الأسماء مباشرة (اسم في كل سطر)</label>
-              <textarea id="bulkNamesText" rows="5" placeholder="أحمد محمد الغامدي&#10;خالد عبدالله الزهراني&#10;فهد سعيد الشهري" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
-              <button onclick="parseBulkText()" class="mt-2 px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800">معاينة الأسماء الملصقة</button>
+              <label class="block text-sm font-bold text-slate-700 mb-1">أو الصق سطوراً (الاسم، الهوية، الجوال، PIN)</label>
+              <textarea id="bulkNamesText" rows="5" placeholder="أحمد محمد الغامدي, 1098765432, 0501234567&#10;خالد عبدالله الزهراني, 1087654321, 0551234567, 4821" class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
+              <button onclick="parseBulkText()" class="mt-2 px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800">معاينة وتوليد PIN</button>
             </div>
           </div>
 
-          <!-- Preview Box -->
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="font-extrabold text-slate-800 text-lg">معاينة قبل الاعتماد (<span id="previewCount">0</span>)</h3>
@@ -218,17 +211,18 @@
               </div>
             </div>
             <div id="previewList" class="border border-slate-200 rounded-2xl p-3 h-64 overflow-y-auto bg-slate-50 text-sm space-y-1.5">
-              <p class="text-slate-400 text-center py-8">لم يتم استخراج أسماء بعد</p>
+              <p class="text-slate-400 text-center py-8">لم يتم استخراج بيانات بعد</p>
             </div>
-            <button onclick="commitPreviewStudents()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow">
-              ✅ اعتماد وحفظ الأسماء في الشعبة المحددة
-            </button>
+            <button onclick="commitPreviewStudents()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow">✅ اعتماد وحفظ الطلاب في الشعبة</button>
           </div>
         </div>
 
         <hr class="border-slate-200" />
-        <div>
-          <h4 class="font-extrabold text-slate-800 mb-3">الطلاب المسجلون حالياً في الشعبة المختارة</h4>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-800">الطلاب المسجلون في الشعبة المختارة</h4>
+            <button onclick="exportCredentialsCSV()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-950">📄 تصدير كشف بيانات الدخول (PIN)</button>
+          </div>
           <div id="currentStudentsList" class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm"></div>
         </div>
       </div>
@@ -238,7 +232,7 @@
         <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
           <h3 class="font-extrabold text-emerald-900 text-lg">إدارة الشعب</h3>
           <div class="flex gap-2">
-            <input id="newSectionName" type="text" placeholder="مثال: الشعبة الرابعة (104)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="newSectionName" type="text" placeholder="مثال: الشعبة الرابعة" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <button onclick="addSection()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">إضافة</button>
           </div>
           <ul id="sectionsManageList" class="space-y-2 text-sm"></ul>
@@ -275,7 +269,7 @@
     <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4">
       <h3 class="text-lg font-extrabold text-emerald-900">دخول لوحة تحكم المعلم</h3>
       <p class="text-xs text-slate-500">أدخل الرمز السري (الافتراضي: <b>1234</b>)</p>
-      <input id="pinAttempt" type="password" onkeydown="if(event.key==='Enter') verifyTeacherPin()" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-center text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="pinAttempt" type="password" onkeydown="if(event.key==='Enter') verifyTeacherPin()" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-center text-lg tracking-widest" />
       <p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">الرمز السري غير صحيح</p>
       <div class="flex gap-2">
         <button onclick="verifyTeacherPin()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">دخول</button>
@@ -291,7 +285,7 @@
       <p id="gradeStudentLabel" class="text-sm font-bold text-slate-600"></p>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">الدرجة / التقييم</label>
-        <input id="gradeScoreInput" type="text" placeholder="مثال: 10/10 أو ممتاز" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        <input id="gradeScoreInput" type="text" placeholder="مثال: 10/10" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات وتغذية راجعة للطالب</label>
@@ -309,7 +303,6 @@
   </footer>
 
   <script>
-    // ==================== 1. FIREBASE & DRIVE CONFIG ====================
     const firebaseConfig = {
       apiKey: "AIzaSyDB714uqdnThUd7xqL6fzEn8vD3x6oWFqw",
       authDomain: "ibn-manzoor-assignments.firebaseapp.com",
@@ -325,12 +318,10 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    // State
     let state = {
       sections: { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" },
       assignments: { asn1: "الواجب الأول", asn2: "البحث الفصلي" },
@@ -339,65 +330,69 @@
       settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234" }
     };
 
+    let activeStudent = null; // { id, sectionId, name, nationalId }
     let selectedFile = null;
-    let previewNames = [];
+    let previewRecords = [];
     let currentGradeSubId = null;
 
-    // ==================== 2. REALTIME SYNC ====================
+    // Crypto helpers
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(String(text || "").trim());
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function normalizeDigits(v) {
+      return String(v || "").replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
+    }
+
+    function randomPin4() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    // Realtime sync
     db.ref(".info/connected").on("value", (snap) => {
       const el = document.getElementById("connStatus");
-      if (snap.val() === true) {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-300"></span> متصل سحابياً`;
-      } else {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> غير متصل`;
-      }
+      el.innerHTML = snap.val() === true
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-300"></span> متصل سحابياً`
+        : `<span class="w-2 h-2 rounded-full bg-rose-400"></span> غير متصل`;
     });
 
     db.ref("portal").on("value", (snap) => {
       const data = snap.val();
-      if (!data) {
-        // Initialize defaults once
-        db.ref("portal").set(state);
-        return;
-      }
+      if (!data) { db.ref("portal").set(state); return; }
       state.sections = data.sections || { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" };
       state.assignments = data.assignments || { asn1: "الواجب الأول" };
       state.students = data.students || {};
       state.submissions = data.submissions || {};
       state.settings = Object.assign({ driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234" }, data.settings || {});
-
       refreshAllUI();
     });
 
     function refreshAllUI() {
       populateSectionSelects();
       populateAssignmentSelects();
-      filterStudentDropdown();
       renderStudentHistory();
       renderTeacherStats();
       renderSubmissionsTable();
       renderCurrentStudentsList();
       renderManageLists();
-
       document.getElementById("driveUrlInput").value = state.settings.driveUrl || DEFAULT_DRIVE_URL;
       document.getElementById("adminPinInput").value = state.settings.adminPin || "1234";
     }
 
-    // ==================== 3. NAVIGATION ====================
+    // Navigation
     function switchView(view) {
       const stu = document.getElementById("studentView");
       const tea = document.getElementById("teacherView");
       const btnS = document.getElementById("btnStudentView");
       const btnT = document.getElementById("btnTeacherView");
-
       if (view === "student") {
-        stu.classList.remove("hidden");
-        tea.classList.add("hidden");
+        stu.classList.remove("hidden"); tea.classList.add("hidden");
         btnS.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow";
         btnT.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-950/50 text-white border border-white/25";
       } else {
-        stu.classList.add("hidden");
-        tea.classList.remove("hidden");
+        stu.classList.add("hidden"); tea.classList.remove("hidden");
         btnT.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow";
         btnS.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-950/50 text-white border border-white/25";
       }
@@ -407,18 +402,11 @@
       document.getElementById("pinAttempt").value = "";
       document.getElementById("pinError").classList.add("hidden");
       document.getElementById("loginModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("pinAttempt").focus(), 100);
     }
-
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.add("hidden");
-    }
-
+    function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
     function verifyTeacherPin() {
-      const pin = document.getElementById("pinAttempt").value.trim();
-      if (pin === (state.settings.adminPin || "1234")) {
-        closeLoginModal();
-        switchView("teacher");
+      if (document.getElementById("pinAttempt").value.trim() === (state.settings.adminPin || "1234")) {
+        closeLoginModal(); switchView("teacher");
       } else {
         document.getElementById("pinError").classList.remove("hidden");
       }
@@ -427,127 +415,124 @@
     function switchTeacherTab(tab) {
       ["submissions", "students", "assignments", "settings"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        const btn = document.getElementById("tabBtn-" + t);
-        btn.className = t === tab
+        document.getElementById("tabBtn-" + t).className = t === tab
           ? "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white"
           : "px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border";
       });
     }
 
-    // ==================== 4. SELECTS & STUDENT PORTAL ====================
+    // Student Hybrid Login
+    async function loginStudent() {
+      const nid = normalizeDigits(document.getElementById("stuLoginNationalId").value);
+      const secret = normalizeDigits(document.getElementById("stuLoginSecret").value);
+      const errEl = document.getElementById("stuLoginError");
+      errEl.classList.add("hidden");
+
+      if (!nid || !secret) {
+        errEl.textContent = "يرجى إدخال رقم الهوية الوطنية والرمز السري أو آخر 4 أرقام من الجوال.";
+        return errEl.classList.remove("hidden");
+      }
+
+      const nidHash = await sha256Hex(nid);
+      const pinCandidate = await sha256Hex(`${nid}:${secret}`);
+      const phoneCandidate = await sha256Hex(`${nid}:phone:${secret.slice(-4)}`);
+
+      let found = null;
+      Object.entries(state.students || {}).forEach(([secId, secMap]) => {
+        Object.entries(secMap || {}).forEach(([stuId, stu]) => {
+          if (!stu || stu.nationalIdHash !== nidHash) return;
+          const okPin = stu.pinHash && stu.pinHash === pinCandidate;
+          const okPhone = secret.length >= 4 && stu.phoneLast4Hash && stu.phoneLast4Hash === phoneCandidate;
+          if (okPin || okPhone) {
+            found = { id: stuId, sectionId: secId, name: stu.name, nationalId: nid };
+          }
+        });
+      });
+
+      if (!found) {
+        errEl.textContent = "بيانات الدخول غير صحيحة أو غير مسجلة في النظام.";
+        return errEl.classList.remove("hidden");
+      }
+
+      activeStudent = found;
+      document.getElementById("studentLoginCard").classList.add("hidden");
+      document.getElementById("studentWorkspace").classList.remove("hidden");
+      document.getElementById("stuWelcomeName").textContent = found.name;
+      document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
+      renderStudentHistory();
+    }
+
+    function logoutStudent() {
+      activeStudent = null;
+      document.getElementById("stuLoginNationalId").value = "";
+      document.getElementById("stuLoginSecret").value = "";
+      document.getElementById("studentWorkspace").classList.add("hidden");
+      document.getElementById("studentLoginCard").classList.remove("hidden");
+    }
+
     function populateSectionSelects() {
-      const ids = ["stuSectionSelect", "filterSection", "impSectionSelect"];
-      ids.forEach(id => {
+      ["filterSection", "impSectionSelect"].forEach(id => {
         const el = document.getElementById(id);
         const prev = el.value;
         el.innerHTML = id === "filterSection" ? `<option value="">جميع الشعب</option>` : "";
         Object.entries(state.sections).forEach(([k, name]) => {
-          const opt = document.createElement("option");
-          opt.value = k;
-          opt.textContent = name;
-          el.appendChild(opt);
+          const opt = document.createElement("option"); opt.value = k; opt.textContent = name; el.appendChild(opt);
         });
         if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
       });
     }
 
     function populateAssignmentSelects() {
-      const ids = ["stuAssignmentSelect", "filterAssignment"];
-      ids.forEach(id => {
+      ["stuAssignmentSelect", "filterAssignment"].forEach(id => {
         const el = document.getElementById(id);
         const prev = el.value;
         el.innerHTML = id === "filterAssignment" ? `<option value="">جميع التكليفات</option>` : "";
         Object.entries(state.assignments).forEach(([k, name]) => {
-          const opt = document.createElement("option");
-          opt.value = k;
-          opt.textContent = name;
-          el.appendChild(opt);
+          const opt = document.createElement("option"); opt.value = k; opt.textContent = name; el.appendChild(opt);
         });
         if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
       });
-    }
-
-    function onStudentSectionChange() {
-      document.getElementById("stuSearchInput").value = "";
-      filterStudentDropdown();
-      renderStudentHistory();
-    }
-
-    function filterStudentDropdown() {
-      const secId = document.getElementById("stuSectionSelect").value;
-      const query = (document.getElementById("stuSearchInput").value || "").trim();
-      const sel = document.getElementById("stuNameSelect");
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">-- اختر اسمك --</option>`;
-
-      const secStudents = state.students[secId] || {};
-      Object.entries(secStudents)
-        .filter(([, name]) => !query || name.includes(query))
-        .sort((a, b) => a[1].localeCompare(b[1], "ar"))
-        .forEach(([id, name]) => {
-          const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        });
-
-      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
-    }
-
-    function onStudentSelected() {
-      renderStudentHistory();
     }
 
     function onFilePicked(file) {
       if (!file) return;
       selectedFile = file;
       const badge = document.getElementById("selectedFileBadge");
-      const sizeKB = (file.size / 1024).toFixed(1);
-      badge.textContent = `📎 ${file.name} (${sizeKB} KB)`;
+      badge.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
       badge.classList.remove("hidden");
     }
 
-    // Drag and drop
     const dz = document.getElementById("dropZone");
     dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("bg-emerald-100"); });
     dz.addEventListener("dragleave", () => dz.classList.remove("bg-emerald-100"));
     dz.addEventListener("drop", e => {
-      e.preventDefault();
-      dz.classList.remove("bg-emerald-100");
+      e.preventDefault(); dz.classList.remove("bg-emerald-100");
       if (e.dataTransfer.files[0]) onFilePicked(e.dataTransfer.files[0]);
     });
 
     function showFeedback(msg, isOk) {
       const el = document.getElementById("uploadFeedback");
       el.className = `mt-4 rounded-xl p-3.5 text-sm font-bold ${isOk ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}`;
-      el.textContent = msg;
-      el.classList.remove("hidden");
+      el.textContent = msg; el.classList.remove("hidden");
     }
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
       });
     }
 
     async function uploadSubmission() {
-      const secId = document.getElementById("stuSectionSelect").value;
-      const stuId = document.getElementById("stuNameSelect").value;
+      if (!activeStudent) return showFeedback("يرجى تسجيل الدخول أولاً.", false);
       const asnId = document.getElementById("stuAssignmentSelect").value;
       const note = document.getElementById("stuNote").value.trim();
+      if (!asnId) return showFeedback("يرجى اختيار الواجب.", false);
+      if (!selectedFile) return showFeedback("يرجى اختيار ملف لرفعه.", false);
 
-      if (!secId || !stuId || !asnId) {
-        return showFeedback("يرجى اختيار الشعبة واسم الطالب والواجب أولاً.", false);
-      }
-      if (!selectedFile) {
-        return showFeedback("يرجى اختيار ملف لرفعه.", false);
-      }
-
-      const secName = state.sections[secId] || secId;
-      const stuName = (state.students[secId] || {})[stuId] || "طالب";
+      const secName = state.sections[activeStudent.sectionId] || activeStudent.sectionId;
       const asnName = state.assignments[asnId] || asnId;
       const driveUrl = state.settings.driveUrl || DEFAULT_DRIVE_URL;
 
@@ -557,60 +542,47 @@
       const txt = document.getElementById("uploadProgressText");
       const pct = document.getElementById("uploadProgressPct");
 
-      btn.disabled = true;
-      wrap.classList.remove("hidden");
-      bar.style.width = "35%"; pct.textContent = "35%";
-      txt.textContent = "جاري تجهيز الملف...";
+      btn.disabled = true; wrap.classList.remove("hidden");
+      bar.style.width = "35%"; pct.textContent = "35%"; txt.textContent = "جاري تجهيز الملف...";
 
       try {
         const base64Data = await fileToBase64(selectedFile);
-        bar.style.width = "65%"; pct.textContent = "65%";
-        txt.textContent = "جاري الرفع إلى Google Drive...";
+        bar.style.width = "65%"; pct.textContent = "65%"; txt.textContent = "جاري الرفع إلى Google Drive...";
 
         const res = await fetch(driveUrl, {
           method: "POST",
           body: JSON.stringify({
             section: secName,
-            studentFolder: stuName,
-            studentName: stuName,
+            studentFolder: `${activeStudent.name} (${activeStudent.nationalId})`,
+            studentName: activeStudent.name,
             fileName: `${asnName} - ${selectedFile.name}`,
             mimeType: selectedFile.type || "application/octet-stream",
             base64Data
           })
         });
-
         const result = await res.json();
-        if (!result.ok) throw new Error(result.error || "فشل الرفع إلى Google Drive");
+        if (!result.ok) throw new Error(result.error || "فشل الرفع");
 
-        bar.style.width = "90%"; pct.textContent = "90%";
-        txt.textContent = "جاري حفظ سجل التسليم...";
-
+        bar.style.width = "90%"; pct.textContent = "90%"; txt.textContent = "جاري حفظ السجل...";
         await db.ref("portal/submissions").push({
-          sectionId: secId,
+          sectionId: activeStudent.sectionId,
           sectionName: secName,
-          studentId: stuId,
-          studentName: stuName,
+          studentId: activeStudent.id,
+          studentName: activeStudent.name,
           assignmentId: asnId,
           assignmentName: asnName,
           fileName: selectedFile.name,
-          fileUrl: result.fileUrl,
-          folderPath: result.folderPath || "",
-          note,
-          score: "",
-          feedback: "",
+          fileUrl: result.fileUrl || "",
+          note, score: "", feedback: "",
           timestamp: Date.now()
         });
 
-        bar.style.width = "100%"; pct.textContent = "100%";
-        txt.textContent = "اكتمل الرفع بنجاح!";
-        showFeedback("✅ تم رفع ملفك وحفظه بنجاح في مجلدك الخاص داخل Google Drive.", true);
-
-        selectedFile = null;
-        document.getElementById("fileInput").value = "";
+        bar.style.width = "100%"; pct.textContent = "100%"; txt.textContent = "اكتمل الرفع!";
+        showFeedback("✅ تم رفع ملفك بنجاح وحفظه بخصوصية في حساب المعلم.", true);
+        selectedFile = null; document.getElementById("fileInput").value = "";
         document.getElementById("selectedFileBadge").classList.add("hidden");
         document.getElementById("stuNote").value = "";
       } catch (err) {
-        console.error(err);
         showFeedback("حدث خطأ أثناء الرفع: " + err.message, false);
       } finally {
         btn.disabled = false;
@@ -619,21 +591,12 @@
     }
 
     function renderStudentHistory() {
-      const stuId = document.getElementById("stuNameSelect").value;
+      if (!activeStudent) return;
       const box = document.getElementById("studentHistoryList");
-      if (!stuId) {
-        box.innerHTML = "اختر شعبتك واسمك لعرض سجل تسليماتك.";
-        return;
-      }
       const list = Object.values(state.submissions)
-        .filter(s => s.studentId === stuId)
+        .filter(s => s.studentId === activeStudent.id)
         .sort((a, b) => b.timestamp - a.timestamp);
-
-      if (!list.length) {
-        box.innerHTML = "لا توجد تسليمات مسجلة لهذا الطالب حتى الآن.";
-        return;
-      }
-
+      if (!list.length) { box.innerHTML = "لا توجد تسليمات مسجلة لك حتى الآن."; return; }
       box.innerHTML = list.map(s => `
         <div class="flex flex-wrap items-center justify-between gap-2 p-3 mb-2 rounded-xl bg-slate-50 border border-slate-200">
           <div>
@@ -641,23 +604,19 @@
             <div class="text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")}</div>
             ${s.feedback ? `<div class="text-xs text-teal-800 mt-1">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
           </div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${s.score ? `الدرجة: ${s.score}` : "قيد المراجعة"}
-            </span>
-            ${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">فتح</a>` : ""}
-          </div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+            ${s.score ? `الدرجة: ${s.score}` : "قيد المراجعة"}
+          </span>
         </div>
       `).join("");
     }
 
-    // ==================== 5. TEACHER DASHBOARD ====================
+    // Teacher Stats & Table
     function renderTeacherStats() {
       document.getElementById("statSections").textContent = Object.keys(state.sections).length;
       let totalStu = 0;
       Object.values(state.students).forEach(sec => totalStu += Object.keys(sec || {}).length);
       document.getElementById("statStudents").textContent = totalStu;
-
       const subs = Object.values(state.submissions);
       document.getElementById("statSubmissions").textContent = subs.length;
       document.getElementById("statPending").textContent = subs.filter(s => !s.score).length;
@@ -667,32 +626,21 @@
       const fSec = document.getElementById("filterSection").value;
       const fAsn = document.getElementById("filterAssignment").value;
       const fQ = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
-
       const rows = Object.entries(state.submissions)
         .filter(([, s]) => (!fSec || s.sectionId === fSec) && (!fAsn || s.assignmentId === fAsn))
         .filter(([, s]) => !fQ || (s.studentName || "").toLowerCase().includes(fQ) || (s.fileName || "").toLowerCase().includes(fQ))
         .sort((a, b) => b[1].timestamp - a[1].timestamp);
 
       const tbody = document.getElementById("submissionsTbody");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد تسليمات مطابقة</td></tr>`;
-        return;
-      }
-
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد تسليمات مطابقة</td></tr>`; return; }
       tbody.innerHTML = rows.map(([id, s]) => `
         <tr class="hover:bg-slate-50">
           <td class="p-3 font-bold">${s.studentName}</td>
           <td class="p-3">${s.sectionName}</td>
           <td class="p-3">${s.assignmentName}</td>
-          <td class="p-3">
-            ${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}
-          </td>
+          <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
           <td class="p-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")}</td>
-          <td class="p-3">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${s.score || "بانتظار التقييم"}
-            </span>
-          </td>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${s.score || "بانتظار التقييم"}</span></td>
           <td class="p-3 no-print flex gap-1.5">
             <button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
             <button onclick="deleteSubmission('${id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
@@ -720,45 +668,41 @@
     }
 
     function deleteSubmission(id) {
-      if (confirm("هل تريد حذف سجل هذا التسليم من اللوحة؟")) {
-        db.ref("portal/submissions/" + id).remove();
-      }
+      if (confirm("حذف سجل هذا التسليم؟")) db.ref("portal/submissions/" + id).remove();
     }
 
     function exportCSV() {
       const subs = Object.values(state.submissions);
-      const header = ["الطالب", "الشعبة", "الواجب", "اسم الملف", "الرابط", "الدرجة", "التغذية الراجعة", "التاريخ"];
+      const header = ["الطالب", "الشعبة", "الواجب", "الملف", "الرابط", "الدرجة", "الملاحظات", "التاريخ"];
       const lines = [header.join(",")];
-      subs.forEach(s => {
-        lines.push([
-          `"${(s.studentName || "").replace(/"/g, '""')}"`,
-          `"${(s.sectionName || "").replace(/"/g, '""')}"`,
-          `"${(s.assignmentName || "").replace(/"/g, '""')}"`,
-          `"${(s.fileName || "").replace(/"/g, '""')}"`,
-          `"${s.fileUrl || ""}"`,
-          `"${s.score || ""}"`,
-          `"${(s.feedback || "").replace(/"/g, '""')}"`,
-          `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
-        ].join(","));
-      });
+      subs.forEach(s => lines.push([
+        `"${(s.studentName || "").replace(/"/g, '""')}"`, `"${(s.sectionName || "").replace(/"/g, '""')}"`,
+        `"${(s.assignmentName || "").replace(/"/g, '""')}"`, `"${(s.fileName || "").replace(/"/g, '""')}"`,
+        `"${s.fileUrl || ""}"`, `"${s.score || ""}"`, `"${(s.feedback || "").replace(/"/g, '""')}"`,
+        `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
+      ].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "تقرير_الواجبات_ثانوية_ابن_منظور.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "تقرير_الواجبات.csv"; a.click();
     }
 
-    // ==================== 6. STUDENTS IMPORT (Excel/Word/PDF) ====================
-    function cleanNames(arr) {
-      return arr
-        .map(s => String(s || "").replace(/[0-9١٢٣٤٥٦٧٨٩٠•\-–_.:;,\t]+/g, " ").replace(/\s+/g, " ").trim())
-        .filter(s => s.length >= 3);
+    // Import & Credentials
+    function buildRecordFromRow(cols) {
+      const name = String(cols[0] || "").trim();
+      const nationalId = normalizeDigits(cols[1]);
+      const phone = normalizeDigits(cols[2]);
+      const pin = normalizeDigits(cols[3]) || randomPin4();
+      if (name.length < 3 || nationalId.length < 6) return null;
+      return { name, nationalId, phoneLast4: phone.slice(-4), pin };
     }
 
     function parseBulkText() {
-      const text = document.getElementById("bulkNamesText").value;
-      const lines = text.split(/\r?\n/);
-      previewNames = previewNames.concat(cleanNames(lines));
+      const lines = document.getElementById("bulkNamesText").value.split(/\r?\n/);
+      lines.forEach(line => {
+        if (!line.trim()) return;
+        const cols = line.split(/[,،\t|;]+/).map(s => s.trim());
+        const rec = buildRecordFromRow(cols);
+        if (rec) previewRecords.push(rec);
+      });
       renderPreviewList();
     }
 
@@ -766,31 +710,35 @@
       if (!file) return;
       const ext = file.name.split(".").pop().toLowerCase();
       try {
-        let extracted = [];
         if (["xlsx", "xls", "csv"].includes(ext)) {
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(buf, { type: "array" });
-          wb.SheetNames.forEach(name => {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1 });
-            rows.forEach(r => r.forEach(cell => {
-              if (cell && String(cell).trim().length >= 3) extracted.push(String(cell));
-            }));
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+          rows.forEach(r => {
+            if (!r || !r.length) return;
+            const rec = buildRecordFromRow(r);
+            if (rec) previewRecords.push(rec);
           });
         } else if (ext === "docx") {
           const buf = await file.arrayBuffer();
           const res = await mammoth.extractRawText({ arrayBuffer: buf });
-          extracted = res.value.split(/\r?\n/);
+          res.value.split(/\r?\n/).forEach(line => {
+            const rec = buildRecordFromRow(line.split(/[,،\t|;]+/));
+            if (rec) previewRecords.push(rec);
+          });
         } else if (ext === "pdf") {
           const buf = await file.arrayBuffer();
           const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
           for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const tc = await page.getTextContent();
-            const lineText = tc.items.map(it => it.str).join("\n");
-            extracted.push(...lineText.split(/\r?\n/));
+            tc.items.map(it => it.str).join("\n").split(/\r?\n/).forEach(line => {
+              const rec = buildRecordFromRow(line.split(/[,،\t|;]+/));
+              if (rec) previewRecords.push(rec);
+            });
           }
         }
-        previewNames = previewNames.concat(cleanNames(extracted));
         renderPreviewList();
       } catch (e) {
         alert("تعذر قراءة الملف: " + e.message);
@@ -799,73 +747,102 @@
     }
 
     function renderPreviewList() {
-      document.getElementById("previewCount").textContent = previewNames.length;
+      document.getElementById("previewCount").textContent = previewRecords.length;
       const box = document.getElementById("previewList");
-      if (!previewNames.length) {
-        box.innerHTML = `<p class="text-slate-400 text-center py-8">لم يتم استخراج أسماء بعد</p>`;
-        return;
-      }
-      box.innerHTML = previewNames.map((n, i) => `
-        <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border">
-          <span>${n}</span>
-          <button onclick="previewNames.splice(${i},1);renderPreviewList();" class="text-rose-600 text-xs font-bold">حذف</button>
+      if (!previewRecords.length) { box.innerHTML = `<p class="text-slate-400 text-center py-8">لم يتم استخراج بيانات بعد</p>`; return; }
+      box.innerHTML = previewRecords.map((r, i) => `
+        <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border text-xs">
+          <span><b>${r.name}</b> • هوية: ${r.nationalId} • PIN: <span class="text-emerald-700 font-bold">${r.pin}</span></span>
+          <button onclick="previewRecords.splice(${i},1);renderPreviewList();" class="text-rose-600 font-bold">حذف</button>
         </div>
       `).join("");
     }
 
     function dedupePreview() {
-      previewNames = [...new Set(previewNames)];
-      renderPreviewList();
-    }
-
-    function clearPreview() {
-      previewNames = [];
-      renderPreviewList();
-    }
-
-    function commitPreviewStudents() {
-      const secId = document.getElementById("impSectionSelect").value;
-      if (!secId || !previewNames.length) return alert("اختر الشعبة وأضف أسماء للمعاينة أولاً.");
-      const updates = {};
-      previewNames.forEach(name => {
-        const key = db.ref(`portal/students/${secId}`).push().key;
-        updates[key] = name;
+      const seen = new Set();
+      previewRecords = previewRecords.filter(r => {
+        if (seen.has(r.nationalId)) return false;
+        seen.add(r.nationalId); return true;
       });
-      db.ref(`portal/students/${secId}`).update(updates);
+      renderPreviewList();
+    }
+
+    function clearPreview() { previewRecords = []; renderPreviewList(); }
+
+    async function commitPreviewStudents() {
+      const secId = document.getElementById("impSectionSelect").value;
+      if (!secId || !previewRecords.length) return alert("اختر الشعبة واستورد بيانات أولاً.");
+      const updates = {};
+      for (const r of previewRecords) {
+        const key = db.ref(`portal/students/${secId}`).push().key;
+        updates[key] = {
+          name: r.name,
+          nationalIdHash: await sha256Hex(r.nationalId),
+          pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`),
+          phoneLast4Hash: r.phoneLast4 ? await sha256Hex(`${r.nationalId}:phone:${r.phoneLast4}`) : "",
+          pinHint: r.pin // للتصدير الفوري للمعلم فقط؛ احذفها إن رغبت في تشديد أعلى
+        };
+      }
+      await db.ref(`portal/students/${secId}`).update(updates);
       clearPreview();
       document.getElementById("bulkNamesText").value = "";
-      alert("✅ تم اعتماد وحفظ الأسماء في الشعبة بنجاح!");
+      alert("✅ تم حفظ الطلاب وتشفير بيانات الدخول بنجاح!");
+    }
+
+    async function regeneratePin(secId, stuId) {
+      const stu = (state.students[secId] || {})[stuId];
+      if (!stu) return;
+      const nid = prompt("أدخل رقم الهوية الوطنية للطالب لتوليد رمز PIN جديد:");
+      if (!nid) return;
+      const cleanNid = normalizeDigits(nid);
+      const newPin = randomPin4();
+      await db.ref(`portal/students/${secId}/${stuId}`).update({
+        nationalIdHash: await sha256Hex(cleanNid),
+        pinHash: await sha256Hex(`${cleanNid}:${newPin}`),
+        pinHint: newPin
+      });
+      alert(`✅ الرمز السري الجديد لـ ${stu.name}: ${newPin}`);
+    }
+
+    function exportCredentialsCSV() {
+      const secId = document.getElementById("impSectionSelect").value;
+      const secName = state.sections[secId] || secId;
+      const entries = Object.values(state.students[secId] || {});
+      if (!entries.length) return alert("لا يوجد طلاب في هذه الشعبة.");
+      const lines = ["الشعبة,اسم الطالب,رمز PIN"];
+      entries.forEach(s => lines.push(`"${secName}","${s.name}","${s.pinHint || "مشفّر"}"`));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `بيانات_دخول_${secName}.csv`; a.click();
     }
 
     function renderCurrentStudentsList() {
       const secId = document.getElementById("impSectionSelect").value;
       const box = document.getElementById("currentStudentsList");
-      const secStu = state.students[secId] || {};
-      const entries = Object.entries(secStu).sort((a, b) => a[1].localeCompare(b[1], "ar"));
-      if (!entries.length) {
-        box.innerHTML = `<p class="text-slate-400">لا يوجد طلاب مسجلون في هذه الشعبة بعد.</p>`;
-        return;
-      }
-      box.innerHTML = entries.map(([id, name]) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border">
-          <span class="font-bold text-slate-700">${name}</span>
-          <button onclick="db.ref('portal/students/${secId}/${id}').remove()" class="text-rose-600 text-xs font-bold">حذف</button>
+      const entries = Object.entries(state.students[secId] || {}).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"));
+      if (!entries.length) { box.innerHTML = `<p class="text-slate-400">لا يوجد طلاب مسجلون في هذه الشعبة بعد.</p>`; return; }
+      box.innerHTML = entries.map(([id, s]) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border gap-2">
+          <div>
+            <div class="font-bold text-slate-700">${s.name}</div>
+            <div class="text-[11px] text-emerald-700">PIN: ${s.pinHint || "مشفّر"}</div>
+          </div>
+          <div class="flex gap-2 text-xs font-bold">
+            <button onclick="regeneratePin('${secId}','${id}')" class="text-teal-700">تجديد PIN</button>
+            <button onclick="db.ref('portal/students/${secId}/${id}').remove()" class="text-rose-600">حذف</button>
+          </div>
         </div>
       `).join("");
     }
 
-    // ==================== 7. MANAGE SECTIONS, ASSIGNMENTS & SETTINGS ====================
     function renderManageLists() {
-      const sList = document.getElementById("sectionsManageList");
-      sList.innerHTML = Object.entries(state.sections).map(([k, v]) => `
+      document.getElementById("sectionsManageList").innerHTML = Object.entries(state.sections).map(([k, v]) => `
         <li class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border">
           <span class="font-bold">${v}</span>
           <button onclick="if(confirm('حذف الشعبة؟')) db.ref('portal/sections/${k}').remove()" class="text-rose-600 text-xs font-bold">حذف</button>
         </li>
       `).join("");
 
-      const aList = document.getElementById("assignmentsManageList");
-      aList.innerHTML = Object.entries(state.assignments).map(([k, v]) => `
+      document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, v]) => `
         <li class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border">
           <span class="font-bold">${v}</span>
           <button onclick="if(confirm('حذف الواجب؟')) db.ref('portal/assignments/${k}').remove()" class="text-rose-600 text-xs font-bold">حذف</button>
