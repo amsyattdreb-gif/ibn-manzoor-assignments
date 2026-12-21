@@ -76,14 +76,12 @@
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="studentView" class="fade-in space-y-5 min-w-0">
-      <!-- External / Pre-login Card -->
       <div id="studentLoginCard" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-5 min-w-0">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
           <p class="text-slate-500 text-xs sm:text-sm mt-1">أدخل رقم الهوية الوطنية ثم الرمز السري (PIN) أو آخر 4 أرقام من رقم الجوال المسجل.</p>
         </div>
 
-        <!-- External Deadline Progress Bar -->
         <div id="externalDeadlineBarBox" class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-slate-800 truncate" id="extDeadlineTitle">مدة تسليم الواجبات والبحوث</span>
@@ -112,7 +110,6 @@
         </div>
       </div>
 
-      <!-- Authenticated Student Workspace -->
       <div id="studentWorkspace" class="hidden space-y-5 min-w-0">
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
@@ -123,10 +120,12 @@
             <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold shrink-0">خروج</button>
           </div>
 
+          <div id="studentSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4"></div>
+
           <div id="studentPendingAlert" class="hidden mb-4 rounded-2xl p-4 border text-sm"></div>
 
           <div class="mb-5">
-            <div class="text-xs font-extrabold text-slate-600 mb-2">حالة الواجبات والبحوث الخاصة بك (انقر لاختيار التكليف):</div>
+            <div class="text-xs font-extrabold text-slate-600 mb-2">حالة التكليفات والبحوث الخاصة بك (انقر لاختيار التكليف أو إعادة التسليم):</div>
             <div id="studentAssignmentStatusGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
 
@@ -134,7 +133,6 @@
             <label class="block text-sm font-bold text-slate-700">اختر الواجب / البحث</label>
             <select id="stuAssignmentSelect" onchange="renderDeadlineHint(); renderAllDeadlineBars();" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
 
-            <!-- Internal Student Deadline Progress Bar -->
             <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="font-extrabold text-slate-800 truncate" id="stuDeadlineTitle">مدة التسليم المتبقية</span>
@@ -160,7 +158,13 @@
 
           <div class="mt-4">
             <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظة للمعلم (اختياري)</label>
-            <input id="stuNote" type="text" placeholder="مثال: تم إرفاق البحث النهائي..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="stuNote" type="text" placeholder="مثال: تم إرفاق النسخة المصحّحة بعد ملاحظة المعلم..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2 text-xs text-slate-700">
+            <div class="font-extrabold text-slate-800">قائمة تحقق قبل الإرسال:</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="chkCover" type="checkbox" class="rounded accent-emerald-700" /> اسمي وشعبتي وعنوان التكليف واضحان في الملف.</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="chkComplete" type="checkbox" class="rounded accent-emerald-700" /> راجعت اكتمال العمل ولم يتبقّ نقص أو صفحات مفقودة.</label>
           </div>
 
           <div id="uploadProgressWrap" class="hidden mt-4">
@@ -179,7 +183,7 @@
         </div>
 
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 min-w-0">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">📂 سجل تسليماتي وتقييماتي</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">📂 سجل تسليماتي وملاحظات المعلم</h3>
           <div id="studentHistoryList" class="text-sm text-slate-500 space-y-2">لا توجد تسليمات بعد.</div>
         </div>
       </div>
@@ -187,6 +191,14 @@
 
     <!-- ==================== TEACHER PORTAL ==================== -->
     <section id="teacherView" class="hidden fade-in space-y-5 min-w-0">
+      <div id="backupReminderBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+        <span class="font-bold" id="backupReminderText">تذكير بالأرشفة: مضى أكثر من 7 أيام على آخر تصدير CSV.</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="exportCSV(); markBackupDone();" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white font-bold">تصدير الآن</button>
+          <button type="button" onclick="markBackupDone()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold">تم</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 min-w-0">
           <div class="text-slate-500 text-xs font-bold">نسبة الإنجاز</div>
@@ -210,7 +222,6 @@
         </div>
       </div>
 
-      <!-- Admin Deadline Progress Bar -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
           <span class="font-extrabold text-slate-800 truncate" id="adminDeadlineTitle">مؤشر مدة تسليم التكليف المحدد</span>
@@ -247,8 +258,10 @@
             </select>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportTrackerCSV()" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold hover:bg-emerald-900">📥 تصدير الإحصائيات</button>
-            <button onclick="exportSectionMatrixCSV()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📊 تصدير كشف الشعبة (تم التسليم / لم يُسلّم)</button>
+            <button type="button" onclick="copyLateReminderMessage()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold hover:bg-amber-700">📋 نسخ تذكير المتأخرين</button>
+            <button type="button" onclick="openWeeklyReportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-bold hover:bg-slate-900">📄 تقرير أسبوعي A4</button>
+            <button type="button" onclick="exportTrackerCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold hover:bg-emerald-900">📥 تصدير</button>
+            <button type="button" onclick="exportSectionMatrixCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📊 كشف الشعبة</button>
           </div>
         </div>
 
@@ -272,7 +285,7 @@
         <div id="trackerMobileCards" class="md:hidden space-y-2.5"></div>
       </div>
 
-      <!-- Tab: Matrix (Students vs All Assignments) -->
+      <!-- Tab: Matrix -->
       <div id="tab-matrix" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2">
@@ -280,7 +293,7 @@
             <span id="matrixSummaryBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold"></span>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="exportMatrixTabCSV()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير المصفوفة CSV</button>
+            <button type="button" onclick="exportMatrixTabCSV(); markBackupDone();" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير المصفوفة CSV</button>
             <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs sm:text-sm font-bold hover:bg-slate-800">🖨️ طباعة الكشف</button>
           </div>
         </div>
@@ -303,7 +316,8 @@
             <input id="filterSearch" oninput="renderSubmissionsTable()" type="text" placeholder="بحث باسم الطالب أو الملف..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير CSV</button>
+            <button onclick="exportCSV(); markBackupDone();" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير CSV</button>
+            <button onclick="exportFullJSON(); markBackupDone();" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs sm:text-sm font-bold hover:bg-emerald-950">💾 نسخة JSON كاملة</button>
             <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs sm:text-sm font-bold hover:bg-slate-800">🖨️ طباعة</button>
           </div>
         </div>
@@ -317,7 +331,7 @@
                 <th class="p-3">الواجب</th>
                 <th class="p-3">الملف (Drive)</th>
                 <th class="p-3">الوقت</th>
-                <th class="p-3">الدرجة</th>
+                <th class="p-3">الحالة / الدرجة</th>
                 <th class="p-3 rounded-tl-xl no-print">إجراء</th>
               </tr>
             </thead>
@@ -331,7 +345,7 @@
       <div id="tab-students" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-6 min-w-0">
         <div class="grid lg:grid-cols-2 gap-6">
           <div class="space-y-4 min-w-0">
-            <h3 class="font-extrabold text-emerald-900 text-base sm:text-lg">إضافة طالب أو استيراد كشف (Excel / Word / PDF)</h3>
+            <h3 class="font-extrabold text-emerald-900 text-base sm:text-lg">إضافة طالب أو استيراد كشف ذكي (Excel / Word / PDF)</h3>
             <div>
               <label class="block text-sm font-bold text-slate-700 mb-1">الشعبة المستهدفة</label>
               <select id="impSectionSelect" onchange="renderCurrentStudentsList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></select>
@@ -349,8 +363,8 @@
             </div>
 
             <div class="border-2 border-dashed border-teal-400 bg-teal-50/50 rounded-2xl p-4 text-center">
-              <p class="font-bold text-teal-900 text-sm mb-1">رفع ملف Excel (.xlsx / .csv) بالأعمدة:</p>
-              <p class="text-xs text-slate-600 mb-2"><b>الاسم | الهوية الوطنية | الجوال | رمز PIN (اختياري)</b></p>
+              <p class="font-bold text-teal-900 text-sm mb-1">رفع ملف Excel (.xlsx / .csv) بمطابقة تلقائية للعناوين</p>
+              <p class="text-xs text-slate-600 mb-2">يدعم أعمدة: <b>الاسم | الهوية الوطنية | الجوال | PIN</b> بأي ترتيب</p>
               <input id="importFileInput" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf" onchange="handleImportFile(this.files[0])" class="text-xs mx-auto block max-w-full" />
             </div>
 
@@ -433,7 +447,7 @@
           <div>
             <h4 class="font-extrabold text-rose-900 text-base">🧹 تصفير البيانات وإعادة الاستخدام لدفعة جديدة</h4>
             <p class="text-xs sm:text-sm text-rose-800/90 mt-1">
-              يُنصح بتصدير ملفات CSV للأرشيف أولاً. تبقى إعدادات الربط (<code>portal/settings</code>) محفوظة دائماً.
+              يُنصح بتصدير ملفات CSV أو JSON للأرشيف أولاً. تبقى إعدادات الربط (<code>portal/settings</code>) محفوظة دائماً.
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5">
@@ -468,15 +482,23 @@
 
   <div id="gradeModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4">
-      <h3 class="text-lg font-extrabold text-emerald-900">تقييم التسليم</h3>
+      <h3 class="text-lg font-extrabold text-emerald-900">تقييم التسليم وحالة القبول</h3>
       <p id="gradeStudentLabel" class="text-sm font-bold text-slate-600"></p>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">حالة العمل</label>
+        <select id="gradeStatusInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50">
+          <option value="accepted">مقبول</option>
+          <option value="rejected">مرفوض — يحتاج إعادة تسليم (نقص/ملاحظة)</option>
+          <option value="pending">قيد المراجعة</option>
+        </select>
+      </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">الدرجة / التقييم</label>
         <input id="gradeScoreInput" type="text" placeholder="مثال: 10/10" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات وتغذية راجعة للطالب</label>
-        <textarea id="gradeFeedbackInput" rows="3" class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
+        <textarea id="gradeFeedbackInput" rows="3" placeholder="مثال: العمل ناقص ويحتاج إرفاق الخاتمة والمراجع..." class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
       </div>
       <div class="flex gap-2">
         <button onclick="saveGrade()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ التقييم</button>
@@ -525,6 +547,19 @@
         <button onclick="confirmTransferStudent()" class="flex-1 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm">تأكيد النقل</button>
         <button onclick="closeTransferStudentModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button>
       </div>
+    </div>
+  </div>
+
+  <div id="weeklyReportModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-2xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 no-print">
+        <h3 class="text-lg font-extrabold text-emerald-900">تقرير أسبوعي جاهز للطباعة</h3>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">🖨️ طباعة</button>
+          <button type="button" onclick="document.getElementById('weeklyReportModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+      <div id="weeklyReportContent" class="space-y-3 text-sm leading-relaxed"></div>
     </div>
   </div>
 
@@ -618,22 +653,14 @@
     }
 
     function computeDeadlineMetrics(item) {
-      if (!item || !item.deadline) {
-        return { hasDeadline: false, pct: 100, remainingText: "مفتوح — بدون موعد نهائي", dateText: "" };
-      }
+      if (!item || !item.deadline) return { hasDeadline: false, pct: 100, remainingText: "مفتوح — بدون موعد نهائي", dateText: "" };
       const now = Date.now();
       const dl = Number(item.deadline);
       const created = Number(item.createdAt || (dl - 7 * 86400000));
       const totalSpan = Math.max(dl - created, 3600000);
       const rem = dl - now;
       const ratio = rem <= 0 ? 0 : Math.min(1, Math.max(0, rem / totalSpan));
-      return {
-        hasDeadline: true,
-        pct: Math.round(ratio * 100),
-        ratio,
-        remainingText: formatRemaining(rem),
-        dateText: "الموعد: " + new Date(dl).toLocaleString("ar-SA")
-      };
+      return { hasDeadline: true, pct: Math.round(ratio * 100), ratio, remainingText: formatRemaining(rem), dateText: "الموعد: " + new Date(dl).toLocaleString("ar-SA") };
     }
 
     function paintDeadlineBar(ids, item) {
@@ -643,62 +670,35 @@
       const titleEl = document.getElementById(ids.title);
       const dateEl = document.getElementById(ids.date);
       if (!fillEl || !pctEl || !remEl) return;
-
       const m = computeDeadlineMetrics(item);
       if (titleEl) titleEl.textContent = item ? `مدة التسليم: ${item.title}` : "مدة تسليم الواجبات والبحوث";
       if (dateEl) dateEl.textContent = m.dateText;
       remEl.textContent = m.remainingText;
-
       if (!m.hasDeadline) {
-        fillEl.style.width = "100%";
-        fillEl.style.background = "#94a3b8";
-        pctEl.textContent = "مفتوح";
-        pctEl.style.color = "#475569";
-        return;
+        fillEl.style.width = "100%"; fillEl.style.background = "#94a3b8";
+        pctEl.textContent = "مفتوح"; pctEl.style.color = "#475569"; return;
       }
-
       const c = getDeadlineColor(m.ratio);
-      fillEl.style.width = `${m.pct}%`;
-      fillEl.style.background = c.bar;
-      pctEl.textContent = `${m.pct}%`;
-      pctEl.style.color = c.text;
+      fillEl.style.width = `${m.pct}%`; fillEl.style.background = c.bar;
+      pctEl.textContent = `${m.pct}%`; pctEl.style.color = c.text;
     }
 
     function pickNearestAssignment() {
       const now = Date.now();
       const entries = Object.entries(state.assignments || {});
-      const upcoming = entries
-        .filter(([, a]) => Number(a.deadline || 0) > now)
-        .sort((a, b) => Number(a.deadline) - Number(b.deadline));
+      const upcoming = entries.filter(([, a]) => Number(a.deadline || 0) > now).sort((a, b) => Number(a.deadline) - Number(b.deadline));
       if (upcoming.length) return upcoming[0][1];
-      const withDeadline = entries
-        .filter(([, a]) => Number(a.deadline || 0) > 0)
-        .sort((a, b) => Number(b.deadline) - Number(a.deadline));
-      if (withDeadline.length) return withDeadline[0][1];
-      return entries[0] ? entries[0][1] : null;
+      const withDeadline = entries.filter(([, a]) => Number(a.deadline || 0) > 0).sort((a, b) => Number(b.deadline) - Number(a.deadline));
+      return withDeadline.length ? withDeadline[0][1] : (entries[0] ? entries[0][1] : null);
     }
 
     function renderAllDeadlineBars() {
-      paintDeadlineBar(
-        { fill: "extDeadlineFill", pct: "extDeadlinePct", rem: "extDeadlineRemaining", title: "extDeadlineTitle", date: "extDeadlineDate" },
-        pickNearestAssignment()
-      );
-
+      paintDeadlineBar({ fill: "extDeadlineFill", pct: "extDeadlinePct", rem: "extDeadlineRemaining", title: "extDeadlineTitle", date: "extDeadlineDate" }, pickNearestAssignment());
       const stuSel = document.getElementById("stuAssignmentSelect");
-      const stuItem = (stuSel && state.assignments[stuSel.value]) || pickNearestAssignment();
-      paintDeadlineBar(
-        { fill: "stuDeadlineFill", pct: "stuDeadlinePct", rem: "stuDeadlineRemaining", title: "stuDeadlineTitle", date: null },
-        stuItem
-      );
-
+      paintDeadlineBar({ fill: "stuDeadlineFill", pct: "stuDeadlinePct", rem: "stuDeadlineRemaining", title: "stuDeadlineTitle", date: null }, (stuSel && state.assignments[stuSel.value]) || pickNearestAssignment());
       const trSel = document.getElementById("trackerAssignment");
-      const adminItem = (trSel && trSel.value && state.assignments[trSel.value]) || pickNearestAssignment();
-      paintDeadlineBar(
-        { fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" },
-        adminItem
-      );
+      paintDeadlineBar({ fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" }, (trSel && trSel.value && state.assignments[trSel.value]) || pickNearestAssignment());
     }
-
     setInterval(renderAllDeadlineBars, 30000);
 
     async function sha256Hex(text) {
@@ -710,6 +710,25 @@
       return String(v || "").replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
     }
     function randomPin4() { return String(Math.floor(1000 + Math.random() * 9000)); }
+
+    function checkBackupReminder() {
+      const banner = document.getElementById("backupReminderBanner");
+      if (!banner) return;
+      const last = Number(localStorage.getItem("ibn_manzoor_last_backup") || 0);
+      const days = last ? Math.floor((Date.now() - last) / 86400000) : 999;
+      if (days >= 7) {
+        document.getElementById("backupReminderText").textContent = last
+          ? `تذكير بالأرشفة: مضى ${days} يوم على آخر تصدير احتياطي.`
+          : "تذكير بالأرشفة: لم تقم بتصدير نسخة احتياطية بعد.";
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+    function markBackupDone() {
+      localStorage.setItem("ibn_manzoor_last_backup", String(Date.now()));
+      checkBackupReminder();
+    }
 
     db.ref(".info/connected").on("value", (snap) => {
       const el = document.getElementById("connStatus");
@@ -732,6 +751,7 @@
     function refreshAllUI() {
       populateSectionSelects();
       populateAssignmentSelects();
+      renderStudentSummaryStrip();
       renderStudentAssignmentStatusGrid();
       renderStudentPendingAlert();
       renderDeadlineHint();
@@ -743,6 +763,7 @@
       renderSubmissionsTable();
       renderCurrentStudentsList();
       renderManageLists();
+      checkBackupReminder();
       document.getElementById("driveUrlInput").value = state.settings.driveUrl || DEFAULT_DRIVE_URL;
       document.getElementById("adminPinInput").value = state.settings.adminPin || "1234";
       document.getElementById("academicYearInput").value = state.settings.academicYear || getDefaultAcademicYear();
@@ -823,6 +844,7 @@
       document.getElementById("stuWelcomeName").textContent = found.name;
       document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
       document.getElementById("stuAcademicYearLabel").textContent = state.settings.academicYear || getDefaultAcademicYear();
+      renderStudentSummaryStrip();
       renderStudentAssignmentStatusGrid();
       renderStudentPendingAlert();
       renderDeadlineHint();
@@ -878,37 +900,81 @@
       const hint = document.getElementById("stuDeadlineHint");
       if (!sel || !hint) return;
       const asn = state.assignments[sel.value];
-      if (!asn || !asn.deadline) {
-        hint.textContent = "الموعد النهائي: مفتوح";
-        return;
-      }
+      if (!asn || !asn.deadline) { hint.textContent = "الموعد النهائي: مفتوح"; return; }
       const overdue = Date.now() > Number(asn.deadline);
       hint.className = `text-[11px] font-bold ${overdue ? "text-rose-600" : "text-slate-600"}`;
       hint.textContent = `الموعد: ${new Date(Number(asn.deadline)).toLocaleString("ar-SA")}`;
     }
 
+    function getSubmissionStatus(s) {
+      return s && s.status ? s.status : "accepted";
+    }
+
+    function getStudentLatestSubmissionByAssignment(stuId) {
+      const map = {};
+      Object.values(state.submissions || {})
+        .filter(s => s.studentId === stuId)
+        .sort((a, b) => a.timestamp - b.timestamp)
+        .forEach(s => { map[s.assignmentId] = s; });
+      return map;
+    }
+
+    function renderStudentSummaryStrip() {
+      const box = document.getElementById("studentSummaryStrip");
+      if (!box || !activeStudent) return;
+      const asnEntries = Object.entries(state.assignments || {});
+      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
+      const sentCount = asnEntries.filter(([id]) => !!latestMap[id]).length;
+      const missingCount = asnEntries.length - sentCount;
+      const rejectedCount = asnEntries.filter(([id]) => latestMap[id] && getSubmissionStatus(latestMap[id]) === "rejected").length;
+      const acceptedCount = asnEntries.filter(([id]) => latestMap[id] && getSubmissionStatus(latestMap[id]) === "accepted").length;
+
+      box.innerHTML = `
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-bold text-emerald-800">تم إرساله</div><div class="text-xl font-extrabold text-emerald-950">${sentCount}</div></div>
+        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-[11px] font-bold text-rose-800">لم يُرسل بعد</div><div class="text-xl font-extrabold text-rose-950">${missingCount}</div></div>
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><div class="text-[11px] font-bold text-amber-800">مرفوض / ناقص</div><div class="text-xl font-extrabold text-amber-950">${rejectedCount}</div></div>
+        <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200"><div class="text-[11px] font-bold text-teal-800">مقبول</div><div class="text-xl font-extrabold text-teal-950">${acceptedCount}</div></div>
+      `;
+    }
+
     function renderStudentAssignmentStatusGrid() {
       const grid = document.getElementById("studentAssignmentStatusGrid");
       if (!grid || !activeStudent) return;
-      const submittedIds = new Set(
-        Object.values(state.submissions || {})
-          .filter(s => s.studentId === activeStudent.id)
-          .map(s => s.assignmentId)
-      );
+      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
       const entries = Object.entries(state.assignments || {});
       if (!entries.length) { grid.innerHTML = ""; return; }
       grid.innerHTML = entries.map(([id, item]) => {
-        const isDone = submittedIds.has(id);
+        const sub = latestMap[id];
+        const st = sub ? getSubmissionStatus(sub) : "missing";
+        const isRejected = st === "rejected";
+        const isPending = st === "pending";
+        const isDone = !!sub;
         const isOverdue = !isDone && item.deadline && Date.now() > Number(item.deadline);
-        const boxClass = isDone ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-rose-50 border-rose-200 text-rose-950";
-        const badgeClass = isDone ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800";
-        const label = isDone ? "تم التسليم" : (isOverdue ? "لم يُسلّم (متأخر)" : "لم يُسلّم");
+
+        let boxClass = "bg-rose-50 border-rose-200 text-rose-950";
+        let badgeClass = "bg-rose-100 text-rose-800";
+        let label = isOverdue ? "لم يُسلّم (متأخر)" : "لم يُسلّم";
+        if (isRejected) {
+          boxClass = "bg-amber-50 border-amber-300 text-amber-950";
+          badgeClass = "bg-amber-100 text-amber-900";
+          label = "مرفوض — أعد التسليم";
+        } else if (isPending) {
+          boxClass = "bg-sky-50 border-sky-200 text-sky-950";
+          badgeClass = "bg-sky-100 text-sky-900";
+          label = "قيد المراجعة";
+        } else if (isDone) {
+          boxClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
+          badgeClass = "bg-emerald-100 text-emerald-900";
+          label = "مقبول";
+        }
+
         return `
           <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="text-right p-3 rounded-2xl border ${boxClass} hover:brightness-95 transition flex flex-col gap-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-xs sm:text-sm truncate">${item.title}</span>
               <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${badgeClass}">${label}</span>
             </div>
+            ${sub?.feedback ? `<span class="text-[11px] font-bold opacity-90 break-words">ملاحظة: ${sub.feedback}</span>` : ""}
             ${item.deadline ? `<span class="text-[11px] opacity-75">الموعد: ${new Date(Number(item.deadline)).toLocaleString("ar-SA")}</span>` : ""}
           </button>
         `;
@@ -918,25 +984,24 @@
     function renderStudentPendingAlert() {
       const box = document.getElementById("studentPendingAlert");
       if (!box || !activeStudent) return;
-      const submittedIds = new Set(
-        Object.values(state.submissions || {})
-          .filter(s => s.studentId === activeStudent.id)
-          .map(s => s.assignmentId)
-      );
-      const pending = Object.entries(state.assignments || {}).filter(([id]) => !submittedIds.has(id));
+      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
+      const pending = Object.entries(state.assignments || {}).filter(([id]) => !latestMap[id] || getSubmissionStatus(latestMap[id]) === "rejected");
       if (!pending.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
       box.className = "mb-4 rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 text-sm space-y-2";
       box.innerHTML = `
         <div class="font-extrabold flex items-center gap-1.5">
           <span>⏳</span>
-          <span>تنبيه: لديك ${pending.length} من الواجبات أو البحوث غير المسلمة بعد:</span>
+          <span>تنبيه: لديك ${pending.length} من التكليفات تحتاج إلى إرسال أو إعادة تسليم:</span>
         </div>
         <div class="flex flex-wrap gap-2">
-          ${pending.map(([id, item]) => `
-            <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">
-              ${item.title} — اختيار للرفع
-            </button>
-          `).join("")}
+          ${pending.map(([id, item]) => {
+            const needResubmit = latestMap[id] && getSubmissionStatus(latestMap[id]) === "rejected";
+            return `
+              <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">
+                ${item.title} ${needResubmit ? "(إعادة تسليم)" : "(اختيار للرفع)"}
+              </button>
+            `;
+          }).join("")}
         </div>
       `;
       box.classList.remove("hidden");
@@ -980,6 +1045,8 @@
       if (!asnId) return showFeedback("يرجى اختيار الواجب.", false);
       if (!selectedFile) return showFeedback("يرجى اختيار ملف لرفعه.", false);
 
+      const prevCount = Object.values(state.submissions || {}).filter(s => s.studentId === activeStudent.id && s.assignmentId === asnId).length;
+      const version = prevCount + 1;
       const secName = state.sections[activeStudent.sectionId] || activeStudent.sectionId;
       const asnObj = state.assignments[asnId] || { title: asnId, deadline: 0 };
       const asnName = asnObj.title;
@@ -1005,7 +1072,7 @@
             section: secName,
             studentFolder: `${activeStudent.name} (${activeStudent.nationalId})`,
             studentName: activeStudent.name,
-            fileName: `${asnName} - ${selectedFile.name}`,
+            fileName: `${asnName} - v${version} - ${selectedFile.name}`,
             mimeType: selectedFile.type || "application/octet-stream",
             base64Data
           })
@@ -1015,23 +1082,23 @@
 
         bar.style.width = "90%"; pct.textContent = "90%"; txt.textContent = "جاري حفظ السجل...";
         const newSub = {
-          academicYear,
-          sectionId: activeStudent.sectionId, sectionName: secName,
+          academicYear, sectionId: activeStudent.sectionId, sectionName: secName,
           studentId: activeStudent.id, studentName: activeStudent.name,
-          assignmentId: asnId, assignmentName: asnName,
+          assignmentId: asnId, assignmentName: asnName, version,
           fileName: selectedFile.name, fileUrl: result.fileUrl || "",
-          note, score: "", feedback: "", isLate: isLateSubmission, timestamp: Date.now()
+          note, score: "", feedback: "", status: "accepted", isLate: isLateSubmission, timestamp: Date.now()
         };
         const ref = await db.ref("portal/submissions").push(newSub);
         state.submissions[ref.key] = newSub;
 
         bar.style.width = "100%"; pct.textContent = "100%"; txt.textContent = "اكتمل الرفع!";
-        showFeedback(isLateSubmission
-          ? "✅ تم رفع ملفك (مسجّل كمتأخر عن الموعد النهائي)."
-          : "✅ تم رفع ملفك بنجاح وحفظه بخصوصية في حساب المعلم.", true);
+        showFeedback(`✅ تم رفع النسخة (v${version}) بنجاح وحُفظت كـ «مقبول» مبدئياً (ما لم يطرأ تعديل لاحق من المعلم).`, true);
         selectedFile = null; document.getElementById("fileInput").value = "";
         document.getElementById("selectedFileBadge").classList.add("hidden");
         document.getElementById("stuNote").value = "";
+        document.getElementById("chkCover").checked = false;
+        document.getElementById("chkComplete").checked = false;
+        renderStudentSummaryStrip();
         renderStudentAssignmentStatusGrid();
         renderStudentPendingAlert();
         renderStudentHistory();
@@ -1050,18 +1117,26 @@
         .filter(s => s.studentId === activeStudent.id)
         .sort((a, b) => b.timestamp - a.timestamp);
       if (!list.length) { box.innerHTML = "لا توجد تسليمات مسجلة لك حتى الآن."; return; }
-      box.innerHTML = list.map(s => `
-        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
-          <div class="min-w-0">
-            <div class="font-bold text-slate-800 break-words">${s.assignmentName} — <span class="text-emerald-800">${s.fileName}</span></div>
-            <div class="text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : ""}</div>
-            ${s.feedback ? `<div class="text-xs text-teal-800 mt-1 break-words">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
+      box.innerHTML = list.map(s => {
+        const st = getSubmissionStatus(s);
+        const isRejected = st === "rejected";
+        const isPending = st === "pending";
+        const cardCls = isRejected ? "bg-amber-50 border-amber-300" : "bg-emerald-50/70 border-emerald-200";
+        const badgeCls = isRejected ? "bg-amber-100 text-amber-900" : (isPending ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-900");
+        const statusTxt = isRejected ? "مرفوض — يحتاج إعادة تسليم" : (isPending ? "قيد المراجعة" : "مقبول");
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${cardCls}">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 break-words">${s.assignmentName} (v${s.version || 1}) — <span class="text-emerald-800">${s.fileName}</span></div>
+              <div class="text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
+              ${s.feedback ? `<div class="text-xs text-rose-800 font-bold mt-1 break-words">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${badgeCls}">
+              ${statusTxt}${s.score ? ` • ${s.score}` : ""}
+            </span>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-            ${s.score ? `الدرجة: ${s.score}` : "تم التسليم"}
-          </span>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function renderTeacherStats() {
@@ -1069,7 +1144,7 @@
       Object.values(state.students).forEach(sec => totalStu += Object.keys(sec || {}).length);
       document.getElementById("statStudents").textContent = totalStu;
       const subs = Object.values(state.submissions);
-      document.getElementById("statPending").textContent = subs.filter(s => !s.score).length;
+      document.getElementById("statPending").textContent = subs.filter(s => getSubmissionStatus(s) === "pending").length;
     }
 
     function renderTracker() {
@@ -1152,7 +1227,46 @@
       `).join("");
     }
 
-    // Matrix (Students vs All Assignments)
+    function copyLateReminderMessage() {
+      const asnId = document.getElementById("trackerAssignment").value;
+      const asnTitle = asnId && state.assignments[asnId] ? state.assignments[asnId].title : "التكليفات المطلوبة";
+      const lateNames = latestTrackerRows.filter(r => !r.done).map((r, i) => `${i + 1}. ${r.name} (${r.sectionName})`);
+      if (!lateNames.length) return alert("لا يوجد طلاب متأخرون في الفلتر الحالي.");
+      const msg = `تذكير — ثانوية ابن منظور بجدة\nالمطلوب: ${asnTitle}\nالطلاب غير المسلّمين حالياً (${lateNames.length}):\n${lateNames.join("\n")}\nيرجى المبادرة بالرفع عبر المنصة قبل انتهاء الموعد.`;
+      navigator.clipboard?.writeText(msg);
+      alert("✅ تم نسخ رسالة التذكير للمتأخرين إلى الحافظة.");
+    }
+
+    function openWeeklyReportModal() {
+      const secId = document.getElementById("trackerSection").value;
+      const secTitle = secId ? state.sections[secId] : "جميع الشعب";
+      const total = latestTrackerRows.length;
+      const done = latestTrackerRows.filter(r => r.done).length;
+      const late = latestTrackerRows.filter(r => !r.done);
+      const rate = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("weeklyReportContent").innerHTML = `
+        <div class="text-center border-b pb-3">
+          <div class="font-extrabold text-lg text-emerald-950">تقرير متابعة الواجبات والبحوث الأسبوعي</div>
+          <div class="text-xs text-slate-500">ثانوية ابن منظور بجدة • العام الدراسي: ${state.settings.academicYear || ""}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-slate-50 border"><b>الشعبة:</b> ${secTitle}</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border"><b>نسبة الإنجاز:</b> ${rate}% (${done}/${total})</div>
+          <div class="p-2.5 rounded-xl bg-rose-50 border"><b>المتأخرون:</b> ${late.length}</div>
+        </div>
+        <div>
+          <div class="font-extrabold mb-1">أبرز المتأخرين / غير المسلّمين:</div>
+          <div class="text-xs bg-slate-50 p-3 rounded-xl border">${late.length ? late.map(r => `• ${r.name} (${r.sectionName})`).join("<br>") : "لا يوجد متأخرون."}</div>
+        </div>
+        <div class="flex justify-between pt-4 text-xs font-bold text-slate-700 border-t">
+          <span>المعلم المشرف: سهيل محمد أبو زهير</span>
+          <span>مدير المدرسة: الأستاذ إبراهيم السحاري</span>
+        </div>
+      `;
+      document.getElementById("weeklyReportModal").classList.remove("hidden");
+    }
+
     function renderAssignmentsMatrix() {
       const sel = document.getElementById("matrixSection");
       const thead = document.getElementById("matrixThead");
@@ -1167,39 +1281,24 @@
 
       const studentRows = [];
       secEntries.forEach(([secId, secName]) => {
-        const stuMap = state.students[secId] || {};
-        Object.entries(stuMap)
+        Object.entries(state.students[secId] || {})
           .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"))
-          .forEach(([stuId, stu]) => {
-            studentRows.push({ stuId, name: stu.name, secId, secName });
-          });
+          .forEach(([stuId, stu]) => studentRows.push({ stuId, name: stu.name, secId, secName }));
       });
-
-      if (badge) {
-        badge.textContent = `عدد الطلاب: ${studentRows.length} • عدد التكليفات: ${asnEntries.length}`;
-      }
+      if (badge) badge.textContent = `عدد الطلاب: ${studentRows.length} • عدد التكليفات: ${asnEntries.length}`;
 
       thead.innerHTML = `
         <tr class="bg-slate-100 text-slate-700">
           <th class="p-3 rounded-tr-xl">م</th>
           <th class="p-3">الطالب</th>
           <th class="p-3">الشعبة</th>
-          ${asnEntries.map(([, a], idx) => `
-            <th class="p-3 ${idx === asnEntries.length - 1 ? "rounded-tl-xl" : ""}">
-              <div class="font-extrabold">${a.title}</div>
-              ${a.deadline ? `<div class="text-[10px] text-slate-500 font-normal">${new Date(Number(a.deadline)).toLocaleDateString("ar-SA")}</div>` : ""}
-            </th>
-          `).join("")}
+          ${asnEntries.map(([, a], idx) => `<th class="p-3 ${idx === asnEntries.length - 1 ? "rounded-tl-xl" : ""}"><div class="font-extrabold">${a.title}</div></th>`).join("")}
         </tr>
       `;
-
       if (!studentRows.length) {
-        const cols = 3 + asnEntries.length;
-        tbody.innerHTML = `<tr><td colspan="${cols}" class="p-6 text-center text-slate-400">لا يوجد طلاب في الشعبة المحددة</td></tr>`;
-        mob.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">لا يوجد طلاب في الشعبة المحددة</div>`;
-        return;
+        tbody.innerHTML = `<tr><td colspan="${3 + asnEntries.length}" class="p-6 text-center text-slate-400">لا يوجد طلاب في الشعبة المحددة</td></tr>`;
+        mob.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">لا يوجد طلاب في الشعبة المحددة</div>`; return;
       }
-
       const subsList = Object.values(state.submissions || {});
       tbody.innerHTML = studentRows.map((row, i) => `
         <tr class="hover:bg-slate-50">
@@ -1207,28 +1306,27 @@
           <td class="p-3 font-bold">${row.name}</td>
           <td class="p-3 text-xs text-slate-600">${row.secName}</td>
           ${asnEntries.map(([asnId]) => {
-            const done = subsList.some(s => s.studentId === row.stuId && s.assignmentId === asnId);
-            return `
-              <td class="p-3 ${done ? "bg-emerald-50/70" : "bg-rose-50/70"}">
-                <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${done ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">
-                  ${done ? "تم التسليم" : "لم يُسلّم"}
-                </span>
-              </td>
-            `;
+            const matches = subsList.filter(s => s.studentId === row.stuId && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp);
+            const last = matches[0];
+            if (!last) return `<td class="p-3 bg-rose-50/70"><span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-700">لم يُسلّم</span></td>`;
+            const st = getSubmissionStatus(last);
+            const tag = st === "rejected" ? "مرفوض" : (st === "pending" ? "مراجعة" : (last.isLate ? "متأخر" : "مقبول"));
+            const cls = st === "rejected" ? "bg-amber-100 text-amber-900" : (st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800");
+            return `<td class="p-3 ${st === "rejected" ? "bg-amber-50/70" : "bg-emerald-50/70"}"><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${cls}">${tag}</span></td>`;
           }).join("")}
         </tr>
       `).join("");
-
       mob.innerHTML = studentRows.map((row, i) => `
         <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-slate-800">${i + 1}. ${row.name}</span>
-            <span class="text-xs text-slate-500">${row.secName}</span>
-          </div>
+          <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-slate-800">${i + 1}. ${row.name}</span><span class="text-xs text-slate-500">${row.secName}</span></div>
           <div class="flex flex-wrap gap-1.5">
             ${asnEntries.map(([asnId, a]) => {
-              const done = subsList.some(s => s.studentId === row.stuId && s.assignmentId === asnId);
-              return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold ${done ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">${a.title}: ${done ? "تم التسليم" : "لم يُسلّم"}</span>`;
+              const last = subsList.filter(s => s.studentId === row.stuId && s.assignmentId === asnId).sort((x, y) => y.timestamp - x.timestamp)[0];
+              if (!last) return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-700">${a.title}: لم يُسلّم</span>`;
+              const st = getSubmissionStatus(last);
+              const cls = st === "rejected" ? "bg-amber-100 text-amber-900" : (st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800");
+              const lbl = st === "rejected" ? "مرفوض" : (st === "pending" ? "مراجعة" : "مقبول");
+              return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold ${cls}">${a.title}: ${lbl}</span>`;
             }).join("")}
           </div>
         </div>
@@ -1243,22 +1341,21 @@
       const lines = [["م", "الطالب", "الشعبة", ...asnEntries.map(([, a]) => a.title)].map(h => `"${String(h).replace(/"/g, '""')}"`).join(",")];
       let idx = 1;
       secEntries.forEach(([secId, secName]) => {
-        Object.entries(state.students[secId] || {})
-          .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"))
-          .forEach(([stuId, stu]) => {
-            const cells = [idx++, stu.name, secName];
-            asnEntries.forEach(([asnId]) => {
-              const done = subsList.some(s => s.studentId === stuId && s.assignmentId === asnId);
-              cells.push(done ? "تم التسليم" : "لم يُسلّم");
-            });
-            lines.push(cells.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
+        Object.entries(state.students[secId] || {}).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar")).forEach(([stuId, stu]) => {
+          const cells = [idx++, stu.name, secName];
+          asnEntries.forEach(([asnId]) => {
+            const last = subsList.filter(s => s.studentId === stuId && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp)[0];
+            if (!last) cells.push("لم يُسلّم");
+            else {
+              const st = getSubmissionStatus(last);
+              cells.push(st === "rejected" ? "مرفوض" : (st === "pending" ? "قيد المراجعة" : (last.isLate ? "مقبول (متأخر)" : "مقبول")));
+            }
           });
+          lines.push(cells.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
+        });
       });
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "مصفوفة_الطلاب_والتكليفات.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "مصفوفة_الطلاب_والتكليفات.csv"; a.click();
     }
 
     function exportTrackerCSV() {
@@ -1290,6 +1387,11 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `كشف_الشعبة_${secName}.csv`; a.click();
     }
 
+    function exportFullJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `نسخة_احتياطية_ابن_منظور_${Date.now()}.json`; a.click();
+    }
+
     function renderSubmissionsTable() {
       const fSec = document.getElementById("filterSection").value;
       const fAsn = document.getElementById("filterAssignment").value;
@@ -1303,46 +1405,53 @@
       const mob = document.getElementById("submissionsMobileCards");
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد تسليمات مطابقة</td></tr>`;
-        mob.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">لا توجد تسليمات مطابقة</div>`;
-        return;
+        mob.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">لا توجد تسليمات مطابقة</div>`; return;
       }
-      tbody.innerHTML = rows.map(([id, s]) => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 font-bold">${s.studentName}</td>
-          <td class="p-3">${s.sectionName}</td>
-          <td class="p-3">${s.assignmentName}</td>
-          <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
-          <td class="p-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")}</td>
-          <td class="p-3"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${s.score || "بانتظار التقييم"}</span></td>
-          <td class="p-3 no-print flex gap-1.5">
-            <button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
-            <button onclick="deleteSubmission('${id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
-          </td>
-        </tr>
-      `).join("");
-      mob.innerHTML = rows.map(([id, s]) => `
-        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-slate-800">${s.studentName}</span>
-            <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${s.score ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${s.score || "بانتظار التقييم"}</span>
-          </div>
-          <div class="text-xs text-slate-600 break-words">${s.sectionName} • ${s.assignmentName}</div>
-          <div class="text-xs break-all">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</div>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] text-slate-400">${new Date(s.timestamp).toLocaleString("ar-SA")}</span>
-            <div class="flex gap-2">
-              <button onclick="openGradeModal('${id}')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
-              <button onclick="deleteSubmission('${id}')" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+      tbody.innerHTML = rows.map(([id, s]) => {
+        const st = getSubmissionStatus(s);
+        const stBadge = st === "rejected" ? "bg-amber-100 text-amber-900" : (st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800");
+        const stText = st === "rejected" ? "مرفوض" : (st === "pending" ? "قيد المراجعة" : "مقبول");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold">${s.studentName}</td>
+            <td class="p-3">${s.sectionName}</td>
+            <td class="p-3">${s.assignmentName} <span class="text-[11px] text-slate-400">(v${s.version || 1})</span></td>
+            <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
+            <td class="p-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")}</td>
+            <td class="p-3"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${stBadge}">${stText}${s.score ? ` • ${s.score}` : ""}</span></td>
+            <td class="p-3 no-print flex gap-1.5">
+              <button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
+              <button onclick="deleteSubmission('${id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      mob.innerHTML = rows.map(([id, s]) => {
+        const st = getSubmissionStatus(s);
+        const stBadge = st === "rejected" ? "bg-amber-100 text-amber-900" : (st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800");
+        const stText = st === "rejected" ? "مرفوض" : (st === "pending" ? "قيد المراجعة" : "مقبول");
+        return `
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-sm">
+            <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-slate-800">${s.studentName}</span><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${stBadge}">${stText}${s.score ? ` • ${s.score}` : ""}</span></div>
+            <div class="text-xs text-slate-600 break-words">${s.sectionName} • ${s.assignmentName} (v${s.version || 1})</div>
+            <div class="text-xs break-all">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-400">${new Date(s.timestamp).toLocaleString("ar-SA")}</span>
+              <div class="flex gap-2">
+                <button onclick="openGradeModal('${id}')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
+                <button onclick="deleteSubmission('${id}')" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function openGradeModal(subId) {
       currentGradeSubId = subId;
       const s = state.submissions[subId];
       document.getElementById("gradeStudentLabel").textContent = `${s.studentName} — ${s.assignmentName}`;
+      document.getElementById("gradeStatusInput").value = getSubmissionStatus(s);
       document.getElementById("gradeScoreInput").value = s.score || "";
       document.getElementById("gradeFeedbackInput").value = s.feedback || "";
       document.getElementById("gradeModal").classList.remove("hidden");
@@ -1350,6 +1459,7 @@
     function saveGrade() {
       if (!currentGradeSubId) return;
       db.ref("portal/submissions/" + currentGradeSubId).update({
+        status: document.getElementById("gradeStatusInput").value,
         score: document.getElementById("gradeScoreInput").value.trim(),
         feedback: document.getElementById("gradeFeedbackInput").value.trim()
       });
@@ -1359,19 +1469,19 @@
 
     function exportCSV() {
       const subs = Object.values(state.submissions);
-      const header = ["الطالب", "الشعبة", "الواجب", "الملف", "الرابط", "الدرجة", "الملاحظات", "التاريخ"];
+      const header = ["الطالب", "الشعبة", "الواجب", "النسخة", "الحالة", "الملف", "الرابط", "الدرجة", "الملاحظات", "التاريخ"];
       const lines = [header.join(",")];
       subs.forEach(s => lines.push([
         `"${(s.studentName || "").replace(/"/g, '""')}"`, `"${(s.sectionName || "").replace(/"/g, '""')}"`,
-        `"${(s.assignmentName || "").replace(/"/g, '""')}"`, `"${(s.fileName || "").replace(/"/g, '""')}"`,
-        `"${s.fileUrl || ""}"`, `"${s.score || ""}"`, `"${(s.feedback || "").replace(/"/g, '""')}"`,
-        `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
+        `"${(s.assignmentName || "").replace(/"/g, '""')}"`, s.version || 1, `"${getSubmissionStatus(s)}"`,
+        `"${(s.fileName || "").replace(/"/g, '""')}"`, `"${s.fileUrl || ""}"`, `"${s.score || ""}"`,
+        `"${(s.feedback || "").replace(/"/g, '""')}"`, `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
       ].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "تقرير_الواجبات.csv"; a.click();
     }
 
-    // Students CRUD & Transfer
+    // Students CRUD & Smart Import
     async function addSingleStudent() {
       const secId = document.getElementById("impSectionSelect").value;
       const name = document.getElementById("singleStuName").value.trim();
@@ -1456,14 +1566,27 @@
       alert(`✅ تم نقل ${stu.name} إلى ${targetSecName}.`);
     }
 
-    function buildRecordFromRow(cols) {
-      const name = String(cols[0] || "").trim();
-      const nationalId = normalizeDigits(cols[1]);
-      const phone = normalizeDigits(cols[2]);
-      const pin = normalizeDigits(cols[3]) || randomPin4();
+    function mapHeaderRow(headerRow) {
+      const idx = { name: 0, nid: 1, phone: 2, pin: 3 };
+      headerRow.forEach((h, i) => {
+        const s = String(h || "").toLowerCase();
+        if (s.includes("اسم") || s.includes("name")) idx.name = i;
+        else if (s.includes("هوي") || s.includes("سجل") || s.includes("id")) idx.nid = i;
+        else if (s.includes("جوال") || s.includes("هاتف") || s.includes("phone")) idx.phone = i;
+        else if (s.includes("pin") || s.includes("رمز") || s.includes("سر")) idx.pin = i;
+      });
+      return idx;
+    }
+
+    function buildRecordFromRow(cols, idx = { name: 0, nid: 1, phone: 2, pin: 3 }) {
+      const name = String(cols[idx.name] || "").trim();
+      const nationalId = normalizeDigits(cols[idx.nid]);
+      const phone = normalizeDigits(cols[idx.phone]);
+      const pin = normalizeDigits(cols[idx.pin]) || randomPin4();
       if (name.length < 3 || nationalId.length < 6) return null;
       return { name, nationalId, phoneLast4: phone.slice(-4), pin };
     }
+
     function parseBulkText() {
       document.getElementById("bulkNamesText").value.split(/\r?\n/).forEach(line => {
         if (!line.trim()) return;
@@ -1480,7 +1603,14 @@
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(buf, { type: "array" });
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
-          rows.forEach(r => { if (r && r.length) { const rec = buildRecordFromRow(r); if (rec) previewRecords.push(rec); } });
+          if (rows.length) {
+            const first = rows[0] || [];
+            const looksLikeHeader = first.some(c => /اسم|هوي|جوال|pin|رمز|name|id/i.test(String(c || "")));
+            const idx = looksLikeHeader ? mapHeaderRow(first) : { name: 0, nid: 1, phone: 2, pin: 3 };
+            rows.slice(looksLikeHeader ? 1 : 0).forEach(r => {
+              if (r && r.length) { const rec = buildRecordFromRow(r, idx); if (rec) previewRecords.push(rec); }
+            });
+          }
         } else if (ext === "docx") {
           const buf = await file.arrayBuffer();
           const res = await mammoth.extractRawText({ arrayBuffer: buf });
@@ -1630,15 +1760,12 @@
     function setAssignmentDeadline(k, isoVal) {
       const ts = isoVal ? new Date(isoVal).getTime() : 0;
       const current = state.assignments[k] || {};
-      const createdAt = current.createdAt || Date.now();
-      db.ref(`portal/assignments/${k}`).update({ deadline: ts, createdAt });
+      db.ref(`portal/assignments/${k}`).update({ deadline: ts, createdAt: current.createdAt || Date.now() });
     }
     function shiftAssignmentDeadline(k, hours) {
       const current = state.assignments[k] || {};
       const base = Number(current.deadline || Date.now());
-      const next = base + hours * 3600 * 1000;
-      const createdAt = current.createdAt || Date.now();
-      db.ref(`portal/assignments/${k}`).update({ deadline: next, createdAt });
+      db.ref(`portal/assignments/${k}`).update({ deadline: base + hours * 3600 * 1000, createdAt: current.createdAt || Date.now() });
     }
 
     function saveCloudSettings() {
@@ -1654,42 +1781,28 @@
     async function confirmPhraseStep(firstMessage, requiredWord) {
       if (!confirm(firstMessage)) return false;
       const typed = prompt(`للتأكيد النهائي، اكتب كلمة (${requiredWord}) بالضبط:`);
-      if ((typed || "").trim() !== requiredWord) {
-        alert("تم إلغاء التصفير؛ لم تتطابق كلمة التأكيد.");
-        return false;
-      }
+      if ((typed || "").trim() !== requiredWord) { alert("تم إلغاء التصفير؛ لم تتطابق كلمة التأكيد."); return false; }
       return true;
     }
 
     async function resetSubmissionsDoubleConfirm() {
-      const ok = await confirmPhraseStep(
-        "الخطوة 1 من 2: سيتم حذف جميع التسليمات والإحصائيات والدرجات الحالية نهائياً. هل صدّرت نسخة CSV للأرشيف؟",
-        "تصفير"
-      );
+      const ok = await confirmPhraseStep("الخطوة 1 من 2: سيتم حذف جميع التسليمات والإحصائيات والدرجات الحالية نهائياً. هل صدّرت نسخة CSV للأرشيف؟", "تصفير");
       if (!ok) return;
       await db.ref("portal/submissions").remove();
-      state.submissions = {};
-      refreshAllUI();
-      alert("✅ تم مسح التسليمات والإحصائيات بنجاح.");
+      state.submissions = {}; refreshAllUI(); alert("✅ تم مسح التسليمات والإحصائيات بنجاح.");
     }
 
     async function resetForNewCohortDoubleConfirm(includeAssignments) {
       const scopeText = includeAssignments
         ? "الطلاب والتسليمات والواجبات (مع الإبقاء على الشعب وإعدادات الربط)"
         : "الطلاب والتسليمات (مع الإبقاء على الشعب والواجبات وإعدادات الربط)";
-      const ok = await confirmPhraseStep(
-        `الخطوة 1 من 2: سيتم حذف ${scopeText} نهائياً لتجهيز المنصة لدفعة جديدة.`,
-        "دفعة جديدة"
-      );
+      const ok = await confirmPhraseStep(`الخطوة 1 من 2: سيتم حذف ${scopeText} نهائياً لتجهيز المنصة لدفعة جديدة.`, "دفعة جديدة");
       if (!ok) return;
       const updates = { "portal/submissions": null, "portal/students": null };
       if (includeAssignments) updates["portal/assignments"] = null;
       await db.ref().update(updates);
-      state.submissions = {};
-      state.students = {};
-      if (includeAssignments) state.assignments = {};
-      refreshAllUI();
-      alert("✅ تم تصفير المنصة وتجهيزها للطلاب الجدد.");
+      state.submissions = {}; state.students = {}; if (includeAssignments) state.assignments = {};
+      refreshAllUI(); alert("✅ تم تصفير المنصة وتجهيزها للطلاب الجدد.");
     }
   </script>
 </body>
