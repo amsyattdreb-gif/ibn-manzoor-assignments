@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>منصة إدارة الواجبات والبحوث | ثانوية ابن منظور بجدة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23065f46'/%3E%3Crect x='14' y='14' width='22' height='30' rx='4' fill='%23a7f3d0'/%3E%3Crect x='22' y='19' width='22' height='30' rx='4' fill='%236ee7b7'/%3E%3Crect x='28' y='24' width='22' height='26' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -79,22 +80,10 @@
       <div id="studentLoginCard" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-5 min-w-0">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
-          <p class="text-slate-500 text-xs sm:text-sm mt-1">أدخل رقم الهوية الوطنية ثم الرمز السري (PIN) أو آخر 4 أرقام من رقم الجوال المسجل.</p>
+          <p class="text-slate-500 text-xs sm:text-sm mt-1">أدخل رقم الهوية الوطنية ثم رقم الجوال المسجل في منصة مدرستي (أو آخر 4 أرقام منه / رمز PIN).</p>
         </div>
 
-        <div id="externalDeadlineBarBox" class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-extrabold text-slate-800 truncate" id="extDeadlineTitle">مدة تسليم الواجبات والبحوث</span>
-            <span class="font-extrabold shrink-0" id="extDeadlinePct">100%</span>
-          </div>
-          <div class="deadline-track">
-            <div id="extDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
-          </div>
-          <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span id="extDeadlineRemaining">جاري الحساب...</span>
-            <span id="extDeadlineDate"></span>
-          </div>
-        </div>
+        <div id="externalDeadlineBarsGrid" class="space-y-2.5"></div>
 
         <div class="space-y-4">
           <div>
@@ -102,8 +91,8 @@
             <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1">الرمز السري (PIN) أو آخر 4 أرقام من الجوال</label>
-            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="10" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الجوال المسجل في مدرستي (أو آخر 4 أرقام / PIN)</label>
+            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="05xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <p id="stuLoginError" class="hidden text-xs text-rose-600 font-bold"></p>
           <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition">🔐 دخول إلى صفحتي</button>
@@ -121,7 +110,6 @@
           </div>
 
           <div id="studentSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4"></div>
-
           <div id="studentPendingAlert" class="hidden mb-4 rounded-2xl p-4 border text-sm"></div>
 
           <div class="mb-5">
@@ -145,6 +133,14 @@
                 <span id="stuDeadlineRemaining">جاري الحساب...</span>
                 <span id="stuDeadlineHint"></span>
               </div>
+            </div>
+
+            <div id="studentOtherDeadlinesSection" class="mt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold text-emerald-950">📊 أشرطة التسليم للبحوث والتكليفات الأخرى</h3>
+                <span class="text-[10px] text-slate-500">انقر للاختيار</span>
+              </div>
+              <div id="studentOtherDeadlinesGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
             </div>
           </div>
 
@@ -356,7 +352,7 @@
               <div class="grid sm:grid-cols-2 gap-2">
                 <input id="singleStuName" type="text" placeholder="الاسم الثلاثي / الرباعي" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
                 <input id="singleStuNationalId" type="text" inputmode="numeric" placeholder="رقم الهوية الوطنية" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
-                <input id="singleStuPhone" type="text" inputmode="numeric" placeholder="رقم الجوال (اختياري)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
+                <input id="singleStuPhone" type="text" inputmode="numeric" placeholder="رقم الجوال المسجل في مدرستي" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
                 <input id="singleStuPin" type="text" inputmode="numeric" placeholder="رمز PIN (تلقائي إذا تُرك فارغاً)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
               </div>
               <button onclick="addSingleStudent()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">حفظ الطالب في الشعبة</button>
@@ -394,7 +390,10 @@
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-slate-800">الطلاب المسجلون في الشعبة المختارة</h4>
-            <button onclick="exportCredentialsCSV()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-950">📄 تصدير كشف بيانات الدخول (PIN)</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openBroadcastWhatsAppModal()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">📢 رسالة عامة لقروب الواتساب</button>
+              <button onclick="exportCredentialsCSV()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-950">📄 تصدير كشف بيانات الدخول (PIN)</button>
+            </div>
           </div>
           <div id="currentStudentsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm"></div>
         </div>
@@ -563,6 +562,28 @@
     </div>
   </div>
 
+  <div id="whatsappLoginModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 id="waModalTitle" class="text-lg font-extrabold text-emerald-900">💬 رسالة دخول الطالب للواتساب</h3>
+        <button type="button" onclick="closeWhatsAppLoginModal()" class="text-slate-500 font-bold text-sm">✕</button>
+      </div>
+      <p id="waStudentMeta" class="text-xs text-slate-500 font-bold"></p>
+      <div id="waPhoneWrap">
+        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الجوال للإرسال المباشر (اختياري)</label>
+        <input id="waPhoneInput" type="text" inputmode="numeric" placeholder="9665xxxxxxxx أو 05xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left" dir="ltr" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">نص الرسالة الجاهزة</label>
+        <textarea id="waMessageText" rows="8" class="w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed bg-slate-50"></textarea>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="copyWhatsAppMessage()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm">📋 نسخ الرسالة</button>
+        <button type="button" onclick="openWhatsAppDirect()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm">🚀 إرسال واتساب</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="text-center text-xs text-slate-500 py-5 no-print px-3">
     منصة إدارة الواجبات والبحوث • ثانوية ابن منظور بجدة • جميع الحقوق محفوظة © 2026
   </footer>
@@ -692,10 +713,96 @@
       return withDeadline.length ? withDeadline[0][1] : (entries[0] ? entries[0][1] : null);
     }
 
+    function renderExternalDeadlineBars() {
+      const box = document.getElementById("externalDeadlineBarsGrid");
+      if (!box) return;
+      const now = Date.now();
+      const entries = Object.entries(state.assignments || {});
+      const sorted = [...entries].sort((a, b) => {
+        const da = Number(a[1].deadline || 0);
+        const dbv = Number(b[1].deadline || 0);
+        const aFuture = da > now ? 0 : (da > 0 ? 1 : 2);
+        const bFuture = dbv > now ? 0 : (dbv > 0 ? 1 : 2);
+        if (aFuture !== bFuture) return aFuture - bFuture;
+        if (da && dbv) return da - dbv;
+        return 0;
+      }).slice(0, 3);
+
+      if (!sorted.length) {
+        box.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-500">لا توجد تكليفات مضافة حالياً.</div>`;
+        return;
+      }
+
+      box.innerHTML = sorted.map(([, item]) => {
+        const m = computeDeadlineMetrics(item);
+        const c = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-slate-800 truncate">مدة التسليم: ${item.title}</span>
+              <span class="font-extrabold shrink-0" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
+            </div>
+            <div class="deadline-track">
+              <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${c.bar};"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>${m.remainingText}</span>
+              <span>${m.dateText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStudentOtherDeadlineBars() {
+      const grid = document.getElementById("studentOtherDeadlinesGrid");
+      const section = document.getElementById("studentOtherDeadlinesSection");
+      if (!grid || !section) return;
+
+      const entries = Object.entries(state.assignments || {});
+      if (!entries.length) { section.classList.add("hidden"); return; }
+      section.classList.remove("hidden");
+
+      const selectedId = document.getElementById("stuAssignmentSelect")?.value || "";
+      const latestMap = activeStudent ? getStudentLatestSubmissionByAssignment(activeStudent.id) : {};
+
+      grid.innerHTML = entries.map(([id, item]) => {
+        const m = computeDeadlineMetrics(item);
+        const color = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
+        const sub = latestMap[id];
+        const st = sub ? getSubmissionStatus(sub) : "missing";
+        let statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-rose-100 text-rose-800">لم يُسلّم</span>`;
+        if (st === "rejected") statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-900">مرفوض</span>`;
+        else if (st === "pending") statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-100 text-sky-900">مراجعة</span>`;
+        else if (sub) statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-900">مقبول</span>`;
+
+        const isCurrent = id === selectedId;
+        return `
+          <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="text-right p-3 rounded-2xl bg-white border ${isCurrent ? "border-emerald-600 ring-2 ring-emerald-500/20" : "border-slate-200"} hover:border-emerald-400 transition space-y-2 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-800 truncate">${item.title}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${statusBadge}
+                <span class="text-xs font-extrabold" style="color:${color.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
+              </div>
+            </div>
+            <div class="deadline-track">
+              <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${color.bar};"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500">
+              <span class="truncate">${m.remainingText}</span>
+              <span class="shrink-0">${item.deadline ? new Date(Number(item.deadline)).toLocaleDateString("ar-SA") : ""}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
     function renderAllDeadlineBars() {
-      paintDeadlineBar({ fill: "extDeadlineFill", pct: "extDeadlinePct", rem: "extDeadlineRemaining", title: "extDeadlineTitle", date: "extDeadlineDate" }, pickNearestAssignment());
+      renderExternalDeadlineBars();
       const stuSel = document.getElementById("stuAssignmentSelect");
       paintDeadlineBar({ fill: "stuDeadlineFill", pct: "stuDeadlinePct", rem: "stuDeadlineRemaining", title: "stuDeadlineTitle", date: null }, (stuSel && state.assignments[stuSel.value]) || pickNearestAssignment());
+      renderStudentOtherDeadlineBars();
       const trSel = document.getElementById("trackerAssignment");
       paintDeadlineBar({ fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" }, (trSel && trSel.value && state.assignments[trSel.value]) || pickNearestAssignment());
     }
@@ -709,7 +816,33 @@
     function normalizeDigits(v) {
       return String(v || "").replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
     }
+    function normalizePhoneVariants(raw) {
+      const digits = normalizeDigits(raw);
+      const variants = new Set();
+      if (!digits) return variants;
+      variants.add(digits);
+      if (digits.startsWith("966") && digits.length >= 12) {
+        const local = "0" + digits.slice(3);
+        variants.add(local);
+        variants.add(local.slice(-4));
+      } else if (digits.startsWith("05") && digits.length === 10) {
+        variants.add("966" + digits.slice(1));
+        variants.add(digits.slice(-4));
+      } else if (digits.length >= 4) {
+        variants.add(digits.slice(-4));
+      }
+      return variants;
+    }
     function randomPin4() { return String(Math.floor(1000 + Math.random() * 9000)); }
+
+    function formatSaudiWaPhone(raw) {
+      const digits = normalizeDigits(raw);
+      if (!digits) return "";
+      if (digits.startsWith("966")) return digits;
+      if (digits.startsWith("05") && digits.length === 10) return "966" + digits.slice(1);
+      if (digits.startsWith("5") && digits.length === 9) return "966" + digits;
+      return digits;
+    }
 
     function checkBackupReminder() {
       const banner = document.getElementById("backupReminderBanner");
@@ -812,24 +945,32 @@
       if (tab === "matrix") renderAssignmentsMatrix();
     }
 
-    // Student Login
     async function loginStudent() {
       const nid = normalizeDigits(document.getElementById("stuLoginNationalId").value);
       const secret = normalizeDigits(document.getElementById("stuLoginSecret").value);
       const errEl = document.getElementById("stuLoginError");
       errEl.classList.add("hidden");
       if (!nid || !secret) {
-        errEl.textContent = "يرجى إدخال رقم الهوية الوطنية والرمز السري أو آخر 4 أرقام من الجوال.";
+        errEl.textContent = "يرجى إدخال رقم الهوية الوطنية ورقم الجوال المسجل في مدرستي أو رمز PIN.";
         return errEl.classList.remove("hidden");
       }
       const nidHash = await sha256Hex(nid);
       const pinCandidate = await sha256Hex(`${nid}:${secret}`);
-      const phoneCandidate = await sha256Hex(`${nid}:phone:${secret.slice(-4)}`);
+      const variants = normalizePhoneVariants(secret);
+      const phoneHashes = new Set();
+      for (const v of variants) {
+        if (v.length === 4) phoneHashes.add(await sha256Hex(`${nid}:phone:${v}`));
+        if (v.length >= 9) phoneHashes.add(await sha256Hex(`${nid}:phonefull:${v}`));
+      }
+
       let found = null;
       Object.entries(state.students || {}).forEach(([secId, secMap]) => {
         Object.entries(secMap || {}).forEach(([stuId, stu]) => {
           if (!stu || stu.nationalIdHash !== nidHash) return;
-          if ((stu.pinHash && stu.pinHash === pinCandidate) || (secret.length >= 4 && stu.phoneLast4Hash && stu.phoneLast4Hash === phoneCandidate)) {
+          const okPin = stu.pinHash && stu.pinHash === pinCandidate;
+          const okLast4 = stu.phoneLast4Hash && phoneHashes.has(stu.phoneLast4Hash);
+          const okFull = stu.phoneFullHash && phoneHashes.has(stu.phoneFullHash);
+          if (okPin || okLast4 || okFull) {
             found = { id: stuId, sectionId: secId, name: stu.name, nationalId: nid };
           }
         });
@@ -1101,6 +1242,7 @@
         renderStudentSummaryStrip();
         renderStudentAssignmentStatusGrid();
         renderStudentPendingAlert();
+        renderStudentOtherDeadlineBars();
         renderStudentHistory();
       } catch (err) {
         showFeedback("حدث خطأ أثناء الرفع: " + err.message, false);
@@ -1481,7 +1623,6 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "تقرير_الواجبات.csv"; a.click();
     }
 
-    // Students CRUD & Smart Import
     async function addSingleStudent() {
       const secId = document.getElementById("impSectionSelect").value;
       const name = document.getElementById("singleStuName").value.trim();
@@ -1490,9 +1631,16 @@
       const pin = normalizeDigits(document.getElementById("singleStuPin").value) || randomPin4();
       if (!secId) return alert("اختر الشعبة أولاً.");
       if (name.length < 3 || nid.length < 6) return alert("أدخل اسم الطالب ورقم الهوية الوطنية بشكل صحيح.");
+      const variants = normalizePhoneVariants(phone);
+      const fullPhone = [...variants].find(v => v.length >= 9) || "";
+      const last4Phone = phone.length >= 4 ? phone.slice(-4) : "";
       await db.ref(`portal/students/${secId}`).push({
-        name, nationalIdHash: await sha256Hex(nid), pinHash: await sha256Hex(`${nid}:${pin}`),
-        phoneLast4Hash: phone.length >= 4 ? await sha256Hex(`${nid}:phone:${phone.slice(-4)}`) : "", pinHint: pin
+        name,
+        nationalIdHash: await sha256Hex(nid),
+        pinHash: await sha256Hex(`${nid}:${pin}`),
+        phoneLast4Hash: last4Phone ? await sha256Hex(`${nid}:phone:${last4Phone}`) : "",
+        phoneFullHash: fullPhone ? await sha256Hex(`${nid}:phonefull:${fullPhone}`) : "",
+        pinHint: pin
       });
       ["singleStuName", "singleStuNationalId", "singleStuPhone", "singleStuPin"].forEach(id => document.getElementById(id).value = "");
       alert(`✅ تم إضافة الطالب (${name}) • رمز PIN: ${pin}`);
@@ -1523,10 +1671,13 @@
       const updates = { name };
       if (nid.length >= 6) {
         const usePin = pin || current.pinHint || randomPin4();
+        const variants = normalizePhoneVariants(phone);
+        const fullPhone = [...variants].find(v => v.length >= 9) || "";
         updates.nationalIdHash = await sha256Hex(nid);
         updates.pinHash = await sha256Hex(`${nid}:${usePin}`);
         updates.pinHint = usePin;
         if (phone.length >= 4) updates.phoneLast4Hash = await sha256Hex(`${nid}:phone:${phone.slice(-4)}`);
+        if (fullPhone) updates.phoneFullHash = await sha256Hex(`${nid}:phonefull:${fullPhone}`);
       }
       await db.ref(`portal/students/${secId}/${stuId}`).update(updates);
       closeEditStudentModal();
@@ -1566,6 +1717,78 @@
       alert(`✅ تم نقل ${stu.name} إلى ${targetSecName}.`);
     }
 
+    function openWhatsAppLoginModal(secId, stuId) {
+      const stu = (state.students[secId] || {})[stuId];
+      if (!stu) return;
+      const secName = state.sections[secId] || secId;
+      const portalUrl = window.location.origin + window.location.pathname;
+      const pinText = stu.pinHint ? `\n• رمز الدخول البديل (PIN): ${stu.pinHint}` : "";
+
+      document.getElementById("waModalTitle").textContent = "💬 رسالة دخول الطالب للواتساب";
+      document.getElementById("waPhoneWrap").classList.remove("hidden");
+      document.getElementById("waStudentMeta").textContent = `الطالب: ${stu.name} • الشعبة: ${secName}`;
+      document.getElementById("waPhoneInput").value = "";
+      document.getElementById("waMessageText").value =
+`السلام عليكم ورحمة الله وبركاته،
+الطالب: ${stu.name} (${secName}) — ثانوية ابن منظور بجدة.
+
+للدخول إلى منصة إدارة الواجبات والبحوث:
+${portalUrl}
+
+طريقة الدخول:
+• رقم الهوية الوطنية للطالب.
+• رقم الجوال المسجل في منصة مدرستي (سواء رقمه الخاص أو رقم ولي أمره — أو آخر 4 أرقام منه).${pinText}
+
+في حال تعذّر الدخول يرجى التواصل مع المعلم: سهيل محمد أبو زهير.`;
+
+      document.getElementById("whatsappLoginModal").classList.remove("hidden");
+    }
+
+    function openBroadcastWhatsAppModal() {
+      const portalUrl = window.location.origin + window.location.pathname;
+      document.getElementById("waModalTitle").textContent = "📢 رسالة عامة لقروب الواتساب";
+      document.getElementById("waPhoneWrap").classList.add("hidden");
+      document.getElementById("waStudentMeta").textContent = "أرسل هذه الرسالة لأحد الطلاب أو مباشرة على قروب الشعبة:";
+      document.getElementById("waPhoneInput").value = "";
+      document.getElementById("waMessageText").value =
+`السلام عليكم ورحمة الله وبركاته
+زملائي طلاب ثانوية ابن منظور بجدة،
+
+تم تفعيل منصة إدارة الواجبات والبحوث لتسليم التكليفات ومتابعة حالة القبول والملاحظات بكل سهولة.
+
+🔗 رابط المنصة:
+${portalUrl}
+
+طريقة الدخول:
+1. رقم الهوية الوطنية للطالب.
+2. رقم الجوال المسجل في منصة مدرستي (سواء جوال الطالب أو جوال ولي الأمر — أو آخر 4 أرقام منه).
+
+تنبيه: بعد رفع الملف يظهر لك تلقائياً أنه «مقبول» ما لم يظهر لك لاحقاً تعديل أو ملاحظة من المعلم.
+في حال واجهتك أي مشكلة في الدخول تواصل مع المعلم: سهيل محمد أبو زهير.`;
+
+      document.getElementById("whatsappLoginModal").classList.remove("hidden");
+    }
+
+    function closeWhatsAppLoginModal() {
+      document.getElementById("whatsappLoginModal").classList.add("hidden");
+    }
+
+    function copyWhatsAppMessage() {
+      const txt = document.getElementById("waMessageText")?.value || "";
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      alert("✅ تم نسخ رسالة الواتساب إلى الحافظة.");
+    }
+
+    function openWhatsAppDirect() {
+      const txt = document.getElementById("waMessageText")?.value || "";
+      const phone = formatSaudiWaPhone(document.getElementById("waPhoneInput")?.value || "");
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`
+        : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
     function mapHeaderRow(headerRow) {
       const idx = { name: 0, nid: 1, phone: 2, pin: 3 };
       headerRow.forEach((h, i) => {
@@ -1584,7 +1807,7 @@
       const phone = normalizeDigits(cols[idx.phone]);
       const pin = normalizeDigits(cols[idx.pin]) || randomPin4();
       if (name.length < 3 || nationalId.length < 6) return null;
-      return { name, nationalId, phoneLast4: phone.slice(-4), pin };
+      return { name, nationalId, phone, phoneLast4: phone.slice(-4), pin };
     }
 
     function parseBulkText() {
@@ -1652,9 +1875,15 @@
       const updates = {};
       for (const r of previewRecords) {
         const key = db.ref(`portal/students/${secId}`).push().key;
+        const variants = normalizePhoneVariants(r.phone || "");
+        const fullPhone = [...variants].find(v => v.length >= 9) || "";
         updates[key] = {
-          name: r.name, nationalIdHash: await sha256Hex(r.nationalId), pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`),
-          phoneLast4Hash: r.phoneLast4 ? await sha256Hex(`${r.nationalId}:phone:${r.phoneLast4}`) : "", pinHint: r.pin
+          name: r.name,
+          nationalIdHash: await sha256Hex(r.nationalId),
+          pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`),
+          phoneLast4Hash: r.phoneLast4 ? await sha256Hex(`${r.nationalId}:phone:${r.phoneLast4}`) : "",
+          phoneFullHash: fullPhone ? await sha256Hex(`${r.nationalId}:phonefull:${fullPhone}`) : "",
+          pinHint: r.pin
         };
       }
       await db.ref(`portal/students/${secId}`).update(updates);
@@ -1698,6 +1927,7 @@
             <div class="text-[11px] text-emerald-700">PIN: ${s.pinHint || "مشفّر"}</div>
           </div>
           <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0">
+            <button onclick="openWhatsAppLoginModal('${secId}','${id}')" class="text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md">💬 واتساب</button>
             <button onclick="openEditStudentModal('${secId}','${id}')" class="text-emerald-700">تعديل</button>
             <button onclick="openTransferStudentModal('${secId}','${id}')" class="text-sky-700">نقل</button>
             <button onclick="regeneratePin('${secId}','${id}')" class="text-teal-700">PIN</button>
