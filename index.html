@@ -227,6 +227,7 @@
 
       <div class="flex flex-wrap gap-2 no-print">
         <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">إحصائيات الإنجاز والتأخر</button>
+        <button onclick="switchTeacherTab('matrix')" id="tabBtn-matrix" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">مصفوفة الطلاب والتكليفات</button>
         <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">التسليمات والملفات</button>
         <button onclick="switchTeacherTab('students')" id="tabBtn-students" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">الطلاب والاستيراد</button>
         <button onclick="switchTeacherTab('assignments')" id="tabBtn-assignments" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">الشعب والتكليفات</button>
@@ -269,6 +270,28 @@
           </table>
         </div>
         <div id="trackerMobileCards" class="md:hidden space-y-2.5"></div>
+      </div>
+
+      <!-- Tab: Matrix (Students vs All Assignments) -->
+      <div id="tab-matrix" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="matrixSection" onchange="renderAssignmentsMatrix()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
+            <span id="matrixSummaryBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold"></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportMatrixTabCSV()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير المصفوفة CSV</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs sm:text-sm font-bold hover:bg-slate-800">🖨️ طباعة الكشف</button>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-sm text-right border-collapse">
+            <thead id="matrixThead"></thead>
+            <tbody id="matrixTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="matrixMobileCards" class="md:hidden space-y-2.5"></div>
       </div>
 
       <!-- Tab: Submissions -->
@@ -716,6 +739,7 @@
       renderStudentHistory();
       renderTeacherStats();
       renderTracker();
+      renderAssignmentsMatrix();
       renderSubmissionsTable();
       renderCurrentStudentsList();
       renderManageLists();
@@ -758,12 +782,13 @@
     }
 
     function switchTeacherTab(tab) {
-      ["tracker", "submissions", "students", "assignments", "settings"].forEach(t => {
+      ["tracker", "matrix", "submissions", "students", "assignments", "settings"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("tabBtn-" + t).className = t === tab
           ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white"
           : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border";
       });
+      if (tab === "matrix") renderAssignmentsMatrix();
     }
 
     // Student Login
@@ -815,10 +840,10 @@
     }
 
     function populateSectionSelects() {
-      ["trackerSection", "filterSection", "impSectionSelect"].forEach(id => {
+      ["trackerSection", "matrixSection", "filterSection", "impSectionSelect"].forEach(id => {
         const el = document.getElementById(id);
         const prev = el.value;
-        el.innerHTML = (id === "filterSection" || id === "trackerSection") ? `<option value="">جميع الشعب</option>` : "";
+        el.innerHTML = (id === "filterSection" || id === "trackerSection" || id === "matrixSection") ? `<option value="">جميع الشعب</option>` : "";
         Object.entries(state.sections).forEach(([k, name]) => {
           const opt = document.createElement("option"); opt.value = k; opt.textContent = name; el.appendChild(opt);
         });
@@ -1125,6 +1150,115 @@
           <div class="text-[11px] text-slate-400">آخر تسليم: ${r.lastTime}</div>
         </div>
       `).join("");
+    }
+
+    // Matrix (Students vs All Assignments)
+    function renderAssignmentsMatrix() {
+      const sel = document.getElementById("matrixSection");
+      const thead = document.getElementById("matrixThead");
+      const tbody = document.getElementById("matrixTbody");
+      const mob = document.getElementById("matrixMobileCards");
+      const badge = document.getElementById("matrixSummaryBadge");
+      if (!sel || !thead || !tbody || !mob) return;
+
+      const fSec = sel.value;
+      const secEntries = Object.entries(state.sections || {}).filter(([k]) => !fSec || k === fSec);
+      const asnEntries = Object.entries(state.assignments || {});
+
+      const studentRows = [];
+      secEntries.forEach(([secId, secName]) => {
+        const stuMap = state.students[secId] || {};
+        Object.entries(stuMap)
+          .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"))
+          .forEach(([stuId, stu]) => {
+            studentRows.push({ stuId, name: stu.name, secId, secName });
+          });
+      });
+
+      if (badge) {
+        badge.textContent = `عدد الطلاب: ${studentRows.length} • عدد التكليفات: ${asnEntries.length}`;
+      }
+
+      thead.innerHTML = `
+        <tr class="bg-slate-100 text-slate-700">
+          <th class="p-3 rounded-tr-xl">م</th>
+          <th class="p-3">الطالب</th>
+          <th class="p-3">الشعبة</th>
+          ${asnEntries.map(([, a], idx) => `
+            <th class="p-3 ${idx === asnEntries.length - 1 ? "rounded-tl-xl" : ""}">
+              <div class="font-extrabold">${a.title}</div>
+              ${a.deadline ? `<div class="text-[10px] text-slate-500 font-normal">${new Date(Number(a.deadline)).toLocaleDateString("ar-SA")}</div>` : ""}
+            </th>
+          `).join("")}
+        </tr>
+      `;
+
+      if (!studentRows.length) {
+        const cols = 3 + asnEntries.length;
+        tbody.innerHTML = `<tr><td colspan="${cols}" class="p-6 text-center text-slate-400">لا يوجد طلاب في الشعبة المحددة</td></tr>`;
+        mob.innerHTML = `<div class="p-6 text-center text-slate-400 text-sm">لا يوجد طلاب في الشعبة المحددة</div>`;
+        return;
+      }
+
+      const subsList = Object.values(state.submissions || {});
+      tbody.innerHTML = studentRows.map((row, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 text-xs text-slate-500">${i + 1}</td>
+          <td class="p-3 font-bold">${row.name}</td>
+          <td class="p-3 text-xs text-slate-600">${row.secName}</td>
+          ${asnEntries.map(([asnId]) => {
+            const done = subsList.some(s => s.studentId === row.stuId && s.assignmentId === asnId);
+            return `
+              <td class="p-3 ${done ? "bg-emerald-50/70" : "bg-rose-50/70"}">
+                <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${done ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">
+                  ${done ? "تم التسليم" : "لم يُسلّم"}
+                </span>
+              </td>
+            `;
+          }).join("")}
+        </tr>
+      `).join("");
+
+      mob.innerHTML = studentRows.map((row, i) => `
+        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-800">${i + 1}. ${row.name}</span>
+            <span class="text-xs text-slate-500">${row.secName}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${asnEntries.map(([asnId, a]) => {
+              const done = subsList.some(s => s.studentId === row.stuId && s.assignmentId === asnId);
+              return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold ${done ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">${a.title}: ${done ? "تم التسليم" : "لم يُسلّم"}</span>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function exportMatrixTabCSV() {
+      const fSec = document.getElementById("matrixSection")?.value || "";
+      const secEntries = Object.entries(state.sections || {}).filter(([k]) => !fSec || k === fSec);
+      const asnEntries = Object.entries(state.assignments || {});
+      const subsList = Object.values(state.submissions || {});
+      const lines = [["م", "الطالب", "الشعبة", ...asnEntries.map(([, a]) => a.title)].map(h => `"${String(h).replace(/"/g, '""')}"`).join(",")];
+      let idx = 1;
+      secEntries.forEach(([secId, secName]) => {
+        Object.entries(state.students[secId] || {})
+          .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"))
+          .forEach(([stuId, stu]) => {
+            const cells = [idx++, stu.name, secName];
+            asnEntries.forEach(([asnId]) => {
+              const done = subsList.some(s => s.studentId === stuId && s.assignmentId === asnId);
+              cells.push(done ? "تم التسليم" : "لم يُسلّم");
+            });
+            lines.push(cells.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
+          });
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "مصفوفة_الطلاب_والتكليفات.csv";
+      a.click();
     }
 
     function exportTrackerCSV() {
