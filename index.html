@@ -31,7 +31,7 @@
     }
     .teacher-btn-dimmed:hover { opacity: 0.85; }
     .deadline-track {
-      height: 12px;
+      height: 8px;
       border-radius: 9999px;
       background: #e2e8f0;
       overflow: hidden;
@@ -48,24 +48,24 @@
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Header -->
-  <header class="gradient-edu text-white shadow-lg no-print w-full">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 shrink-0 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-xl font-bold border border-white/25">📚</div>
+  <header class="gradient-edu text-white shadow-md no-print w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-lg font-bold border border-white/25">📚</div>
         <div class="min-w-0">
-          <h1 class="text-lg sm:text-2xl font-extrabold leading-tight truncate">منصة إدارة الواجبات والبحوث</h1>
-          <p class="text-emerald-100 text-xs sm:text-sm truncate">ثانوية ابن منظور بجدة • إشراف المعلم: سهيل محمد أبو زهير</p>
+          <h1 class="text-base sm:text-xl font-extrabold leading-tight truncate">منصة إدارة الواجبات والبحوث</h1>
+          <p class="text-emerald-100 text-[11px] sm:text-xs truncate">ثانوية ابن منظور بجدة • إشراف المعلم: سهيل محمد أبو زهير</p>
         </div>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 flex-wrap">
-        <span id="connStatus" class="text-[11px] sm:text-xs px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 shrink-0 flex-wrap">
+        <span id="connStatus" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-white/15 border border-white/20 flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...
         </span>
-        <button id="btnStudentView" onclick="switchView('student')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow hover:bg-emerald-50 transition">
+        <button id="btnStudentView" onclick="switchView('student')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-900 shadow hover:bg-emerald-50 transition">
           بوابة الطالب
         </button>
-        <button id="btnTeacherView" onclick="openTeacherLogin()" title="لوحة تحكم المعلم (مقيدة)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold teacher-btn-dimmed transition flex items-center gap-1">
+        <button id="btnTeacherView" onclick="openTeacherLogin()" title="لوحة تحكم المعلم (مقيدة)" class="px-3 py-1.5 rounded-xl text-xs font-bold teacher-btn-dimmed transition flex items-center gap-1">
           <span>🔒</span>
           <span>لوحة المعلم</span>
         </button>
@@ -73,63 +73,80 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 space-y-6 min-w-0 overflow-x-hidden">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-5 space-y-4 sm:space-y-6 min-w-0 overflow-x-hidden">
 
     <!-- ==================== STUDENT PORTAL ==================== -->
-    <section id="studentView" class="fade-in space-y-5 min-w-0">
-      <div id="studentLoginCard" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-5 min-w-0">
+    <section id="studentView" class="fade-in space-y-4 min-w-0">
+      <div id="studentLoginCard" class="bg-white rounded-2xl p-3.5 sm:p-6 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-3 min-w-0">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
-          <p class="text-slate-500 text-xs sm:text-sm mt-1">أدخل رقم الهوية الوطنية ثم رقم الجوال المسجل في منصة مدرستي (أو آخر 4 أرقام منه / رمز PIN).</p>
+          <h2 class="text-base sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
+          <p class="text-slate-500 text-[11px] sm:text-sm mt-0.5">أدخل رقم الهوية الوطنية ثم رقم الجوال المسجل في منصة مدرستي (أو آخر 4 أرقام / PIN).</p>
         </div>
 
-        <div id="externalDeadlineBarsGrid" class="space-y-2.5"></div>
+        <div id="externalDeadlineBarsGrid" class="space-y-1.5"></div>
 
-        <div class="space-y-4">
+        <div class="space-y-2.5">
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الهوية الوطنية</label>
-            <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الهوية الوطنية</label>
+            <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الجوال المسجل في مدرستي (أو آخر 4 أرقام / PIN)</label>
-            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="05xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الجوال المسجل في مدرستي (أو آخر 4 أرقام / PIN)</label>
+            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="05xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <p id="stuLoginError" class="hidden text-xs text-rose-600 font-bold"></p>
-          <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition">🔐 دخول إلى صفحتي</button>
+          <button onclick="loginStudent()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow transition">🔐 دخول إلى صفحتي</button>
+
+          <!-- Genius Scan App Boxes -->
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <a href="https://apps.apple.com/us/app/scanner-app-genius-scan/id377672876" target="_blank" rel="noopener"
+               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-2 flex flex-col items-center text-center gap-0.5 transition">
+              <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition"></div>
+              <div class="text-[11px] sm:text-xs font-extrabold text-slate-900 leading-tight">App Store (iPhone)</div>
+              <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
+            </a>
+
+            <a href="https://play.google.com/store/apps/details?id=com.thegrizzlylabs.geniusscan.free&hl=en" target="_blank" rel="noopener"
+               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-2 flex flex-col items-center text-center gap-0.5 transition">
+              <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition">▶</div>
+              <div class="text-[11px] sm:text-xs font-extrabold text-slate-900 leading-tight">Google Play (Android)</div>
+              <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div id="studentWorkspace" class="hidden space-y-5 min-w-0">
+      <div id="studentWorkspace" class="hidden space-y-4 min-w-0">
         <!-- Greeting & Quick Filter Bar -->
-        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4 min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div class="min-w-0">
-              <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900 break-words">مرحباً، <span id="stuWelcomeName"></span></h2>
-              <p class="text-slate-500 text-xs sm:text-sm">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
+              <h2 class="text-base sm:text-xl font-extrabold text-emerald-900 break-words">مرحباً، <span id="stuWelcomeName"></span></h2>
+              <p class="text-slate-500 text-xs">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
             </div>
-            <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold shrink-0">خروج</button>
+            <button onclick="logoutStudent()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">خروج</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div id="studentFilterPills" class="flex flex-wrap gap-2"></div>
+            <div id="studentFilterPills" class="flex flex-wrap gap-1.5"></div>
             <span class="text-[11px] text-slate-500">كل تكليف له قسم رفع مستقل دون تكرار</span>
           </div>
         </div>
 
         <!-- Unified Per-Assignment Cards Grid -->
-        <div id="studentAssignmentsCardsGrid" class="grid lg:grid-cols-2 gap-4 min-w-0"></div>
+        <div id="studentAssignmentsCardsGrid" class="grid lg:grid-cols-2 gap-3.5 min-w-0"></div>
 
         <!-- Unified Troubleshooting Box at Bottom -->
-        <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 space-y-2 shadow-sm">
+        <div class="rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-amber-950 space-y-1.5 shadow-sm">
           <div class="text-xs sm:text-sm font-extrabold text-amber-900">إذا واجهت مشكلة في رفع الملفات:</div>
-          <ul class="list-disc pr-5 text-xs sm:text-sm space-y-1 font-medium text-amber-950">
+          <ul class="list-disc pr-5 text-xs space-y-0.5 font-medium text-amber-950">
             <li>جرّب أن تحفظ الملفات بأسماء انجليزية مختصرة</li>
             <li>تأكد من سرعة وجودة الانترنت</li>
             <li>جرّب أن تغير المتصفح</li>
             <li>جرّب أن ترفع الملفات من جهاز آخر جوال أو لاب توب</li>
             <li>حاول مرة أخرى في وقت مختلف</li>
           </ul>
-          <p class="text-xs sm:text-sm font-extrabold text-rose-900 pt-1 border-t border-amber-200/80">
+          <p class="text-xs font-extrabold text-rose-900 pt-1 border-t border-amber-200/80">
             إذا تعذر رفع الملفات للمنصة قم بتسليم التكليفات والبحوث حضوريا في المدرسة.
           </p>
         </div>
@@ -137,8 +154,8 @@
     </section>
 
     <!-- ==================== TEACHER PORTAL ==================== -->
-    <section id="teacherView" class="hidden fade-in space-y-5 min-w-0">
-      <div id="backupReminderBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+    <section id="teacherView" class="hidden fade-in space-y-4 min-w-0">
+      <div id="backupReminderBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
         <span class="font-bold" id="backupReminderText">تذكير بالأرشفة: مضى أكثر من 7 أيام على آخر تصدير CSV.</span>
         <div class="flex gap-2">
           <button type="button" onclick="exportCSV(); markBackupDone();" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white font-bold">تصدير الآن</button>
@@ -146,30 +163,30 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 min-w-0">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 min-w-0">
           <div class="text-slate-500 text-xs font-bold">نسبة الإنجاز (المقبول)</div>
-          <div id="statCompletionRate" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
+          <div id="statCompletionRate" class="text-2xl font-extrabold text-emerald-700 mt-0.5">0%</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 min-w-0">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 min-w-0">
           <div class="text-slate-500 text-xs font-bold">المنجزون (سلّموا)</div>
-          <div id="statCompletedCount" class="text-2xl font-extrabold text-teal-700 mt-1">0</div>
+          <div id="statCompletedCount" class="text-2xl font-extrabold text-teal-700 mt-0.5">0</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 min-w-0">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 min-w-0">
           <div class="text-slate-500 text-xs font-bold">المتأخرون / لم يسلّموا</div>
-          <div id="statLateCount" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          <div id="statLateCount" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 min-w-0">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 min-w-0">
           <div class="text-slate-500 text-xs font-bold">إجمالي الطلاب</div>
-          <div id="statStudents" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          <div id="statStudents" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 col-span-2 lg:col-span-1 min-w-0">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 col-span-2 lg:col-span-1 min-w-0">
           <div class="text-slate-500 text-xs font-bold">بانتظار التقييم</div>
-          <div id="statPending" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+          <div id="statPending" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-1.5">
         <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
           <span class="font-extrabold text-slate-800 truncate" id="adminDeadlineTitle">مؤشر مدة تسليم التكليف المحدد</span>
           <span class="font-extrabold shrink-0" id="adminDeadlinePct">100%</span>
@@ -536,7 +553,7 @@
     </div>
   </div>
 
-  <footer class="text-center text-xs text-slate-500 py-5 no-print px-3">
+  <footer class="text-center text-[11px] text-slate-500 py-3 no-print px-3">
     منصة إدارة الواجبات والبحوث • ثانوية ابن منظور بجدة • جميع الحقوق محفوظة © 2026
   </footer>
 
@@ -683,7 +700,7 @@
       }).slice(0, 3);
 
       if (!sorted.length) {
-        box.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-500">لا توجد تكليفات مضافة حالياً.</div>`;
+        box.innerHTML = `<div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">لا توجد تكليفات مضافة حالياً.</div>`;
         return;
       }
 
@@ -691,15 +708,15 @@
         const m = computeDeadlineMetrics(item);
         const c = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
         return `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-extrabold text-slate-800 truncate">مدة التسليم: ${item.title}</span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+              <span class="font-extrabold text-slate-800 truncate">${item.title}</span>
               <span class="font-extrabold shrink-0" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
             </div>
             <div class="deadline-track">
               <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${c.bar};"></div>
             </div>
-            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500">
               <span>${m.remainingText}</span>
               <span>${m.dateText}</span>
             </div>
@@ -774,8 +791,8 @@
     db.ref(".info/connected").on("value", (snap) => {
       const el = document.getElementById("connStatus");
       el.innerHTML = snap.val() === true
-        ? `<span class="w-2 h-2 rounded-full bg-emerald-300"></span> متصل سحابياً`
-        : `<span class="w-2 h-2 rounded-full bg-rose-400"></span> غير متصل`;
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل سحابياً`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> غير متصل`;
     });
 
     db.ref("portal").on("value", (snap) => {
@@ -814,12 +831,12 @@
       const btnT = document.getElementById("btnTeacherView");
       if (view === "student") {
         stu.classList.remove("hidden"); tea.classList.add("hidden");
-        btnS.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow";
-        btnT.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold teacher-btn-dimmed flex items-center gap-1";
+        btnS.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-900 shadow";
+        btnT.className = "px-3 py-1.5 rounded-xl text-xs font-bold teacher-btn-dimmed flex items-center gap-1";
       } else {
         stu.classList.add("hidden"); tea.classList.remove("hidden");
-        btnT.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow";
-        btnS.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/50 text-white border border-white/25";
+        btnT.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-900 shadow";
+        btnS.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-950/50 text-white border border-white/25";
       }
       renderAllDeadlineBars();
     }
@@ -967,12 +984,12 @@
               const sSt = getSubmissionStatus(s);
               const sCls = sSt === "rejected" ? "bg-rose-50 border-rose-200 text-rose-950" : "bg-slate-50 border-slate-200 text-slate-700";
               return `
-                <div class="p-2.5 rounded-xl border ${sCls} text-xs space-y-1">
+                <div class="p-2 rounded-xl border ${sCls} text-xs space-y-0.5">
                   <div class="flex items-center justify-between gap-2 font-bold">
                     <span class="truncate">v${s.version || 1}: ${s.fileName}</span>
                     <span class="shrink-0">${sSt === "rejected" ? "❌ مرفوض" : (sSt === "pending" ? "مراجعة" : "مقبول")}${s.score ? ` • ${s.score}` : ""}</span>
                   </div>
-                  <div class="text-[11px] text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
+                  <div class="text-[10px] text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
                   ${s.feedback ? `<div class="text-[11px] font-bold text-rose-800">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
                 </div>
               `;
@@ -980,16 +997,16 @@
           : `<div class="text-xs text-slate-400">لا توجد محاولات مسجلة لهذا التكليف بعد.</div>`;
 
         return `
-          <div class="bg-white rounded-3xl p-5 shadow-sm border ${st === "rejected" ? "border-rose-300" : "border-slate-200/90"} flex flex-col gap-3.5 min-w-0">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border ${st === "rejected" ? "border-rose-300" : "border-slate-200/90"} flex flex-col gap-3 min-w-0">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <h3 class="text-base font-extrabold text-emerald-950 break-words">📌 ${item.title}</h3>
+                <h3 class="text-sm sm:text-base font-extrabold text-emerald-950 break-words">📌 ${item.title}</h3>
                 <p class="text-[11px] text-slate-500">${m.dateText || "الموعد النهائي: مفتوح"}</p>
               </div>
               <div class="shrink-0">${badgeHtml}</div>
             </div>
 
-            <div class="space-y-1.5">
+            <div class="space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-700">${m.remainingText}</span>
                 <span class="font-extrabold" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
@@ -999,11 +1016,11 @@
               </div>
             </div>
 
-            <div onclick="document.getElementById('cardFileInput_${id}').click()" class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-2xl p-4 text-center cursor-pointer transition">
-              <div class="text-2xl mb-1">☁️</div>
-              <div class="text-xs sm:text-sm font-bold text-emerald-900">اختر ملف ${item.title} أو اسحبه هنا</div>
+            <div onclick="document.getElementById('cardFileInput_${id}').click()" class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-xl p-3 text-center cursor-pointer transition">
+              <div class="text-xl mb-0.5">☁️</div>
+              <div class="text-xs font-bold text-emerald-900">اختر ملف ${item.title} أو اسحبه هنا</div>
               <input id="cardFileInput_${id}" type="file" class="hidden" onchange="onCardFilePicked('${id}', this.files[0])" />
-              <div id="cardFileBadge_${id}" class="${picked ? "" : "hidden"} mt-2 inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900 max-w-full break-all">
+              <div id="cardFileBadge_${id}" class="${picked ? "" : "hidden"} mt-1.5 inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-xs font-bold text-emerald-900 max-w-full break-all">
                 ${picked ? `📎 ${picked.name} (${(picked.size / 1024).toFixed(1)} KB)` : ""}
               </div>
             </div>
@@ -1020,17 +1037,17 @@
               </div>
             </div>
 
-            <div id="cardFeedback_${id}" class="${fb ? "" : "hidden"} rounded-xl p-3 text-xs font-bold break-words ${fb && fb.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}">
+            <div id="cardFeedback_${id}" class="${fb ? "" : "hidden"} rounded-xl p-2.5 text-xs font-bold break-words ${fb && fb.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}">
               ${fb ? fb.msg : ""}
             </div>
 
-            <button id="cardSubmitBtn_${id}" type="button" onclick="uploadCardSubmission('${id}')" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition">
+            <button id="cardSubmitBtn_${id}" type="button" onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition">
               🚀 رفع ملف ${item.title}
             </button>
 
-            <div class="pt-2 border-t border-slate-100 space-y-1.5">
+            <div class="pt-1.5 border-t border-slate-100 space-y-1">
               <div class="text-[11px] font-extrabold text-slate-600">سجل محاولات هذا التكليف (${list.length}):</div>
-              <div class="space-y-1.5 max-h-44 overflow-y-auto">${historyHtml}</div>
+              <div class="space-y-1 max-h-40 overflow-y-auto">${historyHtml}</div>
             </div>
           </div>
         `;
