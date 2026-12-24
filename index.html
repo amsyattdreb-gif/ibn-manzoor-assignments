@@ -100,8 +100,9 @@
       </div>
 
       <div id="studentWorkspace" class="hidden space-y-5 min-w-0">
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+        <!-- Greeting & Quick Filter Bar -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div class="min-w-0">
               <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900 break-words">مرحباً، <span id="stuWelcomeName"></span></h2>
               <p class="text-slate-500 text-xs sm:text-sm">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
@@ -109,92 +110,28 @@
             <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold shrink-0">خروج</button>
           </div>
 
-          <div id="studentSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4"></div>
-          <div id="studentPendingAlert" class="hidden mb-4 rounded-2xl p-4 border text-sm"></div>
-
-          <div class="mb-5">
-            <div class="text-xs font-extrabold text-slate-600 mb-2">حالة التكليفات والبحوث الخاصة بك (انقر لاختيار التكليف أو إعادة التسليم):</div>
-            <div id="studentAssignmentStatusGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="studentFilterPills" class="flex flex-wrap gap-2"></div>
+            <span class="text-[11px] text-slate-500">كل تكليف له قسم رفع مستقل دون تكرار</span>
           </div>
-
-          <div class="max-w-xl mb-4 space-y-2">
-            <label class="block text-sm font-bold text-slate-700">اختر الواجب / البحث</label>
-            <select id="stuAssignmentSelect" onchange="renderDeadlineHint(); renderAllDeadlineBars();" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
-
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-extrabold text-slate-800 truncate" id="stuDeadlineTitle">مدة التسليم المتبقية</span>
-                <span class="font-extrabold shrink-0" id="stuDeadlinePct">100%</span>
-              </div>
-              <div class="deadline-track">
-                <div id="stuDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span id="stuDeadlineRemaining">جاري الحساب...</span>
-                <span id="stuDeadlineHint"></span>
-              </div>
-            </div>
-
-            <div id="studentOtherDeadlinesSection" class="mt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-extrabold text-emerald-950">📊 أشرطة التسليم للبحوث والتكليفات الأخرى</h3>
-                <span class="text-[10px] text-slate-500">انقر للاختيار</span>
-              </div>
-              <div id="studentOtherDeadlinesGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
-            </div>
-          </div>
-
-          <div id="dropZone" onclick="document.getElementById('fileInput').click()" class="border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition">
-            <div class="text-3xl sm:text-4xl mb-2">☁️</div>
-            <p class="font-bold text-emerald-900 text-sm sm:text-base">اضغط هنا لاختيار الملف أو اسحبه وأفلته</p>
-            <p class="text-xs text-slate-500 mt-1">يدعم جميع الصيغ (يفضل حتى 20 ميجابايت). لا يُتاح استعراض ملفات Drive من بوابة الطالب.</p>
-            <input id="fileInput" type="file" class="hidden" onchange="onFilePicked(this.files[0])" />
-            <div id="selectedFileBadge" class="hidden mt-4 inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-emerald-200 shadow-sm text-xs sm:text-sm font-bold text-emerald-900 max-w-full break-all"></div>
-          </div>
-
-          <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 space-y-2 shadow-sm">
-            <div class="text-xs sm:text-sm font-extrabold text-amber-900">إذا واجهت مشكلة في رفع الملفات:</div>
-            <ul class="list-disc pr-5 text-xs sm:text-sm space-y-1 font-medium text-amber-950">
-              <li>جرّب أن تحفظ الملفات بأسماء انجليزية مختصرة</li>
-              <li>تأكد من سرعة وجودة الانترنت</li>
-              <li>جرّب أن تغير المتصفح</li>
-              <li>جرّب أن ترفع الملفات من جهاز آخر جوال أو لاب توب</li>
-              <li>حاول مرة أخرى في وقت مختلف</li>
-            </ul>
-            <p class="text-xs sm:text-sm font-extrabold text-rose-900 pt-1 border-t border-amber-200/80">
-              إذا تعذر رفع الملفات للمنصة قم بتسليم التكليفات والبحوث حضوريا في المدرسة.
-            </p>
-          </div>
-
-          <div class="mt-4">
-            <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظة للمعلم (اختياري)</label>
-            <input id="stuNote" type="text" placeholder="مثال: تم إرفاق النسخة المصحّحة بعد ملاحظة المعلم..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-
-          <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2 text-xs text-slate-700">
-            <div class="font-extrabold text-slate-800">قائمة تحقق قبل الإرسال:</div>
-            <label class="flex items-center gap-2 cursor-pointer"><input id="chkCover" type="checkbox" class="rounded accent-emerald-700" /> اسمي وشعبتي وعنوان التكليف واضحان في الملف.</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input id="chkComplete" type="checkbox" class="rounded accent-emerald-700" /> راجعت اكتمال العمل ولم يتبقّ نقص أو صفحات مفقودة.</label>
-          </div>
-
-          <div id="uploadProgressWrap" class="hidden mt-4">
-            <div class="flex justify-between text-xs font-bold text-emerald-800 mb-1">
-              <span id="uploadProgressText">جاري الرفع...</span>
-              <span id="uploadProgressPct">0%</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="uploadProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div id="uploadFeedback" class="hidden mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold break-words"></div>
-
-          <button id="btnUploadSubmit" onclick="uploadSubmission()" class="mt-5 w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow transition">🚀 إرسال ورفع الملف الآن</button>
         </div>
 
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 min-w-0">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">📂 سجل تسليماتي وملاحظات المعلم</h3>
-          <div id="studentHistoryList" class="text-sm text-slate-500 space-y-2">لا توجد تسليمات بعد.</div>
+        <!-- Unified Per-Assignment Cards Grid -->
+        <div id="studentAssignmentsCardsGrid" class="grid lg:grid-cols-2 gap-4 min-w-0"></div>
+
+        <!-- Unified Troubleshooting Box at Bottom -->
+        <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 space-y-2 shadow-sm">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-900">إذا واجهت مشكلة في رفع الملفات:</div>
+          <ul class="list-disc pr-5 text-xs sm:text-sm space-y-1 font-medium text-amber-950">
+            <li>جرّب أن تحفظ الملفات بأسماء انجليزية مختصرة</li>
+            <li>تأكد من سرعة وجودة الانترنت</li>
+            <li>جرّب أن تغير المتصفح</li>
+            <li>جرّب أن ترفع الملفات من جهاز آخر جوال أو لاب توب</li>
+            <li>حاول مرة أخرى في وقت مختلف</li>
+          </ul>
+          <p class="text-xs sm:text-sm font-extrabold text-rose-900 pt-1 border-t border-amber-200/80">
+            إذا تعذر رفع الملفات للمنصة قم بتسليم التكليفات والبحوث حضوريا في المدرسة.
+          </p>
         </div>
       </div>
     </section>
@@ -641,7 +578,9 @@
     };
 
     let activeStudent = null;
-    let selectedFile = null;
+    let studentFilter = "all";
+    const cardFiles = {};
+    const cardFeedback = {};
     let previewRecords = [];
     let currentGradeSubId = null;
     let editingStudentCtx = null;
@@ -769,57 +708,11 @@
       }).join("");
     }
 
-    function renderStudentOtherDeadlineBars() {
-      const grid = document.getElementById("studentOtherDeadlinesGrid");
-      const section = document.getElementById("studentOtherDeadlinesSection");
-      if (!grid || !section) return;
-
-      const entries = Object.entries(state.assignments || {});
-      if (!entries.length) { section.classList.add("hidden"); return; }
-      section.classList.remove("hidden");
-
-      const selectedId = document.getElementById("stuAssignmentSelect")?.value || "";
-      const latestMap = activeStudent ? getStudentLatestSubmissionByAssignment(activeStudent.id) : {};
-
-      grid.innerHTML = entries.map(([id, item]) => {
-        const m = computeDeadlineMetrics(item);
-        const color = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
-        const sub = latestMap[id];
-        const st = sub ? getSubmissionStatus(sub) : "missing";
-        let statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-rose-100 text-rose-800">لم يُسلّم</span>`;
-        if (st === "rejected") statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-900">مرفوض</span>`;
-        else if (st === "pending") statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-100 text-sky-900">مراجعة</span>`;
-        else if (sub) statusBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-900">مقبول</span>`;
-
-        const isCurrent = id === selectedId;
-        return `
-          <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="text-right p-3 rounded-2xl bg-white border ${isCurrent ? "border-emerald-600 ring-2 ring-emerald-500/20" : "border-slate-200"} hover:border-emerald-400 transition space-y-2 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-slate-800 truncate">${item.title}</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${statusBadge}
-                <span class="text-xs font-extrabold" style="color:${color.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
-              </div>
-            </div>
-            <div class="deadline-track">
-              <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${color.bar};"></div>
-            </div>
-            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500">
-              <span class="truncate">${m.remainingText}</span>
-              <span class="shrink-0">${item.deadline ? new Date(Number(item.deadline)).toLocaleDateString("ar-SA") : ""}</span>
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
     function renderAllDeadlineBars() {
       renderExternalDeadlineBars();
-      const stuSel = document.getElementById("stuAssignmentSelect");
-      paintDeadlineBar({ fill: "stuDeadlineFill", pct: "stuDeadlinePct", rem: "stuDeadlineRemaining", title: "stuDeadlineTitle", date: null }, (stuSel && state.assignments[stuSel.value]) || pickNearestAssignment());
-      renderStudentOtherDeadlineBars();
       const trSel = document.getElementById("trackerAssignment");
       paintDeadlineBar({ fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" }, (trSel && trSel.value && state.assignments[trSel.value]) || pickNearestAssignment());
+      if (activeStudent) renderStudentCardsWorkspace();
     }
     setInterval(renderAllDeadlineBars, 30000);
 
@@ -899,12 +792,7 @@
     function refreshAllUI() {
       populateSectionSelects();
       populateAssignmentSelects();
-      renderStudentSummaryStrip();
-      renderStudentAssignmentStatusGrid();
-      renderStudentPendingAlert();
-      renderDeadlineHint();
       renderAllDeadlineBars();
-      renderStudentHistory();
       renderTeacherStats();
       renderTracker();
       renderAssignmentsMatrix();
@@ -995,17 +883,13 @@
         return errEl.classList.remove("hidden");
       }
       activeStudent = found;
+      studentFilter = "all";
       document.getElementById("studentLoginCard").classList.add("hidden");
       document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = found.name;
       document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
       document.getElementById("stuAcademicYearLabel").textContent = state.settings.academicYear || getDefaultAcademicYear();
-      renderStudentSummaryStrip();
-      renderStudentAssignmentStatusGrid();
-      renderStudentPendingAlert();
-      renderDeadlineHint();
-      renderAllDeadlineBars();
-      renderStudentHistory();
+      renderStudentCardsWorkspace();
     }
 
     function logoutStudent() {
@@ -1017,172 +901,150 @@
       renderAllDeadlineBars();
     }
 
-    function populateSectionSelects() {
-      ["trackerSection", "matrixSection", "filterSection", "impSectionSelect"].forEach(id => {
-        const el = document.getElementById(id);
-        const prev = el.value;
-        el.innerHTML = (id === "filterSection" || id === "trackerSection" || id === "matrixSection") ? `<option value="">جميع الشعب</option>` : "";
-        Object.entries(state.sections).forEach(([k, name]) => {
-          const opt = document.createElement("option"); opt.value = k; opt.textContent = name; el.appendChild(opt);
-        });
-        if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
-      });
-    }
-
-    function populateAssignmentSelects() {
-      ["stuAssignmentSelect", "trackerAssignment", "filterAssignment"].forEach(id => {
-        const el = document.getElementById(id);
-        const prev = el.value;
-        el.innerHTML = id === "stuAssignmentSelect" ? "" : `<option value="">جميع التكليفات</option>`;
-        Object.entries(state.assignments).forEach(([k, item]) => {
-          const opt = document.createElement("option"); opt.value = k; opt.textContent = item.title; el.appendChild(opt);
-        });
-        if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
-      });
-    }
-
-    function selectAssignmentFromAlert(asnId) {
-      const sel = document.getElementById("stuAssignmentSelect");
-      if (sel && [...sel.options].some(o => o.value === asnId)) {
-        sel.value = asnId;
-        renderDeadlineHint();
-        renderAllDeadlineBars();
-        sel.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-
-    function renderDeadlineHint() {
-      const sel = document.getElementById("stuAssignmentSelect");
-      const hint = document.getElementById("stuDeadlineHint");
-      if (!sel || !hint) return;
-      const asn = state.assignments[sel.value];
-      if (!asn || !asn.deadline) { hint.textContent = "الموعد النهائي: مفتوح"; return; }
-      const overdue = Date.now() > Number(asn.deadline);
-      hint.className = `text-[11px] font-bold ${overdue ? "text-rose-600" : "text-slate-600"}`;
-      hint.textContent = `الموعد: ${new Date(Number(asn.deadline)).toLocaleString("ar-SA")}`;
-    }
-
     function getSubmissionStatus(s) {
       return s && s.status ? s.status : "accepted";
     }
 
-    function getStudentLatestSubmissionByAssignment(stuId) {
-      const map = {};
+    function getStudentSubmissionsByAssignment(stuId) {
+      const grouped = {};
       Object.values(state.submissions || {})
         .filter(s => s.studentId === stuId)
-        .sort((a, b) => a.timestamp - b.timestamp)
-        .forEach(s => { map[s.assignmentId] = s; });
-      return map;
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .forEach(s => {
+          if (!grouped[s.assignmentId]) grouped[s.assignmentId] = [];
+          grouped[s.assignmentId].push(s);
+        });
+      return grouped;
     }
 
-    function renderStudentSummaryStrip() {
-      const box = document.getElementById("studentSummaryStrip");
-      if (!box || !activeStudent) return;
-      const asnEntries = Object.entries(state.assignments || {});
-      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
-      const sentCount = asnEntries.filter(([id]) => !!latestMap[id]).length;
-      const missingCount = asnEntries.length - sentCount;
-      const rejectedCount = asnEntries.filter(([id]) => latestMap[id] && getSubmissionStatus(latestMap[id]) === "rejected").length;
-      const acceptedCount = asnEntries.filter(([id]) => latestMap[id] && getSubmissionStatus(latestMap[id]) === "accepted").length;
-
-      box.innerHTML = `
-        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] font-bold text-emerald-800">تم إرساله</div><div class="text-xl font-extrabold text-emerald-950">${sentCount}</div></div>
-        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-[11px] font-bold text-rose-800">لم يُرسل بعد</div><div class="text-xl font-extrabold text-rose-950">${missingCount}</div></div>
-        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><div class="text-[11px] font-bold text-amber-800">مرفوض / ناقص</div><div class="text-xl font-extrabold text-amber-950">${rejectedCount}</div></div>
-        <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200"><div class="text-[11px] font-bold text-teal-800">مقبول</div><div class="text-xl font-extrabold text-teal-950">${acceptedCount}</div></div>
-      `;
-    }
-
-    function renderStudentAssignmentStatusGrid() {
-      const grid = document.getElementById("studentAssignmentStatusGrid");
-      if (!grid || !activeStudent) return;
-      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
+    function renderStudentCardsWorkspace() {
+      if (!activeStudent) return;
       const entries = Object.entries(state.assignments || {});
-      if (!entries.length) { grid.innerHTML = ""; return; }
-      grid.innerHTML = entries.map(([id, item]) => {
-        const sub = latestMap[id];
-        const st = sub ? getSubmissionStatus(sub) : "missing";
-        const isRejected = st === "rejected";
-        const isPending = st === "pending";
-        const isDone = !!sub;
-        const isOverdue = !isDone && item.deadline && Date.now() > Number(item.deadline);
+      const grouped = getStudentSubmissionsByAssignment(activeStudent.id);
 
-        let boxClass = "bg-rose-50 border-rose-200 text-rose-950";
-        let badgeClass = "bg-rose-100 text-rose-800";
-        let label = isOverdue ? "لم يُسلّم (متأخر)" : "لم يُسلّم";
-        if (isRejected) {
-          boxClass = "bg-amber-50 border-amber-300 text-amber-950";
-          badgeClass = "bg-amber-100 text-amber-900";
-          label = "مرفوض — أعد التسليم";
-        } else if (isPending) {
-          boxClass = "bg-sky-50 border-sky-200 text-sky-950";
-          badgeClass = "bg-sky-100 text-sky-900";
-          label = "قيد المراجعة";
-        } else if (isDone) {
-          boxClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
-          badgeClass = "bg-emerald-100 text-emerald-900";
-          label = "مقبول";
-        }
+      let missingCount = 0, rejectedCount = 0, acceptedCount = 0;
+      const enriched = entries.map(([id, item]) => {
+        const list = grouped[id] || [];
+        const latest = list[0] || null;
+        const st = latest ? getSubmissionStatus(latest) : "missing";
+        if (st === "missing") missingCount++;
+        else if (st === "rejected") rejectedCount++;
+        else acceptedCount++;
+        return { id, item, list, latest, st };
+      });
+
+      const pillsEl = document.getElementById("studentFilterPills");
+      const pillSpecs = [
+        { key: "all", label: `الكل (${entries.length})`, cls: "bg-emerald-800 text-white" },
+        { key: "missing", label: `لم يُسلّم (${missingCount})`, cls: "bg-rose-700 text-white" },
+        { key: "rejected", label: `مرفوض (${rejectedCount})`, cls: "bg-amber-600 text-white" },
+        { key: "accepted", label: `مقبول (${acceptedCount})`, cls: "bg-teal-700 text-white" }
+      ];
+      pillsEl.innerHTML = pillSpecs.map(p => {
+        const active = studentFilter === p.key;
+        return `<button type="button" onclick="studentFilter='${p.key}'; renderStudentCardsWorkspace();" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${active ? p.cls + " shadow" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${p.label}</button>`;
+      }).join("");
+
+      const filtered = enriched.filter(x => studentFilter === "all" || x.st === studentFilter);
+      const grid = document.getElementById("studentAssignmentsCardsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-slate-400 border">لا توجد تكليفات ضمن هذا التصنيف.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ id, item, list, latest, st }) => {
+        const m = computeDeadlineMetrics(item);
+        const c = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
+        let badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">لم يُسلّم</span>`;
+        if (st === "rejected") badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">❌ مرفوض — أعد التسليم</span>`;
+        else if (st === "pending") badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-900">قيد المراجعة</span>`;
+        else if (latest) badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900">مقبول</span>`;
+
+        const picked = cardFiles[id];
+        const fb = cardFeedback[id];
+        const historyHtml = list.length
+          ? list.map(s => {
+              const sSt = getSubmissionStatus(s);
+              const sCls = sSt === "rejected" ? "bg-rose-50 border-rose-200 text-rose-950" : "bg-slate-50 border-slate-200 text-slate-700";
+              return `
+                <div class="p-2.5 rounded-xl border ${sCls} text-xs space-y-1">
+                  <div class="flex items-center justify-between gap-2 font-bold">
+                    <span class="truncate">v${s.version || 1}: ${s.fileName}</span>
+                    <span class="shrink-0">${sSt === "rejected" ? "❌ مرفوض" : (sSt === "pending" ? "مراجعة" : "مقبول")}${s.score ? ` • ${s.score}` : ""}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
+                  ${s.feedback ? `<div class="text-[11px] font-bold text-rose-800">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
+                </div>
+              `;
+            }).join("")
+          : `<div class="text-xs text-slate-400">لا توجد محاولات مسجلة لهذا التكليف بعد.</div>`;
 
         return `
-          <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="text-right p-3 rounded-2xl border ${boxClass} hover:brightness-95 transition flex flex-col gap-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-xs sm:text-sm truncate">${item.title}</span>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${badgeClass}">${label}</span>
+          <div class="bg-white rounded-3xl p-5 shadow-sm border ${st === "rejected" ? "border-rose-300" : "border-slate-200/90"} flex flex-col gap-3.5 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-emerald-950 break-words">📌 ${item.title}</h3>
+                <p class="text-[11px] text-slate-500">${m.dateText || "الموعد النهائي: مفتوح"}</p>
+              </div>
+              <div class="shrink-0">${badgeHtml}</div>
             </div>
-            ${sub?.feedback ? `<span class="text-[11px] font-bold opacity-90 break-words">ملاحظة: ${sub.feedback}</span>` : ""}
-            ${item.deadline ? `<span class="text-[11px] opacity-75">الموعد: ${new Date(Number(item.deadline)).toLocaleString("ar-SA")}</span>` : ""}
-          </button>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">${m.remainingText}</span>
+                <span class="font-extrabold" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
+              </div>
+              <div class="deadline-track">
+                <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${c.bar};"></div>
+              </div>
+            </div>
+
+            <div onclick="document.getElementById('cardFileInput_${id}').click()" class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-2xl p-4 text-center cursor-pointer transition">
+              <div class="text-2xl mb-1">☁️</div>
+              <div class="text-xs sm:text-sm font-bold text-emerald-900">اختر ملف ${item.title} أو اسحبه هنا</div>
+              <input id="cardFileInput_${id}" type="file" class="hidden" onchange="onCardFilePicked('${id}', this.files[0])" />
+              <div id="cardFileBadge_${id}" class="${picked ? "" : "hidden"} mt-2 inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900 max-w-full break-all">
+                ${picked ? `📎 ${picked.name} (${(picked.size / 1024).toFixed(1)} KB)` : ""}
+              </div>
+            </div>
+
+            <input id="cardNote_${id}" type="text" placeholder="ملاحظة للمعلم لهذا التكليف (اختياري)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+            <div id="cardProgressWrap_${id}" class="hidden space-y-1">
+              <div class="flex justify-between text-[11px] font-bold text-emerald-800">
+                <span id="cardProgressText_${id}">جاري الرفع...</span>
+                <span id="cardProgressPct_${id}">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="cardProgressBar_${id}" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div id="cardFeedback_${id}" class="${fb ? "" : "hidden"} rounded-xl p-3 text-xs font-bold break-words ${fb && fb.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}">
+              ${fb ? fb.msg : ""}
+            </div>
+
+            <button id="cardSubmitBtn_${id}" type="button" onclick="uploadCardSubmission('${id}')" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition">
+              🚀 رفع ملف ${item.title}
+            </button>
+
+            <div class="pt-2 border-t border-slate-100 space-y-1.5">
+              <div class="text-[11px] font-extrabold text-slate-600">سجل محاولات هذا التكليف (${list.length}):</div>
+              <div class="space-y-1.5 max-h-44 overflow-y-auto">${historyHtml}</div>
+            </div>
+          </div>
         `;
       }).join("");
     }
 
-    function renderStudentPendingAlert() {
-      const box = document.getElementById("studentPendingAlert");
-      if (!box || !activeStudent) return;
-      const latestMap = getStudentLatestSubmissionByAssignment(activeStudent.id);
-      const pending = Object.entries(state.assignments || {}).filter(([id]) => !latestMap[id] || getSubmissionStatus(latestMap[id]) === "rejected");
-      if (!pending.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
-      box.className = "mb-4 rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 text-sm space-y-2";
-      box.innerHTML = `
-        <div class="font-extrabold flex items-center gap-1.5">
-          <span>⏳</span>
-          <span>تنبيه: لديك ${pending.length} من التكليفات تحتاج إلى إرسال أو إعادة تسليم:</span>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          ${pending.map(([id, item]) => {
-            const needResubmit = latestMap[id] && getSubmissionStatus(latestMap[id]) === "rejected";
-            return `
-              <button type="button" onclick="selectAssignmentFromAlert('${id}')" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">
-                ${item.title} ${needResubmit ? "(إعادة تسليم)" : "(اختيار للرفع)"}
-              </button>
-            `;
-          }).join("")}
-        </div>
-      `;
-      box.classList.remove("hidden");
-    }
-
-    function onFilePicked(file) {
+    function onCardFilePicked(asnId, file) {
       if (!file) return;
-      selectedFile = file;
-      const badge = document.getElementById("selectedFileBadge");
-      badge.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-      badge.classList.remove("hidden");
-    }
-
-    const dz = document.getElementById("dropZone");
-    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("bg-emerald-100"); });
-    dz.addEventListener("dragleave", () => dz.classList.remove("bg-emerald-100"));
-    dz.addEventListener("drop", e => {
-      e.preventDefault(); dz.classList.remove("bg-emerald-100");
-      if (e.dataTransfer.files[0]) onFilePicked(e.dataTransfer.files[0]);
-    });
-
-    function showFeedback(msg, isOk) {
-      const el = document.getElementById("uploadFeedback");
-      el.className = `mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold break-words ${isOk ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}`;
-      el.textContent = msg; el.classList.remove("hidden");
+      cardFiles[asnId] = file;
+      const badge = document.getElementById(`cardFileBadge_${asnId}`);
+      if (badge) {
+        badge.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        badge.classList.remove("hidden");
+      }
     }
 
     function fileToBase64(file) {
@@ -1204,13 +1066,16 @@
       }
     }
 
-    async function uploadSubmission() {
-      if (!activeStudent) return showFeedback("يرجى تسجيل الدخول أولاً.", false);
-      const asnId = document.getElementById("stuAssignmentSelect").value;
-      const note = document.getElementById("stuNote").value.trim();
-      if (!asnId) return showFeedback("يرجى اختيار الواجب.", false);
-      if (!selectedFile) return showFeedback("يرجى اختيار ملف لرفعه.", false);
+    async function uploadCardSubmission(asnId) {
+      if (!activeStudent) return;
+      const file = cardFiles[asnId];
+      if (!file) {
+        cardFeedback[asnId] = { ok: false, msg: "يرجى اختيار ملف لهذا التكليف أولاً." };
+        return renderStudentCardsWorkspace();
+      }
 
+      const noteEl = document.getElementById(`cardNote_${asnId}`);
+      const note = noteEl ? noteEl.value.trim() : "";
       const prevCount = Object.values(state.submissions || {}).filter(s => s.studentId === activeStudent.id && s.assignmentId === asnId).length;
       const version = prevCount + 1;
       const secName = state.sections[activeStudent.sectionId] || activeStudent.sectionId;
@@ -1220,17 +1085,23 @@
       const isLateSubmission = asnObj.deadline ? Date.now() > Number(asnObj.deadline) : false;
       const driveUrl = state.settings.driveUrl || DEFAULT_DRIVE_URL;
 
-      const btn = document.getElementById("btnUploadSubmit");
-      const wrap = document.getElementById("uploadProgressWrap");
-      const bar = document.getElementById("uploadProgressBar");
-      const txt = document.getElementById("uploadProgressText");
-      const pct = document.getElementById("uploadProgressPct");
+      const btn = document.getElementById(`cardSubmitBtn_${asnId}`);
+      const wrap = document.getElementById(`cardProgressWrap_${asnId}`);
+      const bar = document.getElementById(`cardProgressBar_${asnId}`);
+      const txt = document.getElementById(`cardProgressText_${asnId}`);
+      const pct = document.getElementById(`cardProgressPct_${asnId}`);
 
-      btn.disabled = true; wrap.classList.remove("hidden");
-      bar.style.width = "35%"; pct.textContent = "35%"; txt.textContent = "جاري تجهيز الملف...";
+      if (btn) btn.disabled = true;
+      if (wrap) wrap.classList.remove("hidden");
+      if (bar) bar.style.width = "35%";
+      if (pct) pct.textContent = "35%";
+      if (txt) txt.textContent = "جاري تجهيز الملف...";
+
       try {
-        const base64Data = await fileToBase64(selectedFile);
-        bar.style.width = "65%"; pct.textContent = "65%"; txt.textContent = "جاري الرفع إلى Google Drive...";
+        const base64Data = await fileToBase64(file);
+        if (bar) bar.style.width = "65%";
+        if (pct) pct.textContent = "65%";
+        if (txt) txt.textContent = "جاري الرفع إلى Google Drive...";
 
         const payload = JSON.stringify({
           academicYear,
@@ -1238,8 +1109,8 @@
           nationalId: activeStudent.nationalId,
           studentFolder: `${activeStudent.name} (${activeStudent.nationalId})`,
           studentName: activeStudent.name,
-          fileName: `${asnName} - v${version} - ${selectedFile.name}`,
-          mimeType: selectedFile.type || "application/octet-stream",
+          fileName: `${asnName} - v${version} - ${file.name}`,
+          mimeType: file.type || "application/octet-stream",
           base64Data
         });
 
@@ -1247,73 +1118,66 @@
         try {
           res = await fetchWithTimeout(driveUrl, { method: "POST", body: payload }, 60000);
         } catch (firstErr) {
-          txt.textContent = "إعادة محاولة الرفع...";
+          if (txt) txt.textContent = "إعادة محاولة الرفع...";
           res = await fetchWithTimeout(driveUrl, { method: "POST", body: payload }, 60000);
         }
         const result = await res.json();
         if (!result.ok) throw new Error(result.error || "فشل الرفع");
 
-        bar.style.width = "90%"; pct.textContent = "90%"; txt.textContent = "جاري حفظ السجل...";
+        if (bar) bar.style.width = "90%";
+        if (pct) pct.textContent = "90%";
+        if (txt) txt.textContent = "جاري حفظ السجل...";
+
         const newSub = {
           academicYear, sectionId: activeStudent.sectionId, sectionName: secName,
           studentId: activeStudent.id, studentName: activeStudent.name,
           assignmentId: asnId, assignmentName: asnName, version,
-          fileName: selectedFile.name, fileUrl: result.fileUrl || "",
+          fileName: file.name, fileUrl: result.fileUrl || "",
           note, score: "", feedback: "", status: "accepted", isLate: isLateSubmission, timestamp: Date.now()
         };
         const ref = await db.ref("portal/submissions").push(newSub);
         state.submissions[ref.key] = newSub;
 
-        bar.style.width = "100%"; pct.textContent = "100%"; txt.textContent = "اكتمل الرفع!";
-        showFeedback(`✅ تم رفع النسخة (v${version}) بنجاح وحُفظت كـ «مقبول» مبدئياً (ما لم يطرأ تعديل لاحق من المعلم).`, true);
-        selectedFile = null; document.getElementById("fileInput").value = "";
-        document.getElementById("selectedFileBadge").classList.add("hidden");
-        document.getElementById("stuNote").value = "";
-        document.getElementById("chkCover").checked = false;
-        document.getElementById("chkComplete").checked = false;
-        renderStudentSummaryStrip();
-        renderStudentAssignmentStatusGrid();
-        renderStudentPendingAlert();
-        renderStudentOtherDeadlineBars();
-        renderStudentHistory();
+        delete cardFiles[asnId];
+        cardFeedback[asnId] = { ok: true, msg: `✅ تم رفع النسخة (v${version}) وحُفظت كـ «مقبول» مبدئياً.` };
+        if (bar) bar.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        if (txt) txt.textContent = "اكتمل الرفع!";
+        renderStudentCardsWorkspace();
       } catch (err) {
         const reason = err && err.name === "AbortError"
           ? "انتهت مهلة الاتصال (60 ثانية). تحقق من الإنترنت أو جرّب مرة أخرى."
           : (err && err.message ? err.message : "Load failed");
-        showFeedback("حدث خطأ أثناء الرفع: " + reason, false);
+        cardFeedback[asnId] = { ok: false, msg: "حدث خطأ أثناء الرفع: " + reason };
+        renderStudentCardsWorkspace();
       } finally {
-        btn.disabled = false;
-        setTimeout(() => wrap.classList.add("hidden"), 2000);
+        if (btn) btn.disabled = false;
+        setTimeout(() => { if (wrap) wrap.classList.add("hidden"); }, 2000);
       }
     }
 
-    function renderStudentHistory() {
-      if (!activeStudent) return;
-      const box = document.getElementById("studentHistoryList");
-      const list = Object.values(state.submissions)
-        .filter(s => s.studentId === activeStudent.id)
-        .sort((a, b) => b.timestamp - a.timestamp);
-      if (!list.length) { box.innerHTML = "لا توجد تسليمات مسجلة لك حتى الآن."; return; }
-      box.innerHTML = list.map(s => {
-        const st = getSubmissionStatus(s);
-        const isRejected = st === "rejected";
-        const isPending = st === "pending";
-        const cardCls = isRejected ? "bg-amber-50 border-amber-300" : "bg-emerald-50/70 border-emerald-200";
-        const badgeCls = isRejected ? "bg-amber-100 text-amber-900" : (isPending ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-900");
-        const statusTxt = isRejected ? "مرفوض — يحتاج إعادة تسليم" : (isPending ? "قيد المراجعة" : "مقبول");
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${cardCls}">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-800 break-words">${s.assignmentName} (v${s.version || 1}) — <span class="text-emerald-800">${s.fileName}</span></div>
-              <div class="text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
-              ${s.feedback ? `<div class="text-xs text-rose-800 font-bold mt-1 break-words">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${badgeCls}">
-              ${statusTxt}${s.score ? ` • ${s.score}` : ""}
-            </span>
-          </div>
-        `;
-      }).join("");
+    function populateSectionSelects() {
+      ["trackerSection", "matrixSection", "filterSection", "impSectionSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = (id === "filterSection" || id === "trackerSection" || id === "matrixSection") ? `<option value="">جميع الشعب</option>` : "";
+        Object.entries(state.sections).forEach(([k, name]) => {
+          const opt = document.createElement("option"); opt.value = k; opt.textContent = name; el.appendChild(opt);
+        });
+        if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
+      });
+    }
+
+    function populateAssignmentSelects() {
+      ["trackerAssignment", "filterAssignment"].forEach(id => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = `<option value="">جميع التكليفات</option>`;
+        Object.entries(state.assignments).forEach(([k, item]) => {
+          const opt = document.createElement("option"); opt.value = k; opt.textContent = item.title; el.appendChild(opt);
+        });
+        if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
+      });
     }
 
     function renderTeacherStats() {
