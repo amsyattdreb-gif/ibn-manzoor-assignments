@@ -31,7 +31,7 @@
     }
     .teacher-btn-dimmed:hover { opacity: 0.85; }
     .deadline-track {
-      height: 8px;
+      height: 5px;
       border-radius: 9999px;
       background: #e2e8f0;
       overflow: hidden;
@@ -77,42 +77,42 @@
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <section id="studentView" class="fade-in space-y-4 min-w-0">
-      <div id="studentLoginCard" class="bg-white rounded-2xl p-3.5 sm:p-6 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-3 min-w-0">
+      <div id="studentLoginCard" class="bg-white rounded-2xl p-3.5 sm:p-6 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-2.5 min-w-0">
         <div>
           <h2 class="text-base sm:text-xl font-extrabold text-emerald-900">دخول الطالب الآمن</h2>
-          <p class="text-slate-500 text-[11px] sm:text-sm mt-0.5">أدخل رقم الهوية الوطنية ثم رقم الجوال المسجل في منصة مدرستي (أو آخر 4 أرقام / PIN).</p>
+          <p class="text-slate-500 text-[11px] sm:text-sm mt-0.5">أدخل رقم الهوية الوطنية، ورقم الجوال المسجل في منصة مدرستي.</p>
         </div>
 
-        <div id="externalDeadlineBarsGrid" class="space-y-1.5"></div>
+        <div id="externalDeadlineBarsGrid" class="space-y-1"></div>
 
-        <div class="space-y-2.5">
+        <div class="space-y-2">
           <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الهوية الوطنية</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-0.5">رقم الهوية الوطنية</label>
             <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الجوال المسجل في منصة مدرستي ، جوالك أو جوال ولي أمرك(أبوك/أمك/اخوك)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-0.5">رقم الجوال المسجل في منصة مدرستي ، جوالك أو جوال ولي أمرك(أبوك/أمك/اخوك)</label>
             <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="05xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <p id="stuLoginError" class="hidden text-xs text-rose-600 font-bold"></p>
           <button onclick="loginStudent()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow transition">🔐 دخول إلى صفحتي</button>
 
-          <p class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] sm:text-xs font-extrabold text-amber-950 text-center leading-relaxed">
+          <p class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-extrabold text-amber-950 text-center leading-snug">
             في حال تعذر دخولك للمنصة أو عدم رفع الملفات وإرسالها، يكون التسليم حضوريا بالمدرسة.
           </p>
 
           <!-- Genius Scan App Boxes -->
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <a href="https://apps.apple.com/us/app/scanner-app-genius-scan/id377672876" target="_blank" rel="noopener"
-               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-2 flex flex-col items-center text-center gap-0.5 transition">
-              <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition"></div>
+               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-1.5 flex flex-col items-center text-center gap-0.5 transition">
+              <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition"></div>
               <div class="text-[11px] sm:text-xs font-extrabold text-slate-900 leading-tight">App Store (iPhone)</div>
               <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
             </a>
 
             <a href="https://play.google.com/store/apps/details?id=com.thegrizzlylabs.geniusscan.free&hl=en" target="_blank" rel="noopener"
-               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-2 flex flex-col items-center text-center gap-0.5 transition">
-              <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition">▶</div>
+               class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2.5 py-1.5 flex flex-col items-center text-center gap-0.5 transition">
+              <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition">▶</div>
               <div class="text-[11px] sm:text-xs font-extrabold text-slate-900 leading-tight">Google Play (Android)</div>
               <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
             </a>
@@ -190,15 +190,15 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-1.5">
-        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="bg-white rounded-xl px-3 py-1.5 shadow-sm border border-slate-200 space-y-0.5">
+        <div class="flex items-center justify-between gap-2 text-xs">
           <span class="font-extrabold text-slate-800 truncate" id="adminDeadlineTitle">مؤشر مدة تسليم التكليف المحدد</span>
           <span class="font-extrabold shrink-0" id="adminDeadlinePct">100%</span>
         </div>
         <div class="deadline-track">
           <div id="adminDeadlineFill" class="deadline-fill" style="width: 100%; background: #16a34a;"></div>
         </div>
-        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+        <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500 leading-tight">
           <span id="adminDeadlineRemaining">جاري الحساب...</span>
           <span id="adminDeadlineDate"></span>
         </div>
@@ -656,7 +656,7 @@
       const totalSpan = Math.max(dl - created, 3600000);
       const rem = dl - now;
       const ratio = rem <= 0 ? 0 : Math.min(1, Math.max(0, rem / totalSpan));
-      return { hasDeadline: true, pct: Math.round(ratio * 100), ratio, remainingText: formatRemaining(rem), dateText: "الموعد: " + new Date(dl).toLocaleString("ar-SA") };
+      return { hasDeadline: true, pct: Math.round(ratio * 100), ratio, remainingText: formatRemaining(rem), dateText: "الموعد السبت: " + new Date(dl).toLocaleString("ar-SA") };
     }
 
     function paintDeadlineBar(ids, item) {
@@ -704,7 +704,7 @@
       }).slice(0, 3);
 
       if (!sorted.length) {
-        box.innerHTML = `<div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">لا توجد تكليفات مضافة حالياً.</div>`;
+        box.innerHTML = `<div class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-500">لا توجد تكليفات مضافة حالياً.</div>`;
         return;
       }
 
@@ -712,15 +712,15 @@
         const m = computeDeadlineMetrics(item);
         const c = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
         return `
-          <div class="rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 space-y-1">
-            <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <div class="rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 space-y-0.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] leading-tight">
               <span class="font-extrabold text-slate-800 truncate">${item.title}</span>
               <span class="font-extrabold shrink-0" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
             </div>
             <div class="deadline-track">
               <div class="deadline-fill" style="width:${m.hasDeadline ? m.pct : 100}%; background:${c.bar};"></div>
             </div>
-            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500">
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500 leading-tight">
               <span>${m.remainingText}</span>
               <span>${m.dateText}</span>
             </div>
@@ -1010,8 +1010,8 @@
               <div class="shrink-0">${badgeHtml}</div>
             </div>
 
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
+            <div class="rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 space-y-0.5">
+              <div class="flex items-center justify-between text-[11px] leading-tight">
                 <span class="font-bold text-slate-700">${m.remainingText}</span>
                 <span class="font-extrabold" style="color:${c.text}">${m.hasDeadline ? m.pct + "%" : "مفتوح"}</span>
               </div>
