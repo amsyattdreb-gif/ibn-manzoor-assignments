@@ -608,8 +608,8 @@
     let state = {
       sections: { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" },
       assignments: {
-        asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0 },
-        asn2: { title: "البحث الفصلي", createdAt: Date.now(), deadline: 0 }
+        asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false },
+        asn2: { title: "البحث الفصلي", createdAt: Date.now(), deadline: 0, allowLateUpload: false }
       },
       students: {},
       submissions: {},
@@ -631,14 +631,27 @@
       const out = {};
       const now = Date.now();
       Object.entries(raw || {}).forEach(([k, v]) => {
-        if (typeof v === "string") out[k] = { title: v, createdAt: now, deadline: 0 };
+        if (typeof v === "string") out[k] = { title: v, createdAt: now, deadline: 0, allowLateUpload: false };
         else if (v && typeof v === "object") {
           const dl = Number(v.deadline || 0);
           const created = Number(v.createdAt || (dl ? dl - 7 * 86400000 : now));
-          out[k] = { title: v.title || k, createdAt: created, deadline: dl };
+          out[k] = {
+            title: v.title || k,
+            createdAt: created,
+            deadline: dl,
+            allowLateUpload: Boolean(v.allowLateUpload)
+          };
         }
       });
       return out;
+    }
+
+    function isDeadlineExpired(item) {
+      return Boolean(item && item.deadline && Date.now() > Number(item.deadline));
+    }
+
+    function isUploadBlockedByDeadline(item) {
+      return isDeadlineExpired(item) && !Boolean(item && item.allowLateUpload);
     }
 
     function formatDateTimeInput(ts) {
@@ -675,7 +688,14 @@
       const totalSpan = Math.max(dl - created, 3600000);
       const rem = dl - now;
       const ratio = rem <= 0 ? 0 : Math.min(1, Math.max(0, rem / totalSpan));
-      return { hasDeadline: true, pct: Math.round(ratio * 100), ratio, remainingText: formatRemaining(rem), dateText: "آخر موعد يوم السبت: " + new Date(dl).toLocaleString("ar-SA") };
+      const lockLabel = item.allowLateUpload ? " (سماح متأخر)" : " (مغلق تلقائياً)";
+      return {
+        hasDeadline: true,
+        pct: Math.round(ratio * 100),
+        ratio,
+        remainingText: rem <= 0 ? `انتهى وقت التسليم${lockLabel}` : formatRemaining(rem),
+        dateText: "آخر موعد يوم السبت: " + new Date(dl).toLocaleString("ar-SA")
+      };
     }
 
     function paintDeadlineBar(ids, item) {
@@ -822,7 +842,7 @@
       const data = snap.val();
       if (!data) { db.ref("portal").set(state); return; }
       state.sections = data.sections || { sec1: "الشعبة الأولى", sec2: "الشعبة الثانية", sec3: "الشعبة الثالثة" };
-      state.assignments = data.assignments ? normalizeAssignmentsMap(data.assignments) : { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0 } };
+      state.assignments = data.assignments ? normalizeAssignmentsMap(data.assignments) : { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false } };
       state.students = data.students || {};
       state.submissions = data.submissions || {};
       state.settings = Object.assign({ driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: getDefaultAcademicYear() }, data.settings || {});
@@ -995,6 +1015,9 @@
       grid.innerHTML = filtered.map(({ id, item, list, latest, st }) => {
         const m = computeDeadlineMetrics(item);
         const c = m.hasDeadline ? getDeadlineColor(m.ratio) : { bar: "#94a3b8", text: "#475569" };
+        const expired = isDeadlineExpired(item);
+        const blocked = isUploadBlockedByDeadline(item);
+
         let badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">لم يُسلّم</span>`;
         if (st === "rejected") badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">❌ مرفوض — أعد التسليم</span>`;
         else if (st === "pending") badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-900">قيد المراجعة</span>`;
@@ -1012,7 +1035,7 @@
                     <span class="truncate">v${s.version || 1}: ${s.fileName}</span>
                     <span class="shrink-0">${sSt === "rejected" ? "❌ مرفوض" : (sSt === "pending" ? "مراجعة" : "مقبول")}${s.score ? ` • ${s.score}` : ""}</span>
                   </div>
-                  <div class="text-[10px] text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• متأخر" : "• في الوقت"}</div>
+                  <div class="text-[10px] text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} • ${s.isLate ? "<span class='text-rose-700 font-bold'>تسليم متأخر</span>" : "في الوقت"}</div>
                   ${s.feedback ? `<div class="text-[11px] font-bold text-rose-800">💬 ملاحظة المعلم: ${s.feedback}</div>` : ""}
                 </div>
               `;
@@ -1020,13 +1043,16 @@
           : `<div class="text-xs text-slate-400">لا توجد محاولات مسجلة لهذا التكليف بعد.</div>`;
 
         return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border ${st === "rejected" ? "border-rose-300" : "border-slate-200/90"} flex flex-col gap-3 min-w-0">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border ${blocked ? "border-rose-300" : (st === "rejected" ? "border-rose-300" : "border-slate-200/90")} flex flex-col gap-3 min-w-0">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <h3 class="text-sm sm:text-base font-extrabold text-emerald-950 break-words">📌 ${item.title}</h3>
                 <p class="text-[11px] text-slate-500">${m.dateText || "الموعد النهائي: مفتوح"}</p>
               </div>
-              <div class="shrink-0">${badgeHtml}</div>
+              <div class="shrink-0 flex flex-col items-end gap-1">
+                ${badgeHtml}
+                ${expired && !blocked ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-900">تسليم متأخر مسموح</span>` : ""}
+              </div>
             </div>
 
             <div class="rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 space-y-0.5">
@@ -1039,16 +1065,22 @@
               </div>
             </div>
 
-            <div onclick="document.getElementById('cardFileInput_${id}').click()" class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-xl p-3 text-center cursor-pointer transition">
-              <div class="text-xl mb-0.5">☁️</div>
-              <div class="text-xs font-bold text-emerald-900">اختر ملف ${item.title} أو اسحبه هنا</div>
-              <input id="cardFileInput_${id}" type="file" class="hidden" onchange="onCardFilePicked('${id}', this.files[0])" />
-              <div id="cardFileBadge_${id}" class="${picked ? "" : "hidden"} mt-1.5 inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-xs font-bold text-emerald-900 max-w-full break-all">
-                ${picked ? `📎 ${picked.name} (${(picked.size / 1024).toFixed(1)} KB)` : ""}
+            ${blocked ? `
+              <div class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-900 text-center">
+                ⛔ انتهى وقت التسليم وتم تفعيل المنع التلقائي. راجع المعلم أو سلّم حضورياً.
               </div>
-            </div>
+            ` : `
+              <div onclick="document.getElementById('cardFileInput_${id}').click()" class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-xl p-3 text-center cursor-pointer transition">
+                <div class="text-xl mb-0.5">☁️</div>
+                <div class="text-xs font-bold text-emerald-900">اختر ملف ${item.title} أو اسحبه هنا</div>
+                <input id="cardFileInput_${id}" type="file" class="hidden" onchange="onCardFilePicked('${id}', this.files[0])" />
+                <div id="cardFileBadge_${id}" class="${picked ? "" : "hidden"} mt-1.5 inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-xs font-bold text-emerald-900 max-w-full break-all">
+                  ${picked ? `📎 ${picked.name} (${(picked.size / 1024).toFixed(1)} KB)` : ""}
+                </div>
+              </div>
 
-            <input id="cardNote_${id}" type="text" placeholder="ملاحظة للمعلم لهذا التكليف (اختياري)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <input id="cardNote_${id}" type="text" placeholder="ملاحظة للمعلم لهذا التكليف (اختياري)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            `}
 
             <div id="cardProgressWrap_${id}" class="hidden space-y-1">
               <div class="flex justify-between text-[11px] font-bold text-emerald-800">
@@ -1064,8 +1096,8 @@
               ${fb ? fb.msg : ""}
             </div>
 
-            <button id="cardSubmitBtn_${id}" type="button" onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition">
-              🚀 رفع ملف ${item.title}
+            <button id="cardSubmitBtn_${id}" type="button" ${blocked ? "disabled" : ""} onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl ${blocked ? "bg-slate-300 text-slate-600 cursor-not-allowed" : "bg-emerald-700 hover:bg-emerald-800 text-white shadow"} text-xs sm:text-sm font-bold transition">
+              ${blocked ? "⛔ مغلق بعد انتهاء الوقت" : (expired ? "⏰ رفع ملف (تسليم متأخر)" : `🚀 رفع ملف ${item.title}`)}
             </button>
 
             <div class="pt-1.5 border-t border-slate-100 space-y-1">
@@ -1108,6 +1140,12 @@
 
     async function uploadCardSubmission(asnId) {
       if (!activeStudent) return;
+      const asnObj = state.assignments[asnId] || { title: asnId, deadline: 0, allowLateUpload: false };
+      if (isUploadBlockedByDeadline(asnObj)) {
+        cardFeedback[asnId] = { ok: false, msg: "انتهى وقت التسليم وتم تفعيل المنع التلقائي؛ لا يمكن الرفع الآن." };
+        return renderStudentCardsWorkspace();
+      }
+
       const file = cardFiles[asnId];
       if (!file) {
         cardFeedback[asnId] = { ok: false, msg: "يرجى اختيار ملف لهذا التكليف أولاً." };
@@ -1119,10 +1157,9 @@
       const prevCount = Object.values(state.submissions || {}).filter(s => s.studentId === activeStudent.id && s.assignmentId === asnId).length;
       const version = prevCount + 1;
       const secName = state.sections[activeStudent.sectionId] || activeStudent.sectionId;
-      const asnObj = state.assignments[asnId] || { title: asnId, deadline: 0 };
       const asnName = asnObj.title;
       const academicYear = state.settings.academicYear || getDefaultAcademicYear();
-      const isLateSubmission = asnObj.deadline ? Date.now() > Number(asnObj.deadline) : false;
+      const isLateSubmission = isDeadlineExpired(asnObj);
       const driveUrl = state.settings.driveUrl || DEFAULT_DRIVE_URL;
 
       const btn = document.getElementById(`cardSubmitBtn_${asnId}`);
@@ -1179,7 +1216,12 @@
         state.submissions[ref.key] = newSub;
 
         delete cardFiles[asnId];
-        cardFeedback[asnId] = { ok: true, msg: `✅ تم رفع النسخة (v${version}) وحُفظت كـ «مقبول» مبدئياً.` };
+        cardFeedback[asnId] = {
+          ok: true,
+          msg: isLateSubmission
+            ? `✅ تم رفع النسخة (v${version}) كـ «تسليم متأخر» وحُفظت كـ «مقبول» مبدئياً.`
+            : `✅ تم رفع النسخة (v${version}) وحُفظت كـ «مقبول» مبدئياً.`
+        };
         if (bar) bar.style.width = "100%";
         if (pct) pct.textContent = "100%";
         if (txt) txt.textContent = "اكتمل الرفع!";
@@ -1271,7 +1313,8 @@
           const lastSub = stuSubs[0];
           const rejected = done && getSubmissionStatus(lastSub) === "rejected";
           rows.push({
-            name: stu.name, sectionName: secName, done, rejected, count: stuSubs.length,
+            name: stu.name, sectionName: secName, done, rejected, isLate: Boolean(lastSub && lastSub.isLate),
+            count: stuSubs.length,
             lastTime: lastSub ? new Date(lastSub.timestamp).toLocaleString("ar-SA") : "—",
             score: lastSub?.score || "—"
           });
@@ -1310,6 +1353,7 @@
           ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-700">لم يُسلّم</span>`
           : `<div class="inline-flex items-center gap-1.5 flex-wrap">
                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">تم التسليم</span>
+               ${r.isLate ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">تسليم متأخر</span>` : ""}
                ${r.rejected ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">❌ تم الرفض</span>` : ""}
              </div>`;
         return `
@@ -1328,6 +1372,7 @@
           ? `<span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-700">لم يُسلّم</span>`
           : `<div class="inline-flex items-center gap-1 flex-wrap">
                <span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">تم التسليم</span>
+               ${r.isLate ? `<span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">تسليم متأخر</span>` : ""}
                ${r.rejected ? `<span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">❌ تم الرفض</span>` : ""}
              </div>`;
         return `
@@ -1436,8 +1481,8 @@
                 </div>
               </td>`;
             }
-            const tag = st === "pending" ? "مراجعة" : (last.isLate ? "متأخر" : "مقبول");
-            const cls = st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800";
+            const tag = st === "pending" ? "مراجعة" : (last.isLate ? "تسليم متأخر" : "مقبول");
+            const cls = st === "pending" ? "bg-sky-100 text-sky-900" : (last.isLate ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-800");
             return `<td class="p-3 bg-emerald-50/70"><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${cls}">${tag}</span></td>`;
           }).join("")}
         </tr>
@@ -1451,8 +1496,8 @@
               if (!last) return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-700">${a.title}: لم يُسلّم</span>`;
               const st = getSubmissionStatus(last);
               if (st === "rejected") return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-800">${a.title}: تم التسليم • ❌ تم الرفض</span>`;
-              const cls = st === "pending" ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-800";
-              const lbl = st === "pending" ? "مراجعة" : "مقبول";
+              const cls = st === "pending" ? "bg-sky-100 text-sky-900" : (last.isLate ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-800");
+              const lbl = st === "pending" ? "مراجعة" : (last.isLate ? "تسليم متأخر" : "مقبول");
               return `<span class="px-2 py-1 rounded-lg text-[11px] font-bold ${cls}">${a.title}: ${lbl}</span>`;
             }).join("")}
           </div>
@@ -1503,6 +1548,7 @@
                 "الشعبة": secName,
                 "الواجب": asnTitle,
                 "الحالة": st === "rejected" ? "مرفوض" : (st === "pending" ? "قيد المراجعة" : "مقبول"),
+                "متأخر": last.isLate ? "تسليم متأخر" : "في الوقت",
                 "النسخة": `v${last.version || 1}`,
                 "الملف": last.fileName || "",
                 "الدرجة": last.score || "—",
@@ -1552,7 +1598,7 @@
             if (!last) cells.push("لم يُسلّم");
             else {
               const st = getSubmissionStatus(last);
-              cells.push(st === "rejected" ? "تم التسليم (مرفوض)" : (st === "pending" ? "قيد المراجعة" : (last.isLate ? "مقبول (متأخر)" : "مقبول")));
+              cells.push(st === "rejected" ? "تم التسليم (مرفوض)" : (st === "pending" ? "قيد المراجعة" : (last.isLate ? "تسليم متأخر" : "مقبول")));
             }
           });
           lines.push(cells.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
@@ -1564,8 +1610,8 @@
 
     function exportTrackerCSV() {
       if (!latestTrackerRows.length) return alert("لا توجد بيانات للتصدير.");
-      const lines = ["الطالب,الشعبة,الحالة,مرفوض,عدد التسليمات,آخر تسليم,الدرجة"];
-      latestTrackerRows.forEach(r => lines.push([`"${r.name}"`, `"${r.sectionName}"`, `"${r.done ? "تم التسليم" : "لم يُسلّم"}"`, `"${r.rejected ? "نعم" : "لا"}"`, r.count, `"${r.lastTime}"`, `"${r.score}"`].join(",")));
+      const lines = ["الطالب,الشعبة,الحالة,متأخر,مرفوض,عدد التسليمات,آخر تسليم,الدرجة"];
+      latestTrackerRows.forEach(r => lines.push([`"${r.name}"`, `"${r.sectionName}"`, `"${r.done ? "تم التسليم" : "لم يُسلّم"}"`, `"${r.isLate ? "تسليم متأخر" : "لا"}"`, `"${r.rejected ? "نعم" : "لا"}"`, r.count, `"${r.lastTime}"`, `"${r.score}"`].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "إحصائيات_الإنجاز_والتأخر.csv"; a.click();
     }
@@ -1584,7 +1630,7 @@
         asnEntries.forEach(([asnId]) => {
           const last = Object.values(state.submissions || {}).filter(s => s.studentId === stuId && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp)[0];
           if (!last) row.push("لم يُسلّم");
-          else row.push(getSubmissionStatus(last) === "rejected" ? "تم التسليم (مرفوض)" : "تم التسليم");
+          else row.push(getSubmissionStatus(last) === "rejected" ? "تم التسليم (مرفوض)" : (last.isLate ? "تسليم متأخر" : "تم التسليم"));
         });
         lines.push(row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","));
       });
@@ -1622,7 +1668,7 @@
             <td class="p-3">${s.sectionName}</td>
             <td class="p-3">${s.assignmentName} <span class="text-[11px] text-slate-400">(v${s.version || 1})</span></td>
             <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
-            <td class="p-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")}</td>
+            <td class="p-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "<span class='text-amber-800 font-bold'>• تسليم متأخر</span>" : ""}</td>
             <td class="p-3"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${stBadge}">${stText}${s.score ? ` • ${s.score}` : ""}</span></td>
             <td class="p-3 no-print flex gap-1.5 flex-wrap">
               <button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
@@ -1642,7 +1688,7 @@
             <div class="text-xs text-slate-600 break-words">${s.sectionName} • ${s.assignmentName} (v${s.version || 1})</div>
             <div class="text-xs break-all">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</div>
             <div class="flex items-center justify-between pt-1 flex-wrap gap-2">
-              <span class="text-[11px] text-slate-400">${new Date(s.timestamp).toLocaleString("ar-SA")}</span>
+              <span class="text-[11px] text-slate-400">${new Date(s.timestamp).toLocaleString("ar-SA")} ${s.isLate ? "• تسليم متأخر" : ""}</span>
               <div class="flex gap-1.5">
                 <button onclick="openGradeModal('${id}')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">تقييم</button>
                 <button onclick="openRenameModal('${id}')" class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-bold">تسمية</button>
@@ -1706,13 +1752,14 @@
 
     function exportCSV() {
       const subs = Object.values(state.submissions);
-      const header = ["الطالب", "الشعبة", "الواجب", "النسخة", "الحالة", "الملف", "الرابط", "الدرجة", "الملاحظات", "التاريخ"];
+      const header = ["الطالب", "الشعبة", "الواجب", "النسخة", "الحالة", "متأخر", "الملف", "الرابط", "الدرجة", "الملاحظات", "التاريخ"];
       const lines = [header.join(",")];
       subs.forEach(s => lines.push([
         `"${(s.studentName || "").replace(/"/g, '""')}"`, `"${(s.sectionName || "").replace(/"/g, '""')}"`,
         `"${(s.assignmentName || "").replace(/"/g, '""')}"`, s.version || 1, `"${getSubmissionStatus(s)}"`,
-        `"${(s.fileName || "").replace(/"/g, '""')}"`, `"${s.fileUrl || ""}"`, `"${s.score || ""}"`,
-        `"${(s.feedback || "").replace(/"/g, '""')}"`, `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
+        `"${s.isLate ? "تسليم متأخر" : "في الوقت"}"`, `"${(s.fileName || "").replace(/"/g, '""')}"`,
+        `"${s.fileUrl || ""}"`, `"${s.score || ""}"`, `"${(s.feedback || "").replace(/"/g, '""')}"`,
+        `"${new Date(s.timestamp).toLocaleString("ar-SA")}"`
       ].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "تقرير_الواجبات.csv"; a.click();
@@ -1977,7 +2024,7 @@ ${portalUrl}
           nationalIdHash: await sha256Hex(r.nationalId),
           pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`),
           phoneLast4Hash: r.phoneLast4 ? await sha256Hex(`${r.nationalId}:phone:${r.phoneLast4}`) : "",
-          phoneFullHash: fullPhone ? await sha256Hex(`${nid}:phonefull:${fullPhone}`) : "",
+          phoneFullHash: fullPhone ? await sha256Hex(`${r.nationalId}:phonefull:${fullPhone}`) : "",
           pinHint: r.pin
         };
       }
@@ -2043,26 +2090,32 @@ ${portalUrl}
         </li>
       `).join("");
 
-      document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, item]) => `
-        <li class="p-3 bg-slate-50 rounded-xl border space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-bold break-words">${item.title}</div>
-              <div class="text-[11px] text-slate-500">${item.deadline ? "الموعد النهائي: " + new Date(Number(item.deadline)).toLocaleString("ar-SA") : "بدون موعد نهائي"}</div>
+      document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, item]) => {
+        const allowLate = Boolean(item.allowLateUpload);
+        return `
+          <li class="p-3 bg-slate-50 rounded-xl border space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold break-words">${item.title}</div>
+                <div class="text-[11px] text-slate-500">${item.deadline ? "الموعد النهائي: " + new Date(Number(item.deadline)).toLocaleString("ar-SA") : "بدون موعد نهائي"}</div>
+              </div>
+              <div class="flex gap-2 text-xs font-bold shrink-0">
+                <button onclick="editAssignment('${k}')" class="text-teal-700">تعديل</button>
+                <button onclick="if(confirm('حذف الواجب؟')) db.ref('portal/assignments/${k}').remove()" class="text-rose-600">حذف</button>
+              </div>
             </div>
-            <div class="flex gap-2 text-xs font-bold shrink-0">
-              <button onclick="editAssignment('${k}')" class="text-teal-700">تعديل</button>
-              <button onclick="if(confirm('حذف الواجب؟')) db.ref('portal/assignments/${k}').remove()" class="text-rose-600">حذف</button>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <input type="datetime-local" value="${formatDateTimeInput(item.deadline)}" onchange="setAssignmentDeadline('${k}', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 bg-white" />
+              <button onclick="toggleAssignmentLateLock('${k}')" class="px-2 py-1 rounded-lg font-bold ${allowLate ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}">
+                ${allowLate ? "🔓 المنع ملغى (سماح متأخر)" : "🔒 المنع مفعل (إغلاق تلقائي)"}
+              </button>
+              <button onclick="shiftAssignmentDeadline('${k}', -24)" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">تقديم 24س</button>
+              <button onclick="shiftAssignmentDeadline('${k}', 24)" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold">تأخير 24س</button>
+              <button onclick="shiftAssignmentDeadline('${k}', 72)" class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold">تمديد 3 أيام</button>
             </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <input type="datetime-local" value="${formatDateTimeInput(item.deadline)}" onchange="setAssignmentDeadline('${k}', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 bg-white" />
-            <button onclick="shiftAssignmentDeadline('${k}', -24)" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">تقديم 24س</button>
-            <button onclick="shiftAssignmentDeadline('${k}', 24)" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold">تأخير 24س</button>
-            <button onclick="shiftAssignmentDeadline('${k}', 72)" class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold">تمديد 3 أيام</button>
-          </div>
-        </li>
-      `).join("");
+          </li>
+        `;
+      }).join("");
     }
 
     function addSection() { const v = document.getElementById("newSectionName").value.trim(); if (!v) return; db.ref("portal/sections").push(v); document.getElementById("newSectionName").value = ""; }
@@ -2073,7 +2126,7 @@ ${portalUrl}
       if (!title) return;
       const dlVal = document.getElementById("newAssignmentDeadline").value;
       const deadline = dlVal ? new Date(dlVal).getTime() : 0;
-      db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline });
+      db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline, allowLateUpload: false });
       document.getElementById("newAssignmentTitle").value = "";
       document.getElementById("newAssignmentDeadline").value = "";
     }
@@ -2081,6 +2134,11 @@ ${portalUrl}
       const current = (state.assignments[k] && state.assignments[k].title) || "";
       const n = prompt("تعديل عنوان الواجب أو البحث:", current);
       if (n && n.trim()) db.ref(`portal/assignments/${k}/title`).set(n.trim());
+    }
+    function toggleAssignmentLateLock(k) {
+      const current = state.assignments[k] || {};
+      const next = !Boolean(current.allowLateUpload);
+      db.ref(`portal/assignments/${k}`).update({ allowLateUpload: next });
     }
     function setAssignmentDeadline(k, isoVal) {
       const ts = isoVal ? new Date(isoVal).getTime() : 0;
