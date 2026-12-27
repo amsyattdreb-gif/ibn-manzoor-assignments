@@ -190,16 +190,17 @@
         </div>
       </div>
 
-      <!-- Prominent Time & Lock Control Panel -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border-2 border-emerald-200 space-y-2.5 no-print">
+      <!-- Prominent Time & Lock Control Panel (Assignment + Section + All Sections + Student + All Students) -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border-2 border-emerald-200 space-y-3 no-print">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-extrabold">⏱️ التحكم في المواعيد والمنع</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-extrabold">⏱️ التحكم في التمديد والغلق</span>
             <span id="quickTimeStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800">—</span>
           </div>
-          <button type="button" onclick="switchView('teacher'); switchTeacherTab('assignments');" class="text-xs font-extrabold text-emerald-800 underline">إدارة جميع التكليفات</button>
+          <button type="button" onclick="switchTeacherTab('assignments');" class="text-xs font-extrabold text-emerald-800 underline">إدارة جميع التكليفات</button>
         </div>
 
+        <!-- Level 1: Assignment + Deadline + Quick Shift -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 items-center">
           <select id="quickDeadlineAssignmentSelect" onchange="syncQuickTimePanel()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
           <input id="quickDeadlineInput" type="datetime-local" onchange="applyQuickDeadlineInput()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
@@ -210,6 +211,36 @@
             <button type="button" onclick="shiftQuickAssignmentDeadline(-24)" class="flex-1 py-2 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold">-24س</button>
           </div>
         </div>
+
+        <!-- Level 2: Section & All Sections -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+          <select id="ctrlSectionSelect" onchange="populateCtrlStudentSelect(); syncCtrlScopeInfo();" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white"></select>
+          <div class="flex gap-1">
+            <button type="button" onclick="extendSectionDeadline(24, false)" class="flex-1 py-1.5 px-2 rounded-lg bg-sky-700 text-white text-[11px] font-bold">+24س للشعبة</button>
+            <button type="button" onclick="toggleSectionLock(false)" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-700 text-white text-[11px] font-bold">قفل/فتح الشعبة</button>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" onclick="extendSectionDeadline(24, true)" class="flex-1 py-1.5 px-2 rounded-lg bg-teal-800 text-white text-[11px] font-bold">+24س لكل الشعب</button>
+            <button type="button" onclick="toggleSectionLock(true)" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 text-white text-[11px] font-bold">قفل/فتح الكل</button>
+          </div>
+          <button type="button" onclick="clearSectionOverride()" class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">إزالة تخصيص الشعبة</button>
+        </div>
+
+        <!-- Level 3: Student & All Students -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 items-center bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-200/80">
+          <select id="ctrlStudentSelect" onchange="syncCtrlScopeInfo();" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white"></select>
+          <div class="flex gap-1">
+            <button type="button" onclick="extendStudentDeadline(24, false)" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">+24س للطالب</button>
+            <button type="button" onclick="toggleStudentLock(false)" class="flex-1 py-1.5 px-2 rounded-lg bg-amber-700 text-white text-[11px] font-bold">قفل/فتح الطالب</button>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" onclick="extendStudentDeadline(24, true)" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-900 text-white text-[11px] font-bold">+24س لكل الطلاب</button>
+            <button type="button" onclick="toggleStudentLock(true)" class="flex-1 py-1.5 px-2 rounded-lg bg-rose-900 text-white text-[11px] font-bold">قفل/فتح كل الطلاب</button>
+          </div>
+          <button type="button" onclick="clearStudentOverride()" class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">إزالة تخصيص الطالب</button>
+        </div>
+
+        <div id="ctrlScopeSummary" class="text-[11px] font-bold text-slate-600"></div>
 
         <div class="space-y-0.5 pt-0.5">
           <div class="flex items-center justify-between gap-2 text-xs">
@@ -635,6 +666,7 @@
       },
       students: {},
       submissions: {},
+      deadlineOverrides: { sections: {}, students: {} },
       settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: getDefaultAcademicYear() }
     };
 
@@ -666,6 +698,24 @@
         }
       });
       return out;
+    }
+
+    function getEffectiveAssignmentForScope(asnId, secId = "", stuId = "") {
+      const base = state.assignments[asnId] || { title: asnId, createdAt: Date.now(), deadline: 0, allowLateUpload: false };
+      const secOv = (secId && state.deadlineOverrides?.sections?.[secId]?.[asnId]) || null;
+      const stuKey = secId && stuId ? `${secId}_${stuId}` : "";
+      const stuOv = (stuKey && state.deadlineOverrides?.students?.[stuKey]?.[asnId]) || null;
+
+      const deadline =
+        stuOv && Number(stuOv.deadline || 0) > 0 ? Number(stuOv.deadline)
+        : secOv && Number(secOv.deadline || 0) > 0 ? Number(secOv.deadline)
+        : Number(base.deadline || 0);
+
+      let allowLateUpload = base.allowLateUpload === true;
+      if (secOv && typeof secOv.allowLateUpload === "boolean") allowLateUpload = secOv.allowLateUpload;
+      if (stuOv && typeof stuOv.allowLateUpload === "boolean") allowLateUpload = stuOv.allowLateUpload;
+
+      return Object.assign({}, base, { deadline, allowLateUpload });
     }
 
     function isDeadlineExpired(item) {
@@ -791,6 +841,53 @@
       }).join("");
     }
 
+    function populateCtrlSectionSelect() {
+      const sel = document.getElementById("ctrlSectionSelect");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = "";
+      Object.entries(state.sections || {}).forEach(([k, name]) => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      populateCtrlStudentSelect();
+    }
+
+    function populateCtrlStudentSelect() {
+      const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+      const sel = document.getElementById("ctrlStudentSelect");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = "";
+      const entries = Object.entries(state.students?.[secId] || {}).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || "", "ar"));
+      entries.forEach(([id, stu]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = stu.name;
+        sel.appendChild(opt);
+      });
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      syncCtrlScopeInfo();
+    }
+
+    function syncCtrlScopeInfo() {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+      const stuId = document.getElementById("ctrlStudentSelect")?.value || "";
+      const infoEl = document.getElementById("ctrlScopeSummary");
+      if (!infoEl || !asnId) return;
+
+      const secOv = state.deadlineOverrides?.sections?.[secId]?.[asnId];
+      const stuOv = state.deadlineOverrides?.students?.[`${secId}_${stuId}`]?.[asnId];
+      const parts = [];
+      if (secOv) parts.push(`تخصيص الشعبة: ${secOv.allowLateUpload ? "مفتوح" : "مغلق"}${secOv.deadline ? " • " + new Date(secOv.deadline).toLocaleDateString("ar-SA") : ""}`);
+      if (stuOv) parts.push(`تخصيص الطالب: ${stuOv.allowLateUpload ? "مفتوح" : "مغلق"}${stuOv.deadline ? " • " + new Date(stuOv.deadline).toLocaleDateString("ar-SA") : ""}`);
+      infoEl.textContent = parts.length ? parts.join(" | ") : "لا يوجد تخصيص إضافي للشعبة أو الطالب المحددين (يعتمد على إعداد التكليف العام).";
+    }
+
     function populateQuickTimeSelect() {
       const sel = document.getElementById("quickDeadlineAssignmentSelect");
       const trSel = document.getElementById("trackerAssignment");
@@ -804,6 +901,7 @@
         sel.appendChild(opt);
       });
       if (preferred && [...sel.options].some(o => o.value === preferred)) sel.value = preferred;
+      populateCtrlSectionSelect();
       syncQuickTimePanel();
     }
 
@@ -858,6 +956,7 @@
         btn.textContent = allowLate ? "🔓 إلغاء المنع (مفتوح)" : "🔒 تفعيل المنع (مغلق)";
       }
 
+      syncCtrlScopeInfo();
       paintDeadlineBar(
         { fill: "adminDeadlineFill", pct: "adminDeadlinePct", rem: "adminDeadlineRemaining", title: "adminDeadlineTitle", date: "adminDeadlineDate" },
         item
@@ -881,6 +980,123 @@
       const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value;
       if (!asnId) return;
       shiftAssignmentDeadline(asnId, hours);
+    }
+
+    async function extendSectionDeadline(hours, allSections) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {};
+      const secIds = allSections ? Object.keys(state.sections || {}) : [document.getElementById("ctrlSectionSelect")?.value].filter(Boolean);
+      if (!secIds.length) return;
+      const updates = {};
+      secIds.forEach(secId => {
+        const cur = state.deadlineOverrides?.sections?.[secId]?.[asnId] || {};
+        const baseTs = Number(cur.deadline || baseAsn.deadline || Date.now());
+        updates[`portal/deadlineOverrides/sections/${secId}/${asnId}`] = Object.assign({}, cur, {
+          deadline: baseTs + hours * 3600 * 1000,
+          allowLateUpload: true
+        });
+      });
+      await db.ref().update(updates);
+      alert(allSections ? "✅ تم تمديد الموعد لجميع الشعب." : "✅ تم تمديد الموعد للشعبة المحددة.");
+    }
+
+    async function toggleSectionLock(allSections) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {};
+      const secIds = allSections ? Object.keys(state.sections || {}) : [document.getElementById("ctrlSectionSelect")?.value].filter(Boolean);
+      if (!secIds.length) return;
+      const firstCur = state.deadlineOverrides?.sections?.[secIds[0]]?.[asnId];
+      const nextAllow = firstCur ? firstCur.allowLateUpload !== true : true;
+      const updates = {};
+      secIds.forEach(secId => {
+        const cur = state.deadlineOverrides?.sections?.[secId]?.[asnId] || {};
+        updates[`portal/deadlineOverrides/sections/${secId}/${asnId}`] = Object.assign({}, cur, {
+          deadline: Number(cur.deadline || baseAsn.deadline || 0),
+          allowLateUpload: nextAllow
+        });
+      });
+      await db.ref().update(updates);
+      alert(nextAllow ? "✅ تم فتح الرفع (إلغاء المنع)." : "🔒 تم تفعيل المنع/القفل.");
+    }
+
+    async function clearSectionOverride() {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+      if (!asnId || !secId) return;
+      await db.ref(`portal/deadlineOverrides/sections/${secId}/${asnId}`).remove();
+      alert("✅ تم إزالة تخصيص الشعبة.");
+    }
+
+    async function extendStudentDeadline(hours, allStudents) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {};
+      const targets = [];
+      if (allStudents) {
+        Object.entries(state.students || {}).forEach(([secId, map]) => {
+          Object.keys(map || {}).forEach(stuId => targets.push({ secId, stuId }));
+        });
+      } else {
+        const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+        const stuId = document.getElementById("ctrlStudentSelect")?.value || "";
+        if (secId && stuId) targets.push({ secId, stuId });
+      }
+      if (!targets.length) return;
+      const updates = {};
+      targets.forEach(({ secId, stuId }) => {
+        const key = `${secId}_${stuId}`;
+        const cur = state.deadlineOverrides?.students?.[key]?.[asnId] || {};
+        const secOv = state.deadlineOverrides?.sections?.[secId]?.[asnId] || {};
+        const baseTs = Number(cur.deadline || secOv.deadline || baseAsn.deadline || Date.now());
+        updates[`portal/deadlineOverrides/students/${key}/${asnId}`] = Object.assign({}, cur, {
+          deadline: baseTs + hours * 3600 * 1000,
+          allowLateUpload: true
+        });
+      });
+      await db.ref().update(updates);
+      alert(allStudents ? "✅ تم تمديد الموعد لجميع الطلاب." : "✅ تم تمديد الموعد للطالب المحدد.");
+    }
+
+    async function toggleStudentLock(allStudents) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {};
+      const targets = [];
+      if (allStudents) {
+        Object.entries(state.students || {}).forEach(([secId, map]) => {
+          Object.keys(map || {}).forEach(stuId => targets.push({ secId, stuId }));
+        });
+      } else {
+        const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+        const stuId = document.getElementById("ctrlStudentSelect")?.value || "";
+        if (secId && stuId) targets.push({ secId, stuId });
+      }
+      if (!targets.length) return;
+      const firstKey = `${targets[0].secId}_${targets[0].stuId}`;
+      const firstCur = state.deadlineOverrides?.students?.[firstKey]?.[asnId];
+      const nextAllow = firstCur ? firstCur.allowLateUpload !== true : true;
+      const updates = {};
+      targets.forEach(({ secId, stuId }) => {
+        const key = `${secId}_${stuId}`;
+        const cur = state.deadlineOverrides?.students?.[key]?.[asnId] || {};
+        updates[`portal/deadlineOverrides/students/${key}/${asnId}`] = Object.assign({}, cur, {
+          deadline: Number(cur.deadline || baseAsn.deadline || 0),
+          allowLateUpload: nextAllow
+        });
+      });
+      await db.ref().update(updates);
+      alert(nextAllow ? "✅ تم فتح الرفع (إلغاء المنع)." : "🔒 تم تفعيل المنع/القفل.");
+    }
+
+    async function clearStudentOverride() {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "";
+      const secId = document.getElementById("ctrlSectionSelect")?.value || "";
+      const stuId = document.getElementById("ctrlStudentSelect")?.value || "";
+      if (!asnId || !secId || !stuId) return;
+      await db.ref(`portal/deadlineOverrides/students/${secId}_${stuId}/${asnId}`).remove();
+      alert("✅ تم إزالة تخصيص الطالب.");
     }
 
     function renderAllDeadlineBars() {
@@ -959,6 +1175,7 @@
       state.assignments = data.assignments ? normalizeAssignmentsMap(data.assignments) : { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false } };
       state.students = data.students || {};
       state.submissions = data.submissions || {};
+      state.deadlineOverrides = Object.assign({ sections: {}, students: {} }, data.deadlineOverrides || {});
       state.settings = Object.assign({ driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: getDefaultAcademicYear() }, data.settings || {});
       refreshAllUI();
     });
@@ -1097,7 +1314,8 @@
       const grouped = getStudentSubmissionsByAssignment(activeStudent.id);
 
       let missingCount = 0, rejectedCount = 0, acceptedCount = 0;
-      const enriched = entries.map(([id, item]) => {
+      const enriched = entries.map(([id, rawItem]) => {
+        const item = getEffectiveAssignmentForScope(id, activeStudent.sectionId, activeStudent.id);
         const list = grouped[id] || [];
         const latest = list[0] || null;
         const st = latest ? getSubmissionStatus(latest) : "missing";
@@ -1263,7 +1481,7 @@
 
     async function uploadCardSubmission(asnId) {
       if (!activeStudent) return;
-      const asnObj = state.assignments[asnId] || { title: asnId, deadline: 0, allowLateUpload: false };
+      const asnObj = getEffectiveAssignmentForScope(asnId, activeStudent.sectionId, activeStudent.id);
       if (isUploadBlockedByDeadline(asnObj)) {
         cardFeedback[asnId] = { ok: false, msg: "انتهى وقت التسليم وتم تفعيل المنع التلقائي؛ لا يمكن الرفع الآن." };
         return renderStudentCardsWorkspace();
@@ -2305,10 +2523,10 @@ ${portalUrl}
         : "الطلاب والتسليمات (مع الإبقاء على الشعب والواجبات وإعدادات الربط)";
       const ok = await confirmPhraseStep(`الخطوة 1 من 2: سيتم حذف ${scopeText} نهائياً لتجهيز المنصة لدفعة جديدة.`, "دفعة جديدة");
       if (!ok) return;
-      const updates = { "portal/submissions": null, "portal/students": null };
+      const updates = { "portal/submissions": null, "portal/students": null, "portal/deadlineOverrides": null };
       if (includeAssignments) updates["portal/assignments"] = null;
       await db.ref().update(updates);
-      state.submissions = {}; state.students = {}; if (includeAssignments) state.assignments = {};
+      state.submissions = {}; state.students = {}; state.deadlineOverrides = { sections: {}, students: {} }; if (includeAssignments) state.assignments = {};
       refreshAllUI(); alert("✅ تم تصفير المنصة وتجهيزها للطلاب الجدد.");
     }
   </script>
