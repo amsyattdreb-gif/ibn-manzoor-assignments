@@ -52,15 +52,15 @@
         <span id="connStatus" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-white/15 border border-white/20 flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...
         </span>
-        <button id="btnStudentView" onclick="switchView('student')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-900 shadow hover:bg-emerald-50 transition">بوابة الطالب</button>
-        <button id="btnTeacherView" onclick="openTeacherLogin()" title="لوحة تحكم المعلم (مقيدة)" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold teacher-btn-dimmed flex items-center gap-1 transition"><span>🔒</span><span>لوحة المعلم</span></button>
+        <button id="btnStudentView" onclick="switchView('student')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-900 shadow">بوابة الطالب</button>
+        <button id="btnTeacherView" onclick="openTeacherLogin()" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold teacher-btn-dimmed flex items-center gap-1"><span>🔒</span><span>لوحة المعلم</span></button>
       </div>
     </div>
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-2 sm:py-4 space-y-3 sm:space-y-5 min-w-0 overflow-x-hidden">
 
-    <!-- ==================== STUDENT PORTAL ==================== -->
+    <!-- STUDENT PORTAL -->
     <section id="studentView" class="fade-in space-y-3 min-w-0">
       <div id="studentLoginCard" class="bg-white rounded-2xl p-3 sm:p-5 shadow-sm border border-slate-200/80 max-w-xl mx-auto space-y-2 min-w-0">
         <div>
@@ -71,38 +71,30 @@
         <div class="space-y-1.5">
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-0.5">رقم الهوية الوطنية</label>
-            <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="stuLoginNationalId" type="text" inputmode="numeric" maxlength="12" placeholder="1xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-slate-50" />
           </div>
           <div>
             <label class="block text-[11px] sm:text-sm font-bold text-slate-700 mb-0.5 leading-snug">رقم الجوال المسجل في منصة مدرستي ، جوالك أو جوال ولي أمرك(أبوك/أمك/اخوك)</label>
-            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="9665xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="stuLoginSecret" type="password" inputmode="numeric" maxlength="14" onkeydown="if(event.key==='Enter') loginStudent()" placeholder="9665xxxxxxxx أو ••••" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-slate-50" />
           </div>
           <p id="stuLoginError" class="hidden text-xs text-rose-600 font-bold"></p>
-          <button onclick="loginStudent()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow transition">🔐 دخول إلى صفحتي</button>
-          <p class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] sm:text-xs font-extrabold text-amber-950 text-center leading-snug">في حال تعذر دخولك للمنصة أو عدم رفع الملفات وإرسالها، يكون التسليم حضوريا بالمدرسة.</p>
+          <button onclick="loginStudent()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow">🔐 دخول إلى صفحتي</button>
+          <p class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] sm:text-xs font-extrabold text-amber-950 text-center">في حال تعذر دخولك للمنصة أو عدم رفع الملفات وإرسالها، يكون التسليم حضوريا بالمدرسة.</p>
           <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-            <a href="https://apps.apple.com/us/app/scanner-app-genius-scan/id377672876" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2 py-1 flex flex-col items-center text-center gap-0.5 transition">
-              <div class="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs shadow-sm"></div>
-              <div class="text-[11px] font-extrabold text-slate-900 leading-tight">App Store (iPhone)</div>
-              <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.thegrizzlylabs.geniusscan.free&hl=en" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 bg-slate-50/90 hover:bg-emerald-50/70 hover:border-emerald-400 px-2 py-1 flex flex-col items-center text-center gap-0.5 transition">
-              <div class="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs shadow-sm">▶</div>
-              <div class="text-[11px] font-extrabold text-slate-900 leading-tight">Google Play (Android)</div>
-              <div class="text-[10px] font-bold text-emerald-800 leading-tight">تطبيق تحويل الصور إلى PDF</div>
-            </a>
+            <a href="https://apps.apple.com/us/app/scanner-app-genius-scan/id377672876" target="_blank" rel="noopener" class="rounded-xl border bg-slate-50 px-2 py-1 flex flex-col items-center text-center gap-0.5"><div class="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs"></div><div class="text-[11px] font-extrabold">App Store (iPhone)</div><div class="text-[10px] font-bold text-emerald-800">تطبيق تحويل الصور إلى PDF</div></a>
+            <a href="https://play.google.com/store/apps/details?id=com.thegrizzlylabs.geniusscan.free&hl=en" target="_blank" rel="noopener" class="rounded-xl border bg-slate-50 px-2 py-1 flex flex-col items-center text-center gap-0.5"><div class="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs">▶</div><div class="text-[11px] font-extrabold">Google Play (Android)</div><div class="text-[10px] font-bold text-emerald-800">تطبيق تحويل الصور إلى PDF</div></a>
           </div>
         </div>
       </div>
 
       <div id="studentWorkspace" class="hidden space-y-4 min-w-0">
-        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3 min-w-0">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-            <div class="min-w-0">
-              <h2 class="text-base sm:text-xl font-extrabold text-emerald-900 break-words">مرحباً، <span id="stuWelcomeName"></span></h2>
-              <p class="text-slate-500 text-xs">الشعبة: <span id="stuWelcomeSection" class="font-bold text-slate-700"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
+            <div>
+              <h2 class="text-base sm:text-xl font-extrabold text-emerald-900">مرحباً، <span id="stuWelcomeName"></span></h2>
+              <p class="text-slate-500 text-xs">الشعبة: <span id="stuWelcomeSection" class="font-bold"></span> • العام الدراسي: <span id="stuAcademicYearLabel" class="font-bold text-emerald-800"></span></p>
             </div>
-            <button onclick="logoutStudent()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">خروج</button>
+            <button onclick="logoutStudent()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">خروج</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="studentFilterPills" class="flex flex-wrap gap-1.5"></div>
@@ -126,7 +118,7 @@
       </div>
     </section>
 
-    <!-- ==================== TEACHER PORTAL ==================== -->
+    <!-- TEACHER PORTAL -->
     <section id="teacherView" class="hidden fade-in space-y-4 min-w-0">
       <div id="backupReminderBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
         <span class="font-bold" id="backupReminderText">تذكير بالأرشفة: مضى أكثر من 7 أيام على آخر تصدير CSV.</span>
@@ -153,7 +145,7 @@
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <button type="button" onclick="openStudentPreviewMode()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">👁️ معاينة كطالب</button>
-            <button type="button" onclick="switchTeacherTab('assignments')" class="text-xs font-extrabold text-emerald-800 underline">إدارة جميع التكليفات</button>
+            <button type="button" onclick="switchTeacherTab('assignments')" class="text-xs font-extrabold text-emerald-800 underline">إدارة الواجبات</button>
           </div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 items-center">
@@ -162,9 +154,9 @@
           <button type="button" onclick="setAssignmentOpenState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white">🔓 فتح الواجب</button>
           <button type="button" onclick="setAssignmentClosedState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-700 hover:bg-rose-800 text-white">🔒 غلق الواجب</button>
           <div class="flex gap-1">
-            <button type="button" onclick="shiftQuickAssignmentDeadline(24)" class="flex-1 py-2 px-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 text-xs font-extrabold">+24س</button>
-            <button type="button" onclick="shiftQuickAssignmentDeadline(72)" class="flex-1 py-2 px-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-xs font-extrabold">+3أ</button>
-            <button type="button" onclick="shiftQuickAssignmentDeadline(-24)" class="flex-1 py-2 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold">-24س</button>
+            <button type="button" onclick="shiftQuickAssignmentDeadline(24)" class="flex-1 py-2 px-2 rounded-xl bg-sky-100 text-sky-950 text-xs font-extrabold">+24س</button>
+            <button type="button" onclick="shiftQuickAssignmentDeadline(72)" class="flex-1 py-2 px-2 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-extrabold">+3أ</button>
+            <button type="button" onclick="shiftQuickAssignmentDeadline(-24)" class="flex-1 py-2 px-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold">-24س</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 bg-emerald-900/5 p-2 rounded-xl border border-emerald-200/70">
@@ -175,6 +167,14 @@
           <button type="button" onclick="toggleAllAssignmentsHidden(true)" class="px-3 py-1.5 rounded-lg bg-amber-700 text-white text-xs font-bold">🙈 إخفاء الكل</button>
           <button type="button" onclick="toggleAllAssignmentsHidden(false)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-bold">👁️ إظهار الكل</button>
         </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border">
+          <select id="ctrlSectionSelect" onchange="populateCtrlStudentSelect(); syncCtrlScopeInfo();" class="rounded-xl border px-2.5 py-1.5 text-xs font-bold bg-white"></select>
+          <button type="button" onclick="extendSectionDeadline(24, false)" class="py-1.5 px-2 rounded-lg bg-sky-700 text-white text-[11px] font-bold">+24س للشعبة</button>
+          <button type="button" onclick="toggleSectionLock(false)" class="py-1.5 px-2 rounded-lg bg-rose-700 text-white text-[11px] font-bold">قفل/فتح الشعبة</button>
+          <button type="button" onclick="extendSectionDeadline(24, true)" class="py-1.5 px-2 rounded-lg bg-teal-800 text-white text-[11px] font-bold">+24س لكل الشعب</button>
+          <button type="button" onclick="toggleSectionLock(true)" class="py-1.5 px-2 rounded-lg bg-slate-800 text-white text-[11px] font-bold">قفل/فتح كل الشعب</button>
+        </div>
+        <div id="ctrlScopeSummary" class="text-[11px] font-bold text-slate-600"></div>
         <div class="space-y-0.5 pt-0.5">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-slate-800 truncate" id="adminDeadlineTitle">مؤشر مدة تسليم التكليف المحدد</span>
@@ -187,16 +187,61 @@
 
       <!-- Full Tabs Bar -->
       <div class="flex flex-wrap gap-2 no-print">
-        <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">التسليمات والملفات</button>
-        <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">إحصائيات الإنجاز والتأخر</button>
+        <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">إحصائيات الإنجاز والتأخر</button>
         <button onclick="switchTeacherTab('matrix')" id="tabBtn-matrix" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">مصفوفة الطلاب والتكليفات</button>
+        <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">التسليمات والملفات</button>
         <button onclick="switchTeacherTab('students')" id="tabBtn-students" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">الطلاب والاستيراد</button>
         <button onclick="switchTeacherTab('assignments')" id="tabBtn-assignments" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">الشعب والتكليفات</button>
         <button onclick="switchTeacherTab('settings')" id="tabBtn-settings" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">إعدادات الربط السحابي</button>
       </div>
 
+      <!-- Tab: Tracker -->
+      <div id="tab-tracker" class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5 min-w-0">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+          <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
+            <select id="trackerSection" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
+            <select id="trackerAssignment" onchange="syncQuickFromTracker();renderTracker();" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
+            <select id="trackerStatus" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50">
+              <option value="all">الكل</option>
+              <option value="done">المنجزون</option>
+              <option value="rejected">المرفوضون</option>
+              <option value="late">لم يسلّموا</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyLateReminderMessage()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold hover:bg-amber-700">📋 نسخ تذكير المتأخرين</button>
+            <button type="button" onclick="openWeeklyReportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-bold hover:bg-slate-900">📄 تقرير أسبوعي A4</button>
+            <button type="button" onclick="exportTrackerCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold hover:bg-emerald-900">📥 تصدير</button>
+          </div>
+        </div>
+        <div id="sectionProgressCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-sm text-right border-collapse">
+            <thead><tr class="bg-slate-100 text-slate-700"><th class="p-3 rounded-tr-xl">الطالب</th><th class="p-3">الشعبة</th><th class="p-3">الحالة</th><th class="p-3">عدد التسليمات</th><th class="p-3">آخر تسليم</th><th class="p-3 rounded-tl-xl">الدرجة</th></tr></thead>
+            <tbody id="trackerTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="trackerMobileCards" class="md:hidden space-y-2.5"></div>
+      </div>
+
+      <!-- Tab: Matrix -->
+      <div id="tab-matrix" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap gap-2 items-center">
+            <select id="matrixSection" onchange="renderAssignmentsMatrix()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
+            <span id="matrixSummaryBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border text-xs font-extrabold"></span>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportMatrixTabCSV(); markBackupDone();" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">📥 CSV</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold">🖨️ طباعة</button>
+          </div>
+        </div>
+        <div class="hidden md:block overflow-x-auto"><table class="w-full text-sm text-right border-collapse"><thead id="matrixThead"></thead><tbody id="matrixTbody" class="divide-y divide-slate-100"></tbody></table></div>
+        <div id="matrixMobileCards" class="md:hidden space-y-2.5"></div>
+      </div>
+
       <!-- Tab: Submissions -->
-      <div id="tab-submissions" class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
+      <div id="tab-submissions" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
           <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
             <select id="filterSection" onchange="renderSubmissionsTable()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
@@ -210,192 +255,91 @@
             <button onclick="exportAllSectionsAssignmentsExcel(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold">📑 كشوف Excel</button>
             <button onclick="exportCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">📥 تصدير CSV</button>
             <button onclick="exportFullJSON(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs sm:text-sm font-bold">💾 JSON</button>
-            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold">🖨️ طباعة</button>
           </div>
         </div>
-
         <div class="flex flex-wrap gap-3 text-[11px] font-bold bg-slate-50 px-3 py-2 rounded-xl border no-print">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-300 border border-amber-600 inline-block"></span> النسخة المعتمدة / الأحدث في مجموعة مكررة</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 border border-rose-600 inline-block"></span> نسخة مكررة إضافية (يمكن إبقاءها أو حذفها)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-300 border border-amber-600 inline-block"></span> النسخة الأساسية / الأحدث في مجموعة مكررة</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 border border-rose-600 inline-block"></span> نسخة مكررة إضافية</span>
         </div>
-
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-sm text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700">
-                <th class="p-3 rounded-tr-xl">الطالب</th>
-                <th class="p-3">الشعبة</th>
-                <th class="p-3">الواجب</th>
-                <th class="p-3">العمل / الملف</th>
-                <th class="p-3">ملاحظة الطالب</th>
-                <th class="p-3">الوقت</th>
-                <th class="p-3">الحالة / الدرجة</th>
-                <th class="p-3 rounded-tl-xl no-print">إجراء</th>
-              </tr>
-            </thead>
+            <thead><tr class="bg-slate-100 text-slate-700"><th class="p-3 rounded-tr-xl">الطالب</th><th class="p-3">الشعبة</th><th class="p-3">الواجب</th><th class="p-3">العمل / الملف</th><th class="p-3">ملاحظة الطالب</th><th class="p-3">الوقت</th><th class="p-3">الحالة / الدرجة</th><th class="p-3 rounded-tl-xl no-print">إجراء</th></tr></thead>
             <tbody id="submissionsTbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
         <div id="submissionsMobileCards" class="md:hidden space-y-2.5"></div>
       </div>
 
-      <!-- Tab: Tracker -->
-      <div id="tab-tracker" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5 min-w-0">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
-          <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
-            <select id="trackerSection" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
-            <select id="trackerAssignment" onchange="syncQuickFromTracker(); renderTracker();" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
-            <select id="trackerStatus" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50">
-              <option value="all">الكل (منجز ومتأخر)</option>
-              <option value="done">المنجزون فقط</option>
-              <option value="rejected">المرفوضون فقط</option>
-              <option value="late">المتأخرون / لم يسلّموا فقط</option>
-            </select>
+      <!-- Tab: Students -->
+      <div id="tab-students" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-4">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <select id="impSectionSelect" onchange="renderCurrentStudentsList()" class="w-full rounded-xl border px-3 py-2 text-sm bg-slate-50"></select>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <input id="singleStuName" type="text" placeholder="الاسم" class="rounded-xl border px-3 py-2 text-sm" />
+              <input id="singleStuNationalId" type="text" placeholder="الهوية" class="rounded-xl border px-3 py-2 text-sm" />
+              <input id="singleStuPhone" type="text" placeholder="الجوال (9665...)" class="rounded-xl border px-3 py-2 text-sm" />
+              <input id="singleStuPin" type="text" placeholder="PIN" class="rounded-xl border px-3 py-2 text-sm" />
+            </div>
+            <button onclick="addSingleStudent()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">إضافة طالب</button>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="copyLateReminderMessage()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold hover:bg-amber-700">📋 نسخ تذكير المتأخرين</button>
-            <button type="button" onclick="openWeeklyReportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-bold hover:bg-slate-900">📄 تقرير أسبوعي A4</button>
-            <button type="button" onclick="exportTrackerCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold hover:bg-emerald-900">📥 تصدير</button>
-            <button type="button" onclick="exportSectionMatrixCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📊 كشف الشعبة</button>
+          <div class="space-y-2">
+            <textarea id="bulkNamesText" rows="3" placeholder="الاسم, الهوية, الجوال, PIN" class="w-full rounded-xl border p-2.5 text-sm"></textarea>
+            <div class="flex gap-2"><button onclick="parseBulkText()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">معاينة (<span id="previewCount">0</span>)</button><button onclick="commitPreviewStudents()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">اعتماد</button></div>
+            <div id="previewList" class="text-xs space-y-1 max-h-32 overflow-y-auto"></div>
           </div>
         </div>
-        <div id="sectionProgressCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-sm text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700">
-                <th class="p-3 rounded-tr-xl">الطالب</th><th class="p-3">الشعبة</th><th class="p-3">الحالة</th><th class="p-3">عدد التسليمات</th><th class="p-3">آخر تسليم</th><th class="p-3 rounded-tl-xl">الدرجة</th>
-              </tr>
-            </thead>
-            <tbody id="trackerTbody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openBroadcastWhatsAppModal()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">📢 رسالة عامة للواتساب</button>
+          <button onclick="exportCredentialsCSV()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold">📄 تصدير PIN</button>
         </div>
-        <div id="trackerMobileCards" class="md:hidden space-y-2.5"></div>
+        <div id="currentStudentsList" class="grid sm:grid-cols-3 gap-2"></div>
       </div>
 
-      <!-- Tab: Matrix -->
-      <div id="tab-matrix" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="matrixSection" onchange="renderAssignmentsMatrix()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
-            <span id="matrixSummaryBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold"></span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="exportMatrixTabCSV(); markBackupDone();" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">📥 تصدير المصفوفة CSV</button>
-            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs sm:text-sm font-bold hover:bg-slate-800">🖨️ طباعة الكشف</button>
-          </div>
-        </div>
-        <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-sm text-right border-collapse"><thead id="matrixThead"></thead><tbody id="matrixTbody" class="divide-y divide-slate-100"></tbody></table>
-        </div>
-        <div id="matrixMobileCards" class="md:hidden space-y-2.5"></div>
-      </div>
-
-      <!-- Tab: Students & Import -->
-      <div id="tab-students" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-6 min-w-0">
-        <div class="grid lg:grid-cols-2 gap-6">
-          <div class="space-y-4 min-w-0">
-            <h3 class="font-extrabold text-emerald-900 text-base sm:text-lg">إضافة طالب أو استيراد كشف ذكي (Excel / Word / PDF)</h3>
-            <select id="impSectionSelect" onchange="renderCurrentStudentsList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></select>
-            <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
-              <div class="text-sm font-extrabold text-emerald-900">➕ إضافة طالب فردي</div>
-              <div class="grid sm:grid-cols-2 gap-2">
-                <input id="singleStuName" type="text" placeholder="الاسم الثلاثي / الرباعي" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
-                <input id="singleStuNationalId" type="text" inputmode="numeric" placeholder="رقم الهوية الوطنية" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
-                <input id="singleStuPhone" type="text" inputmode="numeric" placeholder="رقم الجوال (9665...)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
-                <input id="singleStuPin" type="text" inputmode="numeric" placeholder="رمز PIN (تلقائي إذا تُرك فارغاً)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
-              </div>
-              <button onclick="addSingleStudent()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">حفظ الطالب في الشعبة</button>
-            </div>
-            <div class="border-2 border-dashed border-teal-400 bg-teal-50/50 rounded-2xl p-4 text-center">
-              <p class="font-bold text-teal-900 text-sm mb-1">رفع ملف Excel (.xlsx / .csv) أو Word أو PDF</p>
-              <input id="importFileInput" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf" onchange="handleImportFile(this.files[0])" class="text-xs mx-auto block max-w-full" />
-            </div>
-            <div>
-              <textarea id="bulkNamesText" rows="3" placeholder="أحمد محمد الغامدي, 1098765432, 966501234567" class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
-              <button onclick="parseBulkText()" class="mt-2 px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800">معاينة وتوليد PIN</button>
-            </div>
-          </div>
-          <div class="space-y-4 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">معاينة قبل الاعتماد (<span id="previewCount">0</span>)</h3>
-              <div class="flex gap-2">
-                <button onclick="dedupePreview()" class="text-xs px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 font-bold">إزالة التكرار</button>
-                <button onclick="clearPreview()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 font-bold">مسح</button>
-              </div>
-            </div>
-            <div id="previewList" class="border border-slate-200 rounded-2xl p-3 h-56 overflow-y-auto bg-slate-50 text-sm space-y-1.5">
-              <p class="text-slate-400 text-center py-8">لم يتم استخراج بيانات بعد</p>
-            </div>
-            <button onclick="commitPreviewStudents()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow">✅ اعتماد وحفظ الطلاب في الشعبة</button>
-          </div>
-        </div>
-        <hr class="border-slate-200" />
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-slate-800">الطلاب المسجلون في الشعبة المختارة</h4>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openBroadcastWhatsAppModal()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">📢 رسالة عامة لقروب الواتساب</button>
-              <button onclick="exportCredentialsCSV()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-950">📄 تصدير بيانات الدخول (PIN)</button>
-            </div>
-          </div>
-          <div id="currentStudentsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm"></div>
-        </div>
-      </div>
-
-      <!-- Tab: Sections & Assignments -->
-      <div id="tab-assignments" class="hidden grid md:grid-cols-2 gap-6 min-w-0">
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
-          <h3 class="font-extrabold text-emerald-900 text-lg">إدارة الشعب</h3>
-          <div class="flex gap-2">
-            <input id="newSectionName" type="text" placeholder="مثال: الشعبة الرابعة" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <button onclick="addSection()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold shrink-0">إضافة</button>
-          </div>
+      <!-- Tab: Assignments -->
+      <div id="tab-assignments" class="hidden grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border space-y-3">
+          <h3 class="font-extrabold text-emerald-900">إدارة الشعب</h3>
+          <div class="flex gap-2"><input id="newSectionName" type="text" placeholder="اسم الشعبة" class="flex-1 rounded-xl border px-3 py-2 text-sm" /><button onclick="addSection()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">إضافة</button></div>
           <ul id="sectionsManageList" class="space-y-2 text-sm"></ul>
         </div>
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
-          <h3 class="font-extrabold text-emerald-900 text-lg">إدارة الواجبات والمواعيد النهائية</h3>
-          <div class="space-y-2">
-            <input id="newAssignmentTitle" type="text" placeholder="مثال: بحث الوحدة الثانية" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <div class="flex gap-2">
-              <input id="newAssignmentDeadline" type="datetime-local" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-slate-50" />
-              <button onclick="addAssignment()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold shrink-0">إضافة</button>
-            </div>
+        <div class="bg-white rounded-3xl p-5 shadow-sm border space-y-3">
+          <h3 class="font-extrabold text-emerald-900">إضافة واجب جديد</h3>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="newAssignmentTitle" type="text" placeholder="عنوان الواجب" class="rounded-xl border px-3 py-2 text-sm" />
+            <input id="newAssignmentDeadline" type="datetime-local" class="rounded-xl border px-3 py-2 text-xs" />
           </div>
-          <ul id="assignmentsManageList" class="space-y-2.5 text-sm"></ul>
+          <button onclick="addAssignment()" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">إضافة واجب</button>
+          <ul id="assignmentsManageList" class="space-y-2 text-sm"></ul>
         </div>
       </div>
 
       <!-- Tab: Settings -->
-      <div id="tab-settings" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4 min-w-0">
+      <div id="tab-settings" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border space-y-4">
         <h3 class="font-extrabold text-emerald-900 text-lg">إعدادات الربط السحابي (Firebase + Google Drive)</h3>
-        <div><label class="block text-sm font-bold text-slate-700 mb-1">العام الدراسي</label><input id="academicYearInput" type="text" class="w-full sm:w-64 rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
-        <div><label class="block text-sm font-bold text-slate-700 mb-1">رابط Google Apps Script Web App URL</label><input id="driveUrlInput" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left" dir="ltr" /></div>
-        <div><label class="block text-sm font-bold text-slate-700 mb-1">الرمز السري للوحة المعلم</label><input id="adminPinInput" type="text" class="w-full sm:w-48 rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
-        <button onclick="saveCloudSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800">حفظ الإعدادات في Firebase</button>
-        <hr class="border-slate-200 my-6" />
-        <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 sm:p-5 space-y-3">
-          <h4 class="font-extrabold text-rose-900 text-base">🧹 تصفير البيانات وإعادة الاستخدام لدفعة جديدة</h4>
-          <div class="flex flex-wrap gap-2.5">
-            <button type="button" onclick="resetSubmissionsDoubleConfirm()" class="px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold">مسح التسليمات والإحصائيات فقط</button>
-            <button type="button" onclick="resetForNewCohortDoubleConfirm(false)" class="px-4 py-2.5 rounded-xl bg-rose-700 text-white text-xs sm:text-sm font-bold">تصفير الطلاب والتسليمات (إبقاء الواجبات)</button>
-            <button type="button" onclick="resetForNewCohortDoubleConfirm(true)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold">تصفير شامل لدفعة جديدة</button>
-          </div>
+        <div><label class="block text-xs font-bold mb-1">العام الدراسي</label><input id="academicYearInput" type="text" class="rounded-xl border px-3 py-2 text-sm w-64" /></div>
+        <div><label class="block text-xs font-bold mb-1">رابط Google Apps Script Web App URL</label><input id="driveUrlInput" type="url" class="rounded-xl border px-3 py-2 text-sm w-full" dir="ltr" /></div>
+        <div><label class="block text-xs font-bold mb-1">الرمز السري للوحة المعلم</label><input id="adminPinInput" type="text" class="rounded-xl border px-3 py-2 text-sm w-48" /></div>
+        <button onclick="saveCloudSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold">حفظ الإعدادات</button>
+        <hr class="border-slate-200 my-4" />
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="resetSubmissionsDoubleConfirm()" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">مسح التسليمات فقط</button>
+          <button type="button" onclick="resetForNewCohortDoubleConfirm(false)" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">تصفير الطلاب والتسليمات</button>
+          <button type="button" onclick="resetForNewCohortDoubleConfirm(true)" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">تصفير شامل لدفعة جديدة</button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Modals -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4"><h3 class="text-lg font-extrabold text-emerald-900">دخول لوحة تحكم المعلم</h3><input id="pinAttempt" type="password" onkeydown="if(event.key==='Enter') verifyTeacherPin()" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-center text-lg tracking-widest" /><p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">الرمز السري غير صحيح</p><div class="flex gap-2"><button onclick="verifyTeacherPin()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">دخول</button><button onclick="closeLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button></div></div></div>
-  <div id="gradeModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4"><h3 class="text-lg font-extrabold text-emerald-900">تقييم التسليم وحالة القبول</h3><p id="gradeStudentLabel" class="text-sm font-bold text-slate-600"></p><select id="gradeStatusInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"><option value="accepted">مقبول</option><option value="rejected">مرفوض — يحتاج إعادة تسليم</option><option value="pending">قيد المراجعة</option></select><input id="gradeScoreInput" type="text" placeholder="مثال: 10/10" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /><textarea id="gradeFeedbackInput" rows="3" placeholder="ملاحظات وتغذية راجعة للطالب..." class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea><div class="flex gap-2"><button onclick="saveGrade()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ التقييم</button><button onclick="document.getElementById('gradeModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إغلاق</button></div></div></div>
-  <div id="renameModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4"><h3 class="text-lg font-extrabold text-emerald-900">تغيير مسمى الملف (وتحديثه في Drive)</h3><p id="renameSubMeta" class="text-xs font-bold text-slate-500"></p><input id="renameFileInput" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /><div class="flex gap-2"><button type="button" onclick="saveFileRename()" class="flex-1 py-2.5 rounded-xl bg-sky-700 text-white font-bold text-sm">حفظ وتحديث Drive</button><button type="button" onclick="document.getElementById('renameModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إغلاق</button></div></div></div>
-  <div id="editStudentModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4"><h3 class="text-lg font-extrabold text-emerald-900">تعديل بيانات الطالب</h3><input id="editStuNameInput" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /><input id="editStuNationalIdInput" type="text" inputmode="numeric" placeholder="رقم الهوية (اختياري للتحديث)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /><div class="grid grid-cols-2 gap-2"><input id="editStuPhoneInput" type="text" inputmode="numeric" placeholder="الجوال (9665...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /><input id="editStuPinInput" type="text" inputmode="numeric" placeholder="PIN جديد (اختياري)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div><div class="flex gap-2"><button onclick="saveStudentEdit()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ التعديل</button><button onclick="closeEditStudentModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button></div></div></div>
-  <div id="transferStudentModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4"><h3 class="text-lg font-extrabold text-emerald-900">نقل طالب إلى شعبة أخرى</h3><p id="transferStuLabel" class="text-sm font-bold text-slate-600"></p><select id="transferTargetSection" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select><div class="flex gap-2"><button onclick="confirmTransferStudent()" class="flex-1 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm">تأكيد النقل</button><button onclick="closeTransferStudentModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button></div></div></div>
-  <div id="weeklyReportModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-2xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"><div class="flex items-center justify-between border-b pb-3 no-print"><h3 class="text-lg font-extrabold text-emerald-900">تقرير أسبوعي جاهز للطباعة</h3><div class="flex gap-2"><button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">🖨️ طباعة</button><button type="button" onclick="document.getElementById('weeklyReportModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button></div></div><div id="weeklyReportContent" class="space-y-3 text-sm leading-relaxed"></div></div></div>
-  <div id="whatsappLoginModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4"><div class="flex items-center justify-between border-b pb-2.5"><h3 id="waModalTitle" class="text-lg font-extrabold text-emerald-900">💬 رسالة دخول الطالب للواتساب</h3><button type="button" onclick="closeWhatsAppLoginModal()" class="text-slate-500 font-bold text-sm">✕</button></div><p id="waStudentMeta" class="text-xs text-slate-500 font-bold"></p><div id="waPhoneWrap"><input id="waPhoneInput" type="text" inputmode="numeric" placeholder="9665xxxxxxxx أو 05xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left" dir="ltr" /></div><textarea id="waMessageText" rows="8" class="w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed bg-slate-50"></textarea><div class="flex gap-2"><button type="button" onclick="copyWhatsAppMessage()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm">📋 نسخ الرسالة</button><button type="button" onclick="openWhatsAppDirect()" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs sm:text-sm">🚀 إرسال واتساب</button></div></div></div>
-
-  <footer class="text-center text-[10px] sm:text-[11px] text-slate-500 py-2 no-print px-3">منصة إدارة الواجبات والبحوث • ثانوية ابن منظور بجدة • جميع الحقوق محفوظة © 2026</footer>
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-sm space-y-3"><h3 class="font-extrabold text-emerald-900">دخول المعلم</h3><input id="pinAttempt" type="password" onkeydown="if(event.key==='Enter')verifyTeacherPin()" class="w-full rounded-xl border px-4 py-2 text-center" /><p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">رمز غير صحيح</p><div class="flex gap-2"><button onclick="verifyTeacherPin()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">دخول</button><button onclick="closeLoginModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إلغاء</button></div></div></div>
+  <div id="gradeModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تقييم التسليم</h3><p id="gradeStudentLabel" class="text-xs font-bold text-slate-600"></p><select id="gradeStatusInput" class="w-full rounded-xl border px-3 py-2 text-sm"><option value="accepted">مقبول</option><option value="rejected">مرفوض</option><option value="pending">قيد المراجعة</option></select><input id="gradeScoreInput" type="text" placeholder="الدرجة" class="w-full rounded-xl border px-3 py-2 text-sm" /><textarea id="gradeFeedbackInput" rows="3" placeholder="ملاحظة المعلم..." class="w-full rounded-xl border p-3 text-sm"></textarea><div class="flex gap-2"><button onclick="saveGrade()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ</button><button onclick="document.getElementById('gradeModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button></div></div></div>
+  <div id="renameModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تغيير مسمى الملف</h3><p id="renameSubMeta" class="text-xs font-bold text-slate-500"></p><input id="renameFileInput" type="text" class="w-full rounded-xl border px-3 py-2 text-sm" /><div class="flex gap-2"><button onclick="saveFileRename()" class="flex-1 py-2 rounded-xl bg-sky-700 text-white font-bold text-sm">حفظ وتحديث Drive</button><button onclick="document.getElementById('renameModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button></div></div></div>
+  <div id="editAssignmentModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تحرير وتعديل الواجب</h3><div><label class="block text-xs font-bold mb-1">اسم الواجب</label><input id="editAsnTitleInput" type="text" class="w-full rounded-xl border px-3 py-2 text-sm" /></div><div><label class="block text-xs font-bold mb-1">تاريخ بدء المدة</label><input id="editAsnCreatedInput" type="datetime-local" class="w-full rounded-xl border px-3 py-2 text-xs" /></div><div><label class="block text-xs font-bold mb-1">آخر موعد للتسليم</label><input id="editAsnDeadlineInput" type="datetime-local" class="w-full rounded-xl border px-3 py-2 text-xs" /></div><div class="flex gap-2"><button type="button" onclick="saveAssignmentEditModal()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ التعديلات</button><button type="button" onclick="document.getElementById('editAssignmentModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button></div></div></div>
+  <div id="editStudentModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تعديل بيانات الطالب</h3><input id="editStuNameInput" type="text" class="w-full rounded-xl border px-3 py-2 text-sm" /><div class="flex gap-2"><button onclick="saveStudentEdit()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ</button><button onclick="closeEditStudentModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إلغاء</button></div></div></div>
+  <div id="transferStudentModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-sm space-y-3"><h3 class="font-extrabold text-emerald-900">نقل طالب</h3><p id="transferStuLabel" class="text-xs font-bold text-slate-600"></p><select id="transferTargetSection" class="w-full rounded-xl border px-3 py-2 text-sm bg-slate-50"></select><div class="flex gap-2"><button onclick="confirmTransferStudent()" class="flex-1 py-2 rounded-xl bg-teal-700 text-white font-bold text-sm">تأكيد</button><button onclick="closeTransferStudentModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إلغاء</button></div></div></div>
+  <div id="weeklyReportModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-2xl space-y-4"><div id="weeklyReportContent"></div><button type="button" onclick="document.getElementById('weeklyReportModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button></div></div>
+  <div id="whatsappLoginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><p id="waStudentMeta" class="text-xs font-bold text-slate-500"></p><div id="waPhoneWrap"><input id="waPhoneInput" type="text" placeholder="9665xxxxxxxx" class="w-full rounded-xl border px-3 py-2 text-sm text-left" dir="ltr" /></div><textarea id="waMessageText" rows="6" class="w-full rounded-xl border p-3 text-sm bg-slate-50"></textarea><div class="flex gap-2"><button type="button" onclick="copyWhatsAppMessage()" class="flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">نسخ</button><button type="button" onclick="openWhatsAppDirect()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">واتساب</button><button type="button" onclick="closeWhatsAppLoginModal()" class="px-3 py-2 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button></div></div></div>
 
   <script>
     const firebaseConfig = { apiKey: "AIzaSyDB714uqdnThUd7xqL6fzEn8vD3x6oWFqw", authDomain: "ibn-manzoor-assignments.firebaseapp.com", databaseURL: "https://ibn-manzoor-assignments-default-rtdb.firebaseio.com", projectId: "ibn-manzoor-assignments", storageBucket: "ibn-manzoor-assignments.firebasestorage.app", messagingSenderId: "467423672935", appId: "1:467423672935:web:522487fa0a3a6b3f0bb2c2" };
@@ -403,12 +347,10 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
     let state = { sections: { sec1: "الشعبة الأولى" }, assignments: { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false, forceClosed: false, hidden: false } }, students: {}, submissions: {}, deadlineOverrides: { sections: {}, students: {} }, settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: "1448هـ-2026-2027" } };
     let activeStudent = null, isPreviewMode = false, studentFilter = "all", showDuplicatesOnly = false;
     const cardFiles = {}, cardNoteDrafts = {}, cardFeedback = {};
-    let previewRecords = [], currentGradeSubId = null, currentRenameSubId = null, editingStudentCtx = null, transferringStudentCtx = null, latestTrackerRows = [];
+    let previewRecords = [], currentGradeSubId = null, currentRenameSubId = null, editingAssignmentKey = null, editingStudentCtx = null, transferringStudentCtx = null, latestTrackerRows = [];
 
     function normalizeDigits(v) { return String(v || "").replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, ""); }
     function normalizeNameKey(name) { return String(name || "").trim().toLowerCase().replace(/\s+/g, " "); }
@@ -424,18 +366,9 @@
     function formatRemaining(ms) {
       if (ms <= 0) return "انتهى وقت التسليم";
       const totalMins = Math.floor(ms / 60000), days = Math.floor(totalMins / 1440), hours = Math.floor((totalMins % 1440) / 60), mins = totalMins % 60;
-      if (days > 0) return `متبقي ${days} يوم و ${hours} ساعة`;
-      if (hours > 0) return `متبقي ${hours} ساعة و ${mins} دقيقة`;
-      return `متبقي ${mins} دقيقة`;
+      return days > 0 ? `متبقي ${days} يوم و ${hours} ساعة` : hours > 0 ? `متبقي ${hours} ساعة و ${mins} دقيقة` : `متبقي ${mins} دقيقة`;
     }
-
-    function getDeadlineColor(ratio) {
-      if (ratio >= 0.78) return { bar: "linear-gradient(90deg, #4ade80, #16a34a)", text: "#15803d" };
-      if (ratio >= 0.55) return { bar: "linear-gradient(90deg, #86efac, #22c55e)", text: "#16a34a" };
-      if (ratio >= 0.35) return { bar: "linear-gradient(90deg, #fde047, #f59e0b)", text: "#b45309" };
-      return { bar: "linear-gradient(90deg, #ef4444, #991b1b)", text: "#991b1b" };
-    }
-
+    function getDeadlineColor(r) { return r >= 0.78 ? { bar: "linear-gradient(90deg,#4ade80,#16a34a)", text: "#15803d" } : r >= 0.55 ? { bar: "linear-gradient(90deg,#86efac,#22c55e)", text: "#16a34a" } : r >= 0.35 ? { bar: "linear-gradient(90deg,#fde047,#f59e0b)", text: "#b45309" } : { bar: "linear-gradient(90deg,#ef4444,#991b1b)", text: "#991b1b" }; }
     function computeDeadlineMetrics(item) {
       if (!item || !item.deadline) return { hasDeadline: false, pct: 100, ratio: 1, remainingText: item?.forceClosed ? "مغلق يدوياً" : "مفتوح — بدون موعد نهائي", dateText: "" };
       const now = Date.now(), dl = Number(item.deadline), created = Number(item.createdAt || (dl - 7 * 86400000)), rem = dl - now;
@@ -450,15 +383,14 @@
         if (!buckets.has(key)) buckets.set(key, []);
         buckets.get(key).push([id, s]);
       });
-      const metaById = new Map();
-      let groupCounter = 0;
+      const metaById = new Map(); let groupCount = 0;
       buckets.forEach(arr => {
         if (arr.length < 2) return;
-        groupCounter++;
+        groupCount++;
         const sorted = [...arr].sort((a, b) => Number(b[1].timestamp || 0) - Number(a[1].timestamp || 0));
-        sorted.forEach(([id], idx) => metaById.set(id, { groupNo: groupCounter, isPrimary: idx === 0, groupSize: sorted.length }));
+        sorted.forEach(([id], idx) => metaById.set(id, { groupNo: groupCount, isPrimary: idx === 0, groupSize: sorted.length }));
       });
-      return { metaById, groupCount: groupCounter };
+      return { metaById, groupCount };
     }
 
     function toggleDuplicatesOnly() {
@@ -468,60 +400,63 @@
       renderSubmissionsTable();
     }
 
+    async function deleteDriveFileIfExists(sub) {
+      if (!sub || !sub.fileId) return { ok: true, skipped: true };
+      const driveUrl = state.settings.driveUrl || DEFAULT_DRIVE_URL;
+      try {
+        const res = await fetch(driveUrl, { method: "POST", body: JSON.stringify({ action: "delete", fileId: sub.fileId }) });
+        return await res.json();
+      } catch (err) {
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      }
+    }
+
     async function keepOnlyThisDuplicate(keepId) {
-      const { metaById } = computeDuplicateGroups();
-      const info = metaById.get(keepId);
-      if (!info) return;
-      const toRemove = [];
-      metaById.forEach((m, id) => { if (m.groupNo === info.groupNo && id !== keepId) toRemove.push(id); });
-      if (!toRemove.length || !confirm(`سيتم الإبقاء على هذه النسخة وحذف ${toRemove.length} نسخة مكررة. متابعة؟`)) return;
+      const { metaById } = computeDuplicateGroups(), info = metaById.get(keepId); if (!info) return;
+      const toRemove = []; metaById.forEach((m, id) => { if (m.groupNo === info.groupNo && id !== keepId) toRemove.push(id); });
+      if (!toRemove.length || !confirm(`سيتم الإبقاء على هذه النسخة وحذف ${toRemove.length} نسخة مكررة من المنصة وDrive. متابعة؟`)) return;
       const updates = {};
-      toRemove.forEach(id => updates[`portal/submissions/${id}`] = null);
+      for (const id of toRemove) {
+        await deleteDriveFileIfExists(state.submissions[id]);
+        updates[`portal/submissions/${id}`] = null;
+        delete state.submissions[id];
+      }
       await db.ref().update(updates);
-      toRemove.forEach(id => delete state.submissions[id]);
       renderSubmissionsTable();
       alert("✅ تم الإبقاء على النسخة المختارة وحذف المكررات.");
     }
 
     async function removeDuplicateSubmissionsKeepLatest() {
-      const { metaById, groupCount } = computeDuplicateGroups();
-      const toRemove = [];
+      const { metaById, groupCount } = computeDuplicateGroups(), toRemove = [];
       metaById.forEach((m, id) => { if (!m.isPrimary) toRemove.push(id); });
-      if (!toRemove.length) return alert("لا توجد ملفات مكررة لحذفها.");
-      if (!confirm(`تم رصد ${groupCount} مجموعة مكررة. سيتم حذف ${toRemove.length} نسخة إضافية وإبقاء الأحدث. متابعة؟`)) return;
+      if (!toRemove.length) return alert("لا توجد ملفات مكررة.");
+      if (!confirm(`تم رصد ${groupCount} مجموعة مكررة. سيتم حذف ${toRemove.length} نسخة إضافية من المنصة وDrive. متابعة؟`)) return;
       const updates = {};
-      toRemove.forEach(id => updates[`portal/submissions/${id}`] = null);
+      for (const id of toRemove) {
+        await deleteDriveFileIfExists(state.submissions[id]);
+        updates[`portal/submissions/${id}`] = null;
+        delete state.submissions[id];
+      }
       await db.ref().update(updates);
-      toRemove.forEach(id => delete state.submissions[id]);
       renderSubmissionsTable();
       alert(`✅ تم حذف ${toRemove.length} نسخة مكررة.`);
     }
 
-    function checkBackupReminder() {
-      const b = document.getElementById("backupReminderBanner"); if (!b) return;
-      const last = Number(localStorage.getItem("ibn_manzoor_last_backup") || 0);
-      const days = last ? Math.floor((Date.now() - last) / 86400000) : 999;
-      b.classList.toggle("hidden", days < 7);
-    }
+    function checkBackupReminder() { const b = document.getElementById("backupReminderBanner"); if (!b) return; const last = Number(localStorage.getItem("ibn_manzoor_last_backup") || 0); b.classList.toggle("hidden", (last ? Math.floor((Date.now() - last) / 86400000) : 999) < 7); }
     function markBackupDone() { localStorage.setItem("ibn_manzoor_last_backup", String(Date.now())); checkBackupReminder(); }
 
-    db.ref(".info/connected").on("value", s => {
-      document.getElementById("connStatus").innerHTML = s.val() === true ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل سحابياً` : `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> غير متصل`;
-    });
-
+    db.ref(".info/connected").on("value", s => { document.getElementById("connStatus").innerHTML = s.val() === true ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل سحابياً` : `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> غير متصل`; });
     db.ref("portal").on("value", snap => {
       const d = snap.val(); if (!d) { db.ref("portal").set(state); return; }
-      state.sections = d.sections || state.sections;
-      state.assignments = d.assignments || state.assignments;
-      state.students = d.students || {};
-      state.submissions = d.submissions || {};
+      state.sections = d.sections || state.sections; state.assignments = d.assignments || state.assignments;
+      state.students = d.students || {}; state.submissions = d.submissions || {};
       state.deadlineOverrides = Object.assign({ sections: {}, students: {} }, d.deadlineOverrides || {});
       state.settings = Object.assign(state.settings, d.settings || {});
       refreshAllUI();
     });
 
     function refreshAllUI() {
-      populateSelects(); renderExternalDeadlineBars(); syncQuickTimePanel();
+      populateSelects(); populateCtrlSectionSelect(); renderExternalDeadlineBars(); syncQuickTimePanel();
       renderSubmissionsTable(); renderTracker(); renderAssignmentsMatrix(); renderCurrentStudentsList(); renderManageLists(); checkBackupReminder();
       document.getElementById("statStudents").textContent = Object.values(state.students).reduce((a, m) => a + Object.keys(m || {}).length, 0);
       document.getElementById("statPending").textContent = Object.values(state.submissions).filter(s => getSubmissionStatus(s) === "pending").length;
@@ -547,6 +482,20 @@
       });
     }
 
+    function populateCtrlSectionSelect() {
+      const sel = document.getElementById("ctrlSectionSelect"); if (!sel) return; const prev = sel.value;
+      sel.innerHTML = ""; Object.entries(state.sections).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v; sel.appendChild(o); });
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      syncCtrlScopeInfo();
+    }
+    function populateCtrlStudentSelect() { syncCtrlScopeInfo(); }
+    function syncCtrlScopeInfo() {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || "", secId = document.getElementById("ctrlSectionSelect")?.value || "", el = document.getElementById("ctrlScopeSummary");
+      if (!el || !asnId) return;
+      const ov = state.deadlineOverrides?.sections?.[secId]?.[asnId];
+      el.textContent = ov ? `تخصيص الشعبة (${state.sections[secId] || secId}): ${ov.forceClosed ? "مغلق" : "مفتوح"} ${ov.deadline ? "• " + new Date(ov.deadline).toLocaleString("ar-SA") : ""}` : "لا يوجد تخصيص إضافي للشعبة المحددة.";
+    }
+
     function renderExternalDeadlineBars() {
       const box = document.getElementById("externalDeadlineBarsGrid"); if (!box) return;
       const items = Object.entries(state.assignments).filter(([, a]) => !a.hidden).slice(0, 3);
@@ -560,7 +509,7 @@
     function openTeacherLogin() { document.getElementById("pinAttempt").value = ""; document.getElementById("pinError").classList.add("hidden"); document.getElementById("loginModal").classList.remove("hidden"); }
     function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
     function verifyTeacherPin() { if (document.getElementById("pinAttempt").value.trim() === (state.settings.adminPin || "1234")) { closeLoginModal(); switchView("teacher"); } else document.getElementById("pinError").classList.remove("hidden"); }
-    function switchTeacherTab(tab) { ["submissions", "tracker", "matrix", "students", "assignments", "settings"].forEach(t => { document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab); document.getElementById("tabBtn-" + t).className = t === tab ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white" : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border"; }); if (tab === "matrix") renderAssignmentsMatrix(); }
+    function switchTeacherTab(tab) { ["tracker", "matrix", "submissions", "students", "assignments", "settings"].forEach(t => { document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab); document.getElementById("tabBtn-" + t).className = t === tab ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white" : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border"; }); if (tab === "matrix") renderAssignmentsMatrix(); }
 
     async function loginStudent() {
       const nid = normalizeDigits(document.getElementById("stuLoginNationalId").value), secret = normalizeDigits(document.getElementById("stuLoginSecret").value), err = document.getElementById("stuLoginError");
@@ -580,7 +529,7 @@
     function openStudentPreviewMode() {
       const opts = []; Object.entries(state.students).forEach(([s, m]) => Object.entries(m || {}).forEach(([id, st]) => opts.push({ id, sectionId: s, name: st.name, nationalId: "preview" })));
       const p = document.getElementById("previewStudentPicker"); if (p) p.innerHTML = opts.length ? opts.map((o, i) => `<option value="${i}">${o.name}</option>`).join("") : `<option value="">طالب تجريبي</option>`;
-      activeStudent = opts[0] || { id: "preview", sectionId: Object.keys(state.sections)[0] || "sec1", name: "طالب تجريبي", nationalId: "preview" }; isPreviewMode = true;
+      activeStudent = opts[0] || { id: "preview", sectionId: "sec1", name: "طالب تجريبي", nationalId: "preview" }; isPreviewMode = true;
       document.getElementById("previewModeBanner").classList.remove("hidden"); switchView("student"); document.getElementById("studentLoginCard").classList.add("hidden"); document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = activeStudent.name; document.getElementById("stuWelcomeSection").textContent = state.sections[activeStudent.sectionId] || "";
       renderStudentCardsWorkspace();
@@ -660,10 +609,10 @@
       document.getElementById("submissionsTbody").innerHTML = rows.length ? rows.map(([id, s]) => {
         const dup = metaById.get(id), st = getSubmissionStatus(s);
         const rowCls = dup ? (dup.isPrimary ? "dup-row-primary" : "dup-row-extra") : "";
-        const dupTag = dup ? (dup.isPrimary ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-600 text-white font-bold">مكرر #${dup.groupNo} • الأحدث</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold">مكرر #${dup.groupNo} • إضافي</span>`) : "";
+        const dupTag = dup ? (dup.isPrimary ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-600 text-white font-bold">مكرر #${dup.groupNo} • الأساسي</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold">مكرر #${dup.groupNo} • إضافي</span>`) : "";
         return `<tr class="${rowCls}">
           <td class="p-3 font-bold">${s.studentName} ${dupTag}</td>
-          <td class="p-3">${s.sectionName}</td>
+          <td class="p-3">${s.sectionName || state.sections[s.sectionId] || "—"}</td>
           <td class="p-3">${s.assignmentName} (v${s.version || 1})</td>
           <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
           <td class="p-3 text-xs text-slate-700 max-w-xs break-words">${s.note ? `💬 ${s.note}` : "—"}</td>
@@ -688,7 +637,19 @@
     function saveGrade() { db.ref("portal/submissions/" + currentGradeSubId).update({ status: document.getElementById("gradeStatusInput").value, score: document.getElementById("gradeScoreInput").value.trim(), feedback: document.getElementById("gradeFeedbackInput").value.trim() }); document.getElementById("gradeModal").classList.add("hidden"); }
     function openRenameModal(id) { currentRenameSubId = id; const s = state.submissions[id]; document.getElementById("renameSubMeta").textContent = `${s.studentName} — ${s.assignmentName}`; document.getElementById("renameFileInput").value = s.fileName || ""; document.getElementById("renameModal").classList.remove("hidden"); }
     async function saveFileRename() { const s = state.submissions[currentRenameSubId], n = document.getElementById("renameFileInput").value.trim(); if (!n) return; if (s.fileId) { const r = await fetch(state.settings.driveUrl || DEFAULT_DRIVE_URL, { method: "POST", body: JSON.stringify({ action: "rename", fileId: s.fileId, newFileName: n }) }); const o = await r.json(); if (!o.ok) return alert(o.error || "فشل"); } await db.ref("portal/submissions/" + currentRenameSubId).update({ fileName: n }); document.getElementById("renameModal").classList.add("hidden"); alert("✅ تم التحديث."); }
-    function deleteSubmission(id) { if (confirm("حذف التسليم؟")) db.ref("portal/submissions/" + id).remove(); }
+
+    async function deleteSubmission(id) {
+      const sub = state.submissions[id];
+      if (!sub) return;
+      if (!confirm("حذف سجل هذا التسليم؟ (سيتم نقل الملف من Drive إلى المهملات إن وُجد)")) return;
+      const driveRes = await deleteDriveFileIfExists(sub);
+      await db.ref("portal/submissions/" + id).remove();
+      delete state.submissions[id];
+      renderSubmissionsTable();
+      if (sub.fileId && !driveRes.ok) {
+        alert("تم حذف السجل من المنصة، لكن تعذر حذف الملف من Drive: " + (driveRes.error || "تحقق من الصلاحيات"));
+      }
+    }
 
     function syncQuickTimePanel() {
       const id = document.getElementById("quickDeadlineAssignmentSelect")?.value, item = state.assignments[id]; if (!item) return;
@@ -701,6 +662,7 @@
       document.getElementById("adminDeadlineFill").style.background = isUploadBlockedByDeadline(item) ? "#dc2626" : c.bar;
       document.getElementById("adminDeadlineRemaining").textContent = m.remainingText;
       document.getElementById("adminDeadlineDate").textContent = m.dateText;
+      syncCtrlScopeInfo();
     }
     function syncQuickFromTracker() { const tr = document.getElementById("trackerAssignment"), q = document.getElementById("quickDeadlineAssignmentSelect"); if (tr?.value && q && [...q.options].some(o => o.value === tr.value)) { q.value = tr.value; syncQuickTimePanel(); } }
     function applyQuickDeadlineInput() { setAssignmentDeadline(document.getElementById("quickDeadlineAssignmentSelect")?.value, document.getElementById("quickDeadlineInput")?.value); }
@@ -718,6 +680,39 @@
     async function setAllAssignmentsClosedState() { const u = {}; Object.keys(state.assignments || {}).forEach(k => { u[`portal/assignments/${k}/forceClosed`] = true; u[`portal/assignments/${k}/allowLateUpload`] = false; }); if (Object.keys(u).length) { await db.ref().update(u); alert("🔒 تم غلق جميع الواجبات."); } }
     async function extendAllAssignmentsDeadline(h) { const u = {}; Object.entries(state.assignments || {}).forEach(([k, item]) => { u[`portal/assignments/${k}/deadline`] = Number(item.deadline || Date.now()) + h * 3600 * 1000; u[`portal/assignments/${k}/forceClosed`] = false; u[`portal/assignments/${k}/allowLateUpload`] = true; }); if (Object.keys(u).length) { await db.ref().update(u); alert(`⏱️ تم تمديد الكل (+${h}س).`); } }
     async function toggleAllAssignmentsHidden(hide) { const u = {}; Object.keys(state.assignments || {}).forEach(k => { u[`portal/assignments/${k}/hidden`] = Boolean(hide); }); if (Object.keys(u).length) { await db.ref().update(u); alert(hide ? "🙈 تم إخفاء الكل." : "👁️ تم إظهار الكل."); } }
+
+    async function extendSectionDeadline(h, allSections) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || ""; if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {}, secIds = allSections ? Object.keys(state.sections || {}) : [document.getElementById("ctrlSectionSelect")?.value].filter(Boolean), u = {};
+      secIds.forEach(s => { const cur = state.deadlineOverrides?.sections?.[s]?.[asnId] || {}; u[`portal/deadlineOverrides/sections/${s}/${asnId}`] = Object.assign({}, cur, { deadline: Number(cur.deadline || baseAsn.deadline || Date.now()) + h * 3600 * 1000, allowLateUpload: true, forceClosed: false }); });
+      await db.ref().update(u); alert(allSections ? "✅ تم التمديد لكل الشعب." : "✅ تم التمديد للشعبة.");
+    }
+    async function toggleSectionLock(allSections) {
+      const asnId = document.getElementById("quickDeadlineAssignmentSelect")?.value || ""; if (!asnId) return;
+      const baseAsn = state.assignments[asnId] || {}, secIds = allSections ? Object.keys(state.sections || {}) : [document.getElementById("ctrlSectionSelect")?.value].filter(Boolean);
+      const nextClosed = state.deadlineOverrides?.sections?.[secIds[0]]?.[asnId]?.forceClosed !== true, u = {};
+      secIds.forEach(s => { const cur = state.deadlineOverrides?.sections?.[s]?.[asnId] || {}; u[`portal/deadlineOverrides/sections/${s}/${asnId}`] = Object.assign({}, cur, { deadline: Number(cur.deadline || baseAsn.deadline || 0), forceClosed: nextClosed, allowLateUpload: !nextClosed }); });
+      await db.ref().update(u); alert(nextClosed ? "🔒 تم القفل." : "🔓 تم الفتح.");
+    }
+
+    function openEditAssignmentModal(k) {
+      editingAssignmentKey = k; const item = state.assignments[k] || {};
+      document.getElementById("editAsnTitleInput").value = item.title || "";
+      document.getElementById("editAsnCreatedInput").value = formatDateTimeInput(item.createdAt || Date.now());
+      document.getElementById("editAsnDeadlineInput").value = formatDateTimeInput(item.deadline || 0);
+      document.getElementById("editAssignmentModal").classList.remove("hidden");
+    }
+    async function saveAssignmentEditModal() {
+      if (!editingAssignmentKey) return;
+      const title = document.getElementById("editAsnTitleInput").value.trim();
+      const createdAt = new Date(document.getElementById("editAsnCreatedInput").value || Date.now()).getTime();
+      const dlVal = document.getElementById("editAsnDeadlineInput").value;
+      const deadline = dlVal ? new Date(dlVal).getTime() : 0;
+      if (!title) return alert("أدخل اسم الواجب.");
+      await db.ref(`portal/assignments/${editingAssignmentKey}`).update({ title, createdAt, deadline, forceClosed: false, allowLateUpload: true });
+      document.getElementById("editAssignmentModal").classList.add("hidden");
+      alert("✅ تم حفظ تعديلات الواجب.");
+    }
 
     function renderTracker() {
       const fSec = document.getElementById("trackerSection").value, fAsn = document.getElementById("trackerAssignment").value, fStatus = document.getElementById("trackerStatus").value;
@@ -738,7 +733,7 @@
       document.getElementById("statLateCount").textContent = lateT;
       const filtered = rows.filter(r => fStatus === "all" || (fStatus === "done" && r.done) || (fStatus === "rejected" && r.rejected) || (fStatus === "late" && !r.done)).sort((a, b) => Number(a.done) - Number(b.done) || a.name.localeCompare(b.name, "ar"));
       latestTrackerRows = filtered;
-      document.getElementById("trackerTbody").innerHTML = filtered.length ? filtered.map(r => `<tr><td class="p-3 font-bold">${r.name}</td><td class="p-3">${r.sectionName}</td><td class="p-3">${!r.done ? "لم يُسلّم" : `تم التسليم ${r.rejected ? "• ❌ مرفوض" : ""}`}</td><td class="p-3">${r.count}</td><td class="p-3 text-xs">${r.lastTime}</td><td class="p-3 font-bold">${r.score}</td></tr>`).join("") : `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد بيانات</td></tr>`;
+      document.getElementById("trackerTbody").innerHTML = filtered.length ? filtered.map(r => `<tr><td class="p-3 font-bold">${r.name}</td><td class="p-3">${r.sectionName}</td><td class="p-3">${!r.done ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-700">لم يُسلّم</span>` : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">تم التسليم</span> ${r.rejected ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800">❌ مرفوض</span>` : ""}`}</td><td class="p-3">${r.count}</td><td class="p-3 text-xs">${r.lastTime}</td><td class="p-3 font-bold">${r.score}</td></tr>`).join("") : `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد بيانات</td></tr>`;
       document.getElementById("trackerMobileCards").innerHTML = filtered.map(r => `<div class="p-3 rounded-2xl border bg-slate-50 text-xs font-bold">${r.name} — ${r.sectionName} • ${r.done ? "تم التسليم" : "لم يُسلّم"} ${r.rejected ? "• ❌ مرفوض" : ""}</div>`).join("");
     }
 
@@ -751,7 +746,7 @@
       document.getElementById("matrixSummaryBadge").textContent = `عدد الطلاب: ${rows.length} • التكليفات: ${asnEntries.length}`;
       document.getElementById("matrixThead").innerHTML = `<tr class="bg-slate-100"><th class="p-3">م</th><th class="p-3">الطالب</th><th class="p-3">الشعبة</th>${asnEntries.map(([, a]) => `<th class="p-3">${a.title}</th>`).join("")}</tr>`;
       const subs = Object.values(state.submissions || {});
-      document.getElementById("matrixTbody").innerHTML = rows.map((row, i) => `<tr><td class="p-3">${i + 1}</td><td class="p-3 font-bold">${row.name}</td><td class="p-3 text-xs">${row.secName}</td>${asnEntries.map(([asnId]) => { const last = subs.filter(s => s.studentId === row.stuId && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp)[0]; if (!last) return `<td class="p-3 bg-rose-50/70 text-rose-700 font-bold text-xs">لم يُسلّم</td>`; const st = getSubmissionStatus(last); return `<td class="p-3 bg-emerald-50/70 text-xs font-bold">${st === "rejected" ? "تم التسليم • ❌ تم الرفض" : st === "pending" ? "مراجعة" : "مقبول"}</td>`; }).join("")}</tr>`).join("");
+      document.getElementById("matrixTbody").innerHTML = rows.length ? rows.map((row, i) => `<tr><td class="p-3">${i + 1}</td><td class="p-3 font-bold">${row.name}</td><td class="p-3 text-xs">${row.secName}</td>${asnEntries.map(([asnId]) => { const last = subs.filter(s => s.studentId === row.stuId && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp)[0]; if (!last) return `<td class="p-3 bg-rose-50/70 text-rose-700 font-bold text-xs">لم يُسلّم</td>`; const st = getSubmissionStatus(last); return `<td class="p-3 bg-emerald-50/70 text-xs font-bold">${st === "rejected" ? "تم التسليم • ❌ تم الرفض" : st === "pending" ? "مراجعة" : "مقبول"}</td>`; }).join("")}</tr>`).join("") : `<tr><td colspan="${3 + asnEntries.length}" class="p-6 text-center text-slate-400">لا يوجد طلاب</td></tr>`;
       document.getElementById("matrixMobileCards").innerHTML = rows.map((row, i) => `<div class="p-3 rounded-2xl border bg-slate-50 text-xs font-bold">${i + 1}. ${row.name} — ${row.secName}</div>`).join("");
     }
 
@@ -759,7 +754,7 @@
     function addAssignment() { const title = document.getElementById("newAssignmentTitle").value.trim(), dl = document.getElementById("newAssignmentDeadline").value; if (!title) return; db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline: dl ? new Date(dl).getTime() : 0, allowLateUpload: true, forceClosed: false, hidden: false }); document.getElementById("newAssignmentTitle").value = ""; document.getElementById("newAssignmentDeadline").value = ""; }
     function renderManageLists() {
       document.getElementById("sectionsManageList").innerHTML = Object.entries(state.sections).map(([k, v]) => `<li class="flex justify-between items-center p-2.5 rounded-xl border bg-slate-50"><span class="font-bold">${v}</span><button onclick="if(confirm('حذف الشعبة؟'))db.ref('portal/sections/${k}').remove()" class="text-rose-600 text-xs font-bold">حذف</button></li>`).join("");
-      document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, a]) => `<li class="p-3 rounded-xl border bg-slate-50 flex justify-between items-center gap-2 flex-wrap"><div><div class="font-bold">${a.title}</div><div class="text-[11px] text-slate-500">${a.deadline ? "آخر موعد يوم السبت: " + new Date(Number(a.deadline)).toLocaleString("ar-SA") : "بدون موعد"}</div></div><div class="flex gap-1.5 flex-wrap"><button onclick="setAssignmentOpenState('${k}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">فتح</button><button onclick="setAssignmentClosedState('${k}')" class="px-2 py-1 rounded bg-rose-700 text-white text-xs font-bold">غلق</button><button onclick="db.ref('portal/assignments/${k}/hidden').set(${!(a.hidden === true)})" class="px-2 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold">${a.hidden ? "إظهار" : "إخفاء"}</button><button onclick="if(confirm('حذف؟'))db.ref('portal/assignments/${k}').remove()" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button></div></li>`).join("");
+      document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, a]) => `<li class="p-3 rounded-xl border bg-slate-50 flex justify-between items-center gap-2 flex-wrap"><div><div class="font-bold">${a.title}</div><div class="text-[11px] text-slate-500">${a.deadline ? "آخر موعد يوم السبت: " + new Date(Number(a.deadline)).toLocaleString("ar-SA") : "بدون موعد"}</div></div><div class="flex gap-1.5 flex-wrap"><button onclick="openEditAssignmentModal('${k}')" class="px-2 py-1 rounded bg-sky-700 text-white text-xs font-bold">تحرير</button><button onclick="setAssignmentOpenState('${k}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">فتح</button><button onclick="setAssignmentClosedState('${k}')" class="px-2 py-1 rounded bg-rose-700 text-white text-xs font-bold">غلق</button><button onclick="db.ref('portal/assignments/${k}/hidden').set(${!(a.hidden === true)})" class="px-2 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold">${a.hidden ? "إظهار" : "إخفاء"}</button><button onclick="if(confirm('حذف؟'))db.ref('portal/assignments/${k}').remove()" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button></div></li>`).join("");
     }
 
     async function addSingleStudent() { const sec = document.getElementById("impSectionSelect").value, name = document.getElementById("singleStuName").value.trim(), nid = normalizeDigits(document.getElementById("singleStuNationalId").value), phone = normalizeDigits(document.getElementById("singleStuPhone").value), pin = normalizeDigits(document.getElementById("singleStuPin").value) || randomPin4(); if (!sec || !name || !nid) return alert("تحقق من البيانات."); const v = normalizePhoneVariants(phone), full = [...v].find(x => x.length >= 9) || "", last4 = phone.length >= 4 ? phone.slice(-4) : ""; await db.ref(`portal/students/${sec}`).push({ name, nationalIdHash: await sha256Hex(nid), pinHash: await sha256Hex(`${nid}:${pin}`), phoneLast4Hash: last4 ? await sha256Hex(`${nid}:phone:${last4}`) : "", phoneFullHash: full ? await sha256Hex(`${nid}:phonefull:${full}`) : "", pinHint: pin }); ["singleStuName", "singleStuNationalId", "singleStuPhone", "singleStuPin"].forEach(id => document.getElementById(id).value = ""); alert(`✅ تمت الإضافة • PIN: ${pin}`); }
@@ -781,7 +776,7 @@
     function renderPreviewList() { document.getElementById("previewCount").textContent = previewRecords.length; document.getElementById("previewList").innerHTML = previewRecords.map((r, i) => `<div class="flex justify-between bg-white px-3 py-1.5 rounded-lg border text-xs"><span><b>${r.name}</b> • ${r.nationalId}</span><button onclick="previewRecords.splice(${i},1);renderPreviewList();" class="text-rose-600 font-bold">حذف</button></div>`).join(""); }
     function dedupePreview() { const s = new Set(); previewRecords = previewRecords.filter(r => !s.has(r.nationalId) && s.add(r.nationalId)); renderPreviewList(); }
     function clearPreview() { previewRecords = []; renderPreviewList(); }
-    async function commitPreviewStudents() { const sec = document.getElementById("impSectionSelect").value; for (const r of previewRecords) await db.ref(`portal/students/${sec}`).push({ name: r.name, nationalIdHash: await sha256Hex(r.nationalId), pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`), pinHint: r.pin }); clearPreview(); alert("✅ تم الاعتماد."); }
+    async function commitPreviewStudents() { const sec = document.getElementById("impSectionSelect").value, u = {}; for (const r of previewRecords) { const k = db.ref(`portal/students/${sec}`).push().key; u[k] = { name: r.name, nationalIdHash: await sha256Hex(r.nationalId), pinHash: await sha256Hex(`${r.nationalId}:${r.pin}`), pinHint: r.pin }; } await db.ref(`portal/students/${sec}`).update(u); clearPreview(); alert("✅ تم الاعتماد."); }
     function exportCredentialsCSV() { const sec = document.getElementById("impSectionSelect").value; const b = new Blob(["\uFEFF" + ["الاسم,PIN"].concat(Object.values(state.students[sec] || {}).map(s => `"${s.name}","${s.pinHint || ""}"`)).join("\n")], { type: "text/csv;charset=utf-8;" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "pin.csv"; a.click(); }
     function renderCurrentStudentsList() { const sec = document.getElementById("impSectionSelect").value; document.getElementById("currentStudentsList").innerHTML = Object.entries(state.students[sec] || {}).map(([id, s]) => `<div class="flex flex-wrap justify-between items-center p-2.5 rounded-xl border bg-slate-50 text-xs gap-2"><span class="font-bold">${s.name}</span><div class="flex gap-1.5"><button onclick="openWhatsAppLoginModal('${sec}','${id}')" class="text-emerald-700 font-bold">💬 واتساب</button><button onclick="openEditStudentModal('${sec}','${id}')" class="text-sky-700 font-bold">تعديل</button><button onclick="openTransferStudentModal('${sec}','${id}')" class="text-teal-700 font-bold">نقل</button><button onclick="if(confirm('حذف؟'))db.ref('portal/students/${sec}/${id}').remove()" class="text-rose-600 font-bold">حذف</button></div></div>`).join(""); }
 
