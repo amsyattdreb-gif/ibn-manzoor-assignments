@@ -18,22 +18,27 @@
     .gradient-edu { background: linear-gradient(135deg, #065f46 0%, #0f766e 100%); }
     .fade-in { animation: fadeIn 0.25s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .teacher-btn-dimmed { opacity: 0.55; background-color: rgba(2, 44, 34, 0.35); border: 1px dashed rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.9); }
+    .teacher-btn-dimmed { opacity: 0.65; background-color: rgba(2, 44, 34, 0.35); border: 1px dashed rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.95); }
+    .teacher-btn-dimmed:hover { opacity: 0.95; }
     .deadline-track { height: 7px; border-radius: 9999px; background: #e2e8f0; overflow: hidden; }
     .deadline-fill { height: 100%; border-radius: 9999px; transition: width 0.45s ease, background 0.45s ease; }
+    .dup-row-primary { background-color: #fef3c7 !important; border-right: 4px solid #d97706; }
+    .dup-row-extra { background-color: #ffe4e6 !important; border-right: 4px solid #e11d48; }
     @media print { .no-print { display: none !important; } body { background: #fff !important; } }
   </style>
 </head>
 <body class="text-slate-800 min-h-[100dvh] flex flex-col overflow-x-hidden">
 
+  <!-- Preview Mode Banner -->
   <div id="previewModeBanner" class="hidden bg-amber-500 text-slate-950 px-3 py-2 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 no-print">
-    <span>👁️ وضع معاينة صفحة الطالب</span>
+    <span>👁️ وضع معاينة صفحة الطالب (لا يتم حفظ تسليمات فعلية باسمه)</span>
     <div class="flex gap-2">
       <select id="previewStudentPicker" onchange="changePreviewStudent(this.value)" class="rounded-lg bg-white px-2 py-1 text-xs font-bold text-slate-900"></select>
       <button type="button" onclick="exitStudentPreviewMode()" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">العودة للوحة المعلم</button>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="gradient-edu text-white shadow-md no-print w-full">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 min-w-0">
       <div class="flex items-center gap-2 min-w-0">
@@ -44,7 +49,9 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
-        <span id="connStatus" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-white/15 border border-white/20 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...</span>
+        <span id="connStatus" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-white/15 border border-white/20 flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> جاري الاتصال...
+        </span>
         <button id="btnStudentView" onclick="switchView('student')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-900 shadow">بوابة الطالب</button>
         <button id="btnTeacherView" onclick="openTeacherLogin()" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold teacher-btn-dimmed flex items-center gap-1"><span>🔒</span><span>لوحة المعلم</span></button>
       </div>
@@ -108,6 +115,7 @@
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border col-span-2 lg:col-span-1"><div class="text-slate-500 text-xs font-bold">بانتظار التقييم</div><div id="statPending" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</div></div>
       </div>
 
+      <!-- Time & Lock Control Panel -->
       <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border-2 border-emerald-200 space-y-3 no-print">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
@@ -122,13 +130,21 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 items-center">
           <select id="quickDeadlineAssignmentSelect" onchange="syncQuickTimePanel()" class="rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
           <input id="quickDeadlineInput" type="datetime-local" onchange="applyQuickDeadlineInput()" class="rounded-xl border px-3 py-2 text-xs bg-white" />
-          <button type="button" onclick="setAssignmentOpenState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-700 text-white">🔓 فتح الواجب</button>
-          <button type="button" onclick="setAssignmentClosedState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-700 text-white">🔒 غلق الواجب</button>
+          <button type="button" onclick="setAssignmentOpenState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white">🔓 فتح الواجب</button>
+          <button type="button" onclick="setAssignmentClosedState(document.getElementById('quickDeadlineAssignmentSelect').value)" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-700 hover:bg-rose-800 text-white">🔒 غلق الواجب</button>
           <div class="flex gap-1">
             <button type="button" onclick="shiftQuickAssignmentDeadline(24)" class="flex-1 py-2 px-2 rounded-xl bg-sky-100 text-sky-950 text-xs font-extrabold">+24س</button>
             <button type="button" onclick="shiftQuickAssignmentDeadline(72)" class="flex-1 py-2 px-2 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-extrabold">+3أ</button>
             <button type="button" onclick="shiftQuickAssignmentDeadline(-24)" class="flex-1 py-2 px-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold">-24س</button>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 bg-emerald-900/5 p-2 rounded-xl border border-emerald-200/70">
+          <span class="text-xs font-extrabold text-emerald-950">كل الواجبات:</span>
+          <button type="button" onclick="setAllAssignmentsOpenState()" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">🔓 فتح الكل</button>
+          <button type="button" onclick="setAllAssignmentsClosedState()" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold">🔒 غلق الكل</button>
+          <button type="button" onclick="extendAllAssignmentsDeadline(24)" class="px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold">⏱️ تمديد الكل +24س</button>
+          <button type="button" onclick="toggleAllAssignmentsHidden(true)" class="px-3 py-1.5 rounded-lg bg-amber-700 text-white text-xs font-bold">🙈 إخفاء الكل</button>
+          <button type="button" onclick="toggleAllAssignmentsHidden(false)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-bold">👁️ إظهار الكل</button>
         </div>
         <div class="space-y-0.5">
           <div class="flex justify-between text-xs"><span class="font-extrabold" id="adminDeadlineTitle">مدة التسليم</span><span class="font-extrabold" id="adminDeadlinePct">100%</span></div>
@@ -137,6 +153,7 @@
         </div>
       </div>
 
+      <!-- Full Tabs Bar -->
       <div class="flex flex-wrap gap-2 no-print">
         <button onclick="switchTeacherTab('submissions')" id="tabBtn-submissions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">التسليمات والملفات</button>
         <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">إحصائيات الإنجاز</button>
@@ -155,12 +172,17 @@
             <input id="filterSearch" oninput="renderSubmissionsTable()" type="text" placeholder="بحث باسم الطالب أو الملف أو الملاحظة..." class="rounded-xl border px-3 py-2 text-sm" />
           </div>
           <div class="flex flex-wrap gap-2 items-center">
-            <span id="dupCountBadge" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-extrabold">مكرر: 0</span>
-            <button type="button" onclick="toggleDuplicatesOnly()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold">🔍 عرض المكررات</button>
-            <button type="button" onclick="removeDuplicateSubmissionsKeepLatest()" class="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs sm:text-sm font-bold">🧹 حذف المكررات (إبقاء واحد)</button>
+            <span id="dupCountBadge" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-extrabold">مجموعات مكررة: 0</span>
+            <button id="btnToggleDup" type="button" onclick="toggleDuplicatesOnly()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold">🔍 عرض المكررات فقط</button>
+            <button type="button" onclick="removeDuplicateSubmissionsKeepLatest()" class="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs sm:text-sm font-bold">🧹 حذف المكررات (إبقاء الأحدث)</button>
             <button onclick="exportAllSectionsAssignmentsExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold">📑 كشوف Excel</button>
             <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold">📥 CSV</button>
           </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-[11px] font-bold bg-slate-50 px-3 py-2 rounded-xl border">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-300 border border-amber-600 inline-block"></span> النسخة المعتمدة / الأحدث في مجموعة مكررة</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 border border-rose-600 inline-block"></span> نسخة مكررة إضافية (يمكن إبقاءها أو حذفها)</span>
         </div>
 
         <div class="hidden md:block overflow-x-auto">
@@ -183,22 +205,23 @@
         <div id="submissionsMobileCards" class="md:hidden space-y-2.5"></div>
       </div>
 
-      <!-- Other Tabs (compact structure preserved) -->
+      <!-- Tab: Tracker -->
       <div id="tab-tracker" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-4">
         <div class="grid sm:grid-cols-3 gap-2">
           <select id="trackerSection" onchange="renderTracker()" class="rounded-xl border px-3 py-2 text-sm bg-slate-50"></select>
-          <select id="trackerAssignment" onchange="syncQuickFromTracker();renderTracker();renderAllDeadlineBars();" class="rounded-xl border px-3 py-2 text-sm bg-slate-50"></select>
+          <select id="trackerAssignment" onchange="syncQuickFromTracker();renderTracker();" class="rounded-xl border px-3 py-2 text-sm bg-slate-50"></select>
           <select id="trackerStatus" onchange="renderTracker()" class="rounded-xl border px-3 py-2 text-sm bg-slate-50"><option value="all">الكل</option><option value="done">المنجزون</option><option value="rejected">المرفوضون</option><option value="late">لم يسلّموا</option></select>
         </div>
-        <div id="sectionProgressCards" class="grid sm:grid-cols-3 gap-3"></div>
         <div class="overflow-x-auto"><table class="w-full text-sm text-right"><thead><tr class="bg-slate-100"><th class="p-3">الطالب</th><th class="p-3">الشعبة</th><th class="p-3">الحالة</th><th class="p-3">الدرجة</th></tr></thead><tbody id="trackerTbody" class="divide-y"></tbody></table></div>
       </div>
 
+      <!-- Tab: Matrix -->
       <div id="tab-matrix" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-4">
         <div class="flex gap-2 items-center"><select id="matrixSection" onchange="renderAssignmentsMatrix()" class="rounded-xl border px-3 py-2 text-sm bg-slate-50"></select><span id="matrixSummaryBadge" class="text-xs font-extrabold text-emerald-900"></span></div>
         <div class="overflow-x-auto"><table class="w-full text-sm text-right"><thead id="matrixThead"></thead><tbody id="matrixTbody" class="divide-y"></tbody></table></div>
       </div>
 
+      <!-- Tab: Students -->
       <div id="tab-students" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-4">
         <div class="grid lg:grid-cols-2 gap-4">
           <div class="space-y-2">
@@ -220,11 +243,17 @@
         <div id="currentStudentsList" class="grid sm:grid-cols-3 gap-2"></div>
       </div>
 
+      <!-- Tab: Assignments -->
       <div id="tab-assignments" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-4">
-        <div class="flex gap-2"><input id="newAssignmentTitle" type="text" placeholder="عنوان الواجب" class="flex-1 rounded-xl border px-3 py-2 text-sm" /><input id="newAssignmentDeadline" type="datetime-local" class="rounded-xl border px-3 py-2 text-xs" /><button onclick="addAssignment()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">إضافة واجب</button></div>
+        <div class="grid sm:grid-cols-3 gap-2">
+          <input id="newAssignmentTitle" type="text" placeholder="عنوان الواجب" class="rounded-xl border px-3 py-2 text-sm" />
+          <input id="newAssignmentDeadline" type="datetime-local" class="rounded-xl border px-3 py-2 text-xs" />
+          <button onclick="addAssignment()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold">إضافة واجب</button>
+        </div>
         <ul id="assignmentsManageList" class="space-y-2 text-sm"></ul>
       </div>
 
+      <!-- Tab: Settings -->
       <div id="tab-settings" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border space-y-3">
         <input id="academicYearInput" type="text" class="rounded-xl border px-3 py-2 text-sm w-64" />
         <input id="driveUrlInput" type="url" class="rounded-xl border px-3 py-2 text-sm w-full" dir="ltr" />
@@ -238,7 +267,6 @@
   <div id="loginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-sm space-y-3"><h3 class="font-extrabold text-emerald-900">دخول المعلم</h3><input id="pinAttempt" type="password" onkeydown="if(event.key==='Enter')verifyTeacherPin()" class="w-full rounded-xl border px-4 py-2 text-center" /><p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">رمز غير صحيح</p><div class="flex gap-2"><button onclick="verifyTeacherPin()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">دخول</button><button onclick="closeLoginModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إلغاء</button></div></div></div>
   <div id="gradeModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تقييم التسليم</h3><p id="gradeStudentLabel" class="text-xs font-bold text-slate-600"></p><select id="gradeStatusInput" class="w-full rounded-xl border px-3 py-2 text-sm"><option value="accepted">مقبول</option><option value="rejected">مرفوض</option><option value="pending">قيد المراجعة</option></select><input id="gradeScoreInput" type="text" placeholder="الدرجة" class="w-full rounded-xl border px-3 py-2 text-sm" /><textarea id="gradeFeedbackInput" rows="3" placeholder="ملاحظة المعلم..." class="w-full rounded-xl border p-3 text-sm"></textarea><div class="flex gap-2"><button onclick="saveGrade()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm">حفظ</button><button onclick="document.getElementById('gradeModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button></div></div></div>
   <div id="renameModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><h3 class="font-extrabold text-emerald-900">تغيير مسمى الملف</h3><p id="renameSubMeta" class="text-xs font-bold text-slate-500"></p><input id="renameFileInput" type="text" class="w-full rounded-xl border px-3 py-2 text-sm" /><div class="flex gap-2"><button onclick="saveFileRename()" class="flex-1 py-2 rounded-xl bg-sky-700 text-white font-bold text-sm">حفظ وتحديث Drive</button><button onclick="document.getElementById('renameModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button></div></div></div>
-  <div id="viewSubmissionModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-2xl space-y-3 max-h-[85vh] overflow-y-auto"><div class="flex justify-between border-b pb-2"><h3 id="viewSubTitle" class="font-extrabold text-emerald-900"></h3><button onclick="document.getElementById('viewSubmissionModal').classList.add('hidden')" class="font-bold">✕</button></div><div id="viewSubBody" class="space-y-2 text-sm"></div></div></div>
 
   <script>
     const firebaseConfig = { apiKey: "AIzaSyDB714uqdnThUd7xqL6fzEn8vD3x6oWFqw", authDomain: "ibn-manzoor-assignments.firebaseapp.com", databaseURL: "https://ibn-manzoor-assignments-default-rtdb.firebaseio.com", projectId: "ibn-manzoor-assignments", storageBucket: "ibn-manzoor-assignments.firebasestorage.app", messagingSenderId: "467423672935", appId: "1:467423672935:web:522487fa0a3a6b3f0bb2c2" };
@@ -246,10 +274,10 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    let state = { sections: { sec1: "الشعبة الأولى" }, assignments: { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false, forceClosed: false, hidden: false } }, students: {}, submissions: {}, settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: "1448هـ-2026-2027" } };
+    let state = { sections: { sec1: "الشعبة الأولى" }, assignments: { asn1: { title: "الواجب الأول", createdAt: Date.now(), deadline: 0, allowLateUpload: false, forceClosed: false, hidden: false } }, students: {}, submissions: {}, deadlineOverrides: { sections: {}, students: {} }, settings: { driveUrl: DEFAULT_DRIVE_URL, adminPin: "1234", academicYear: "1448هـ-2026-2027" } };
     let activeStudent = null, isPreviewMode = false, studentFilter = "all", showDuplicatesOnly = false;
-    const cardFiles = {}, cardTextDrafts = {}, cardFeedback = {};
-    let previewRecords = [], currentGradeSubId = null, currentRenameSubId = null, latestTrackerRows = [];
+    const cardFiles = {}, cardNoteDrafts = {}, cardFeedback = {};
+    let previewRecords = [], currentGradeSubId = null, currentRenameSubId = null;
 
     function normalizeDigits(v) { return String(v || "").replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, ""); }
     function normalizePhoneVariants(raw) { const d = normalizeDigits(raw), v = new Set(); if (!d) return v; v.add(d); if (d.startsWith("966") && d.length >= 12) { const l = "0" + d.slice(3); v.add(l); v.add(l.slice(-4)); } else if (d.startsWith("05") && d.length === 10) { v.add("966" + d.slice(1)); v.add(d.slice(-4)); } else if (d.length >= 4) v.add(d.slice(-4)); return v; }
@@ -260,49 +288,112 @@
     function isUploadBlockedByDeadline(item) { return !item ? false : (item.forceClosed === true || (item.deadline && isDeadlineExpired(item) && item.allowLateUpload !== true)); }
     function formatDateTimeInput(ts) { if (!ts) return ""; const d = new Date(Number(ts)), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
 
-    function computeDuplicateIdsSet() {
-      const seen = new Map(), dupIds = new Set();
-      const entries = Object.entries(state.submissions || {}).sort((a, b) => b[1].timestamp - a[1].timestamp);
-      entries.forEach(([id, s]) => {
-        const key = s.fileHash ? `${s.studentId}|${s.assignmentId}|${s.fileHash}` : `${s.studentId}|${s.assignmentId}|${(s.fileName || "").trim().toLowerCase()}`;
-        if (seen.has(key)) dupIds.add(id);
-        else seen.set(key, id);
-      });
-      return dupIds;
+    function normalizeNameKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    function toggleDuplicatesOnly() { showDuplicatesOnly = !showDuplicatesOnly; renderSubmissionsTable(); }
+    function computeDuplicateGroups() {
+      const buckets = new Map();
+      Object.entries(state.submissions || {}).forEach(([id, s]) => {
+        const key = s.fileHash
+          ? `${s.studentId}|${s.assignmentId}|h:${s.fileHash}`
+          : `${s.studentId}|${s.assignmentId}|n:${normalizeNameKey(s.fileName)}|z:${Number(s.fileSize || 0)}`;
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push([id, s]);
+      });
+
+      const metaById = new Map();
+      let groupCounter = 0;
+      buckets.forEach((arr) => {
+        if (arr.length < 2) return;
+        groupCounter++;
+        const sorted = [...arr].sort((a, b) => Number(b[1].timestamp || 0) - Number(a[1].timestamp || 0));
+        sorted.forEach(([id], idx) => {
+          metaById.set(id, { groupNo: groupCounter, isPrimary: idx === 0, groupSize: sorted.length });
+        });
+      });
+      return { metaById, groupCount: groupCounter };
+    }
+
+    function toggleDuplicatesOnly() {
+      showDuplicatesOnly = !showDuplicatesOnly;
+      const btn = document.getElementById("btnToggleDup");
+      if (btn) btn.textContent = showDuplicatesOnly ? "✅ عرض كل التسليمات" : "🔍 عرض المكررات فقط";
+      renderSubmissionsTable();
+    }
+
+    async function keepOnlyThisDuplicate(keepId) {
+      const keepSub = state.submissions[keepId];
+      if (!keepSub) return;
+      const { metaById } = computeDuplicateGroups();
+      const info = metaById.get(keepId);
+      if (!info) return;
+      const toRemove = [];
+      metaById.forEach((m, id) => { if (m.groupNo === info.groupNo && id !== keepId) toRemove.push(id); });
+      if (!toRemove.length) return;
+      if (!confirm(`سيتم الإبقاء على هذه النسخة وحذف ${toRemove.length} نسخة مكررة. متابعة؟`)) return;
+      const updates = {};
+      toRemove.forEach(id => updates[`portal/submissions/${id}`] = null);
+      await db.ref().update(updates);
+      toRemove.forEach(id => delete state.submissions[id]);
+      renderSubmissionsTable();
+      alert("✅ تم الإبقاء على النسخة المختارة وحذف المكررات.");
+    }
 
     async function removeDuplicateSubmissionsKeepLatest() {
-      const dupIds = [...computeDuplicateIdsSet()];
-      if (!dupIds.length) return alert("لا توجد ملفات مكررة لحذفها.");
-      if (!confirm(`سيتم حذف ${dupIds.length} نسخة مكررة والإبقاء على نسخة واحدة فقط لكل طالب. متابعة؟`)) return;
+      const { metaById, groupCount } = computeDuplicateGroups();
+      const toRemove = [];
+      metaById.forEach((m, id) => { if (!m.isPrimary) toRemove.push(id); });
+      if (!toRemove.length) return alert("لا توجد ملفات مكررة لحذفها.");
+      if (!confirm(`تم رصد ${groupCount} مجموعة مكررة. سيتم حذف ${toRemove.length} نسخة إضافية وإبقاء الأحدث. متابعة؟`)) return;
       const updates = {};
-      dupIds.forEach(id => updates[`portal/submissions/${id}`] = null);
+      toRemove.forEach(id => updates[`portal/submissions/${id}`] = null);
       await db.ref().update(updates);
-      dupIds.forEach(id => delete state.submissions[id]);
+      toRemove.forEach(id => delete state.submissions[id]);
       renderSubmissionsTable();
-      alert(`✅ تم حذف ${dupIds.length} ملف مكرر.`);
+      alert(`✅ تم حذف ${toRemove.length} نسخة مكررة.`);
     }
 
-    db.ref(".info/connected").on("value", s => { document.getElementById("connStatus").innerHTML = s.val() === true ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل سحابياً` : `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> غير متصل`; });
+    db.ref(".info/connected").on("value", s => {
+      document.getElementById("connStatus").innerHTML = s.val() === true
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> متصل سحابياً`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> غير متصل`;
+    });
+
     db.ref("portal").on("value", snap => {
-      const d = snap.val(); if (!d) { db.ref("portal").set(state); return; }
-      state.sections = d.sections || state.sections; state.assignments = d.assignments || state.assignments;
-      state.students = d.students || {}; state.submissions = d.submissions || {};
+      const d = snap.val();
+      if (!d) { db.ref("portal").set(state); return; }
+      state.sections = d.sections || state.sections;
+      state.assignments = d.assignments || state.assignments;
+      state.students = d.students || {};
+      state.submissions = d.submissions || {};
+      state.deadlineOverrides = Object.assign({ sections: {}, students: {} }, d.deadlineOverrides || {});
       state.settings = Object.assign(state.settings, d.settings || {});
       refreshAllUI();
     });
 
     function refreshAllUI() {
-      populateSelects(); renderExternalDeadlineBars(); syncQuickTimePanel();
-      renderSubmissionsTable(); renderTracker(); renderAssignmentsMatrix(); renderCurrentStudentsList(); renderManageLists();
-      document.getElementById("statStudents").textContent = Object.values(state.students).reduce((a, m) => a + Object.keys(m || {}).length, 0);
+      populateSelects();
+      renderExternalDeadlineBars();
+      syncQuickTimePanel();
+      renderSubmissionsTable();
+      renderTracker();
+      renderAssignmentsMatrix();
+      renderCurrentStudentsList();
+      renderManageLists();
+      const totalStu = Object.values(state.students).reduce((a, m) => a + Object.keys(m || {}).length, 0);
+      document.getElementById("statStudents").textContent = totalStu;
       document.getElementById("statPending").textContent = Object.values(state.submissions).filter(s => getSubmissionStatus(s) === "pending").length;
+      const subs = Object.values(state.submissions);
+      const doneStu = new Set(subs.map(s => s.studentId)).size;
+      document.getElementById("statCompletedCount").textContent = doneStu;
+      document.getElementById("statLateCount").textContent = Math.max(0, totalStu - doneStu);
+      document.getElementById("statCompletionRate").textContent = totalStu ? `${Math.round((doneStu / totalStu) * 100)}%` : "0%";
       document.getElementById("driveUrlInput").value = state.settings.driveUrl || DEFAULT_DRIVE_URL;
       document.getElementById("adminPinInput").value = state.settings.adminPin || "1234";
       document.getElementById("academicYearInput").value = state.settings.academicYear || "1448هـ-2026-2027";
-      const lbl = document.getElementById("stuAcademicYearLabel"); if (lbl) lbl.textContent = state.settings.academicYear || "";
+      const lbl = document.getElementById("stuAcademicYearLabel");
+      if (lbl) lbl.textContent = state.settings.academicYear || "";
     }
 
     function populateSelects() {
@@ -323,10 +414,19 @@
     function renderExternalDeadlineBars() {
       const box = document.getElementById("externalDeadlineBarsGrid"); if (!box) return;
       const items = Object.entries(state.assignments).filter(([, a]) => !a.hidden).slice(0, 3);
-      box.innerHTML = items.map(([, a]) => `<div class="rounded-lg border bg-slate-50 px-2.5 py-1 text-[11px] flex justify-between"><span class="font-bold truncate">${a.title}</span><span class="text-slate-500">${a.deadline ? "آخر موعد يوم السبت: " + new Date(Number(a.deadline)).toLocaleDateString("ar-SA") : "مفتوح"}</span></div>`).join("");
+      box.innerHTML = items.map(([, a]) => {
+        const dl = Number(a.deadline || 0);
+        const rem = dl ? dl - Date.now() : 0;
+        const pct = dl ? Math.max(0, Math.min(100, Math.round((rem / (7 * 86400000)) * 100))) : 100;
+        return `<div class="rounded-lg border bg-slate-50 px-2.5 py-1 space-y-0.5"><div class="flex justify-between text-[11px]"><span class="font-bold truncate">${a.title}</span><span class="font-extrabold">${dl ? pct + "%" : "مفتوح"}</span></div><div class="deadline-track"><div class="deadline-fill" style="width:${pct}%;background:${dl && rem <= 0 ? "#dc2626" : "#16a34a"};"></div></div><div class="text-[10px] text-slate-500">${dl ? (rem <= 0 ? "انتهى وقت التسليم" : "آخر موعد يوم السبت: " + new Date(dl).toLocaleString("ar-SA")) : "بدون موعد نهائي"}</div></div>`;
+      }).join("");
     }
 
-    function switchView(v) { document.getElementById("studentView").classList.toggle("hidden", v !== "student"); document.getElementById("teacherView").classList.toggle("hidden", v === "student"); if (v !== "student") { isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); } }
+    function switchView(v) {
+      document.getElementById("studentView").classList.toggle("hidden", v !== "student");
+      document.getElementById("teacherView").classList.toggle("hidden", v === "student");
+      if (v !== "student") { isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); }
+    }
     function openTeacherLogin() { document.getElementById("pinAttempt").value = ""; document.getElementById("pinError").classList.add("hidden"); document.getElementById("loginModal").classList.remove("hidden"); }
     function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
     function verifyTeacherPin() { if (document.getElementById("pinAttempt").value.trim() === (state.settings.adminPin || "1234")) { closeLoginModal(); switchView("teacher"); } else document.getElementById("pinError").classList.remove("hidden"); }
@@ -340,7 +440,8 @@
       let found = null;
       Object.entries(state.students).forEach(([secId, map]) => Object.entries(map || {}).forEach(([stuId, stu]) => { if (stu?.nationalIdHash === nidHash && ((stu.pinHash && stu.pinHash === pinCand) || (stu.phoneLast4Hash && pHashes.has(stu.phoneLast4Hash)) || (stu.phoneFullHash && pHashes.has(stu.phoneFullHash)))) found = { id: stuId, sectionId: secId, name: stu.name, nationalId: nid }; }));
       if (!found) { err.textContent = "بيانات الدخول غير صحيحة."; return err.classList.remove("hidden"); }
-      activeStudent = found; studentFilter = "all"; document.getElementById("studentLoginCard").classList.add("hidden"); document.getElementById("studentWorkspace").classList.remove("hidden");
+      activeStudent = found; isPreviewMode = false; studentFilter = "all";
+      document.getElementById("previewModeBanner").classList.add("hidden"); document.getElementById("studentLoginCard").classList.add("hidden"); document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = found.name; document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
       renderStudentCardsWorkspace();
     }
@@ -364,10 +465,13 @@
       grid.innerHTML = entries.map(([id, item]) => {
         const list = Object.values(state.submissions).filter(s => s.studentId === activeStudent.id && s.assignmentId === id).sort((a, b) => b.timestamp - a.timestamp);
         const blocked = isUploadBlockedByDeadline(item), picked = cardFiles[id], fb = cardFeedback[id];
+        const dl = Number(item.deadline || 0), rem = dl ? dl - Date.now() : 0;
+        const pct = dl ? Math.max(0, Math.min(100, Math.round((rem / (7 * 86400000)) * 100))) : 100;
         return `<div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
           <div class="flex justify-between items-center"><h3 class="font-extrabold text-emerald-950">📌 ${item.title}</h3><span class="text-xs font-bold px-2 py-0.5 rounded ${blocked ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-900"}">${blocked ? "مغلق" : "مفتوح"}</span></div>
+          <div class="space-y-0.5"><div class="flex justify-between text-[11px]"><span class="font-bold">${dl ? (rem <= 0 ? "انتهى وقت التسليم" : "متبقي وقت") : "مفتوح"}</span><span class="font-extrabold">${dl ? pct + "%" : "مفتوح"}</span></div><div class="deadline-track"><div class="deadline-fill" style="width:${pct}%;background:${blocked ? "#dc2626" : "#16a34a"};"></div></div></div>
           <div ${blocked ? "" : `onclick="document.getElementById('f_${id}').click()"`} class="border-2 border-dashed rounded-xl p-3 text-center ${blocked ? "opacity-50 pointer-events-none bg-slate-100" : "border-emerald-300 bg-emerald-50/40 cursor-pointer"}"><div class="text-xs font-bold text-emerald-900">☁️ اختر ملف التكليف</div><input id="f_${id}" type="file" ${blocked ? "disabled" : ""} class="hidden" onchange="onCardFilePicked('${id}',this.files[0])" /><div id="badge_${id}" class="${picked ? "" : "hidden"} mt-1 text-xs font-bold">${picked ? `📎 ${picked.name}` : ""}</div></div>
-          <input id="note_${id}" type="text" ${blocked ? "disabled" : ""} oninput="cardTextDrafts['${id}']=this.value" value="${cardTextDrafts[id] || ""}" placeholder="ملاحظة للمعلم تُرفع مع الملف نفسه (اختياري)..." class="w-full rounded-xl border px-3 py-2 text-xs sm:text-sm" />
+          <input id="note_${id}" type="text" ${blocked ? "disabled" : ""} oninput="cardNoteDrafts['${id}']=this.value" value="${cardNoteDrafts[id] || ""}" placeholder="ملاحظة للمعلم تُرفع مع الملف نفسه (اختياري)..." class="w-full rounded-xl border px-3 py-2 text-xs sm:text-sm" />
           ${fb ? `<div class="rounded-xl p-2.5 text-xs font-bold ${fb.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}">${fb.msg}</div>` : ""}
           <button type="button" ${blocked ? "disabled" : ""} onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl text-xs sm:text-sm font-bold ${blocked ? "bg-slate-300 text-slate-600" : "bg-emerald-700 text-white"}">${blocked ? "⛔ مغلق" : "🚀 رفع الملف والملاحظة"}</button>
           <div class="space-y-1 max-h-36 overflow-y-auto">${list.map(s => `<div class="p-2 rounded-xl border bg-slate-50 text-xs flex justify-between"><span>v${s.version || 1}: ${s.fileName}${s.note ? ` — 💬 ${s.note}` : ""}</span><span>${getSubmissionStatus(s) === "rejected" ? "❌ مرفوض" : "مقبول"}</span></div>`).join("")}</div>
@@ -386,9 +490,9 @@
       const file = cardFiles[asnId], note = (document.getElementById(`note_${asnId}`)?.value || "").trim();
       if (!file) { cardFeedback[asnId] = { ok: false, msg: "يرجى اختيار ملف أولاً." }; return renderStudentCardsWorkspace(); }
 
-      const fileHash = await sha256Hex(`${file.name}|${file.size}|${file.lastModified || 0}`);
+      const fileHash = await sha256Hex(`${normalizeNameKey(file.name)}|${file.size}`);
       const prevList = Object.values(state.submissions).filter(s => s.studentId === activeStudent.id && s.assignmentId === asnId).sort((a, b) => b.timestamp - a.timestamp);
-      const isDuplicate = prevList.some(s => (s.fileHash && s.fileHash === fileHash) || ((s.fileName || "").trim().toLowerCase() === file.name.trim().toLowerCase()));
+      const isDuplicate = prevList.some(s => (s.fileHash && s.fileHash === fileHash) || (normalizeNameKey(s.fileName) === normalizeNameKey(file.name) && Number(s.fileSize || 0) === file.size));
       if (isDuplicate && (!prevList[0] || getSubmissionStatus(prevList[0]) !== "rejected")) {
         cardFeedback[asnId] = { ok: false, msg: "⚠️ هذا الملف مكرر وتم رفعه مسبقاً لهذا التكليف، لا يُسمح بتكرار الرفع." };
         return renderStudentCardsWorkspace();
@@ -402,32 +506,54 @@
       const out = await res.json();
       if (!out.ok) { cardFeedback[asnId] = { ok: false, msg: out.error || "فشل الرفع" }; return renderStudentCardsWorkspace(); }
 
-      const sub = { academicYear: state.settings.academicYear, sectionId: activeStudent.sectionId, sectionName: secName, studentId: activeStudent.id, studentName: activeStudent.name, assignmentId: asnId, assignmentName: item.title, version, fileName: file.name, fileHash, fileId: out.fileId || "", fileUrl: out.fileUrl || "", note, score: "", feedback: "", status: "accepted", isLate: isDeadlineExpired(item), timestamp: Date.now() };
+      const sub = { academicYear: state.settings.academicYear, sectionId: activeStudent.sectionId, sectionName: secName, studentId: activeStudent.id, studentName: activeStudent.name, assignmentId: asnId, assignmentName: item.title, version, fileName: file.name, fileSize: file.size, fileHash, fileId: out.fileId || "", fileUrl: out.fileUrl || "", note, score: "", feedback: "", status: "accepted", isLate: isDeadlineExpired(item), timestamp: Date.now() };
       const ref = await db.ref("portal/submissions").push(sub); state.submissions[ref.key] = sub;
-      delete cardFiles[asnId]; delete cardTextDrafts[asnId];
+      delete cardFiles[asnId]; delete cardNoteDrafts[asnId];
       cardFeedback[asnId] = { ok: true, msg: `✅ تم رفع الملف (v${version}) مع الملاحظة في سجل واحد.` };
       renderStudentCardsWorkspace();
     }
 
     function renderSubmissionsTable() {
-      const dupIds = computeDuplicateIdsSet();
-      const dupBadge = document.getElementById("dupCountBadge"); if (dupBadge) dupBadge.textContent = `مكرر: ${dupIds.size}`;
+      const { metaById, groupCount } = computeDuplicateGroups();
+      const dupBadge = document.getElementById("dupCountBadge"); if (dupBadge) dupBadge.textContent = `مجموعات مكررة: ${groupCount}`;
       const fSec = document.getElementById("filterSection").value, fAsn = document.getElementById("filterAssignment").value, fQ = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
-      const rows = Object.entries(state.submissions).filter(([id, s]) => (!fSec || s.sectionId === fSec) && (!fAsn || s.assignmentId === fAsn) && (!showDuplicatesOnly || dupIds.has(id)) && (!fQ || (s.studentName || "").toLowerCase().includes(fQ) || (s.fileName || "").toLowerCase().includes(fQ) || (s.note || "").toLowerCase().includes(fQ))).sort((a, b) => b[1].timestamp - a[1].timestamp);
+      const rows = Object.entries(state.submissions)
+        .filter(([id, s]) => (!fSec || s.sectionId === fSec) && (!fAsn || s.assignmentId === fAsn) && (!showDuplicatesOnly || metaById.has(id)) && (!fQ || (s.studentName || "").toLowerCase().includes(fQ) || (s.fileName || "").toLowerCase().includes(fQ) || (s.note || "").toLowerCase().includes(fQ)))
+        .sort((a, b) => b[1].timestamp - a[1].timestamp);
+
       document.getElementById("submissionsTbody").innerHTML = rows.length ? rows.map(([id, s]) => {
-        const isDup = dupIds.has(id), st = getSubmissionStatus(s);
-        return `<tr class="${isDup ? "bg-amber-50/70" : ""}">
-          <td class="p-3 font-bold">${s.studentName} ${isDup ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">مكرر</span>` : ""}</td>
+        const dup = metaById.get(id), st = getSubmissionStatus(s);
+        const rowCls = dup ? (dup.isPrimary ? "dup-row-primary" : "dup-row-extra") : "";
+        const dupTag = dup ? (dup.isPrimary ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-600 text-white font-bold">مكرر #${dup.groupNo} • الأحدث</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold">مكرر #${dup.groupNo} • نسخة إضافية</span>`) : "";
+        return `<tr class="${rowCls}">
+          <td class="p-3 font-bold">${s.studentName} ${dupTag}</td>
           <td class="p-3">${s.sectionName}</td>
           <td class="p-3">${s.assignmentName} (v${s.version || 1})</td>
           <td class="p-3">${s.fileUrl ? `<a href="${s.fileUrl}" target="_blank" class="text-sky-700 underline font-bold">${s.fileName}</a>` : s.fileName}</td>
           <td class="p-3 text-xs text-slate-700 max-w-xs break-words">${s.note ? `💬 ${s.note}` : "—"}</td>
           <td class="p-3 text-xs">${new Date(s.timestamp).toLocaleString("ar-SA")}</td>
           <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${st === "rejected" ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">${st === "rejected" ? "❌ مرفوض" : "مقبول"}</span></td>
-          <td class="p-3 flex gap-1"><button onclick="openGradeModal('${id}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">تقييم</button><button onclick="openRenameModal('${id}')" class="px-2 py-1 rounded bg-sky-700 text-white text-xs font-bold">تسمية</button><button onclick="deleteSubmission('${id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button></td>
+          <td class="p-3 flex gap-1 flex-wrap">
+            ${dup ? `<button onclick="keepOnlyThisDuplicate('${id}')" class="px-2 py-1 rounded bg-amber-700 text-white text-xs font-bold">إبقاء هذا</button>` : ""}
+            <button onclick="openGradeModal('${id}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">تقييم</button>
+            <button onclick="openRenameModal('${id}')" class="px-2 py-1 rounded bg-sky-700 text-white text-xs font-bold">تسمية</button>
+            <button onclick="deleteSubmission('${id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+          </td>
         </tr>`;
       }).join("") : `<tr><td colspan="8" class="p-6 text-center text-slate-400">لا توجد تسليمات</td></tr>`;
-      document.getElementById("submissionsMobileCards").innerHTML = rows.map(([id, s]) => `<div class="p-3 rounded-2xl border bg-slate-50 text-xs space-y-1"><div class="font-extrabold">${s.studentName} — ${s.fileName}</div><div class="text-slate-600">${s.note ? `💬 ${s.note}` : "بدون ملاحظة"}</div><div class="flex gap-1.5"><button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">تقييم</button><button onclick="deleteSubmission('${id}')" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold">حذف</button></div></div>`).join("");
+
+      document.getElementById("submissionsMobileCards").innerHTML = rows.map(([id, s]) => {
+        const dup = metaById.get(id);
+        return `<div class="p-3 rounded-2xl border text-xs space-y-1.5 ${dup ? (dup.isPrimary ? "dup-row-primary" : "dup-row-extra") : "bg-slate-50"}">
+          <div class="font-extrabold">${s.studentName} — ${s.fileName}</div>
+          <div class="text-slate-700">${s.note ? `💬 ${s.note}` : "بدون ملاحظة"}</div>
+          <div class="flex gap-1.5 flex-wrap">
+            ${dup ? `<button onclick="keepOnlyThisDuplicate('${id}')" class="px-2.5 py-1 rounded bg-amber-700 text-white font-bold">إبقاء هذا</button>` : ""}
+            <button onclick="openGradeModal('${id}')" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">تقييم</button>
+            <button onclick="deleteSubmission('${id}')" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold">حذف</button>
+          </div>
+        </div>`;
+      }).join("");
     }
 
     function openGradeModal(id) { currentGradeSubId = id; const s = state.submissions[id]; document.getElementById("gradeStudentLabel").textContent = `${s.studentName} — ${s.assignmentName}`; document.getElementById("gradeStatusInput").value = getSubmissionStatus(s); document.getElementById("gradeScoreInput").value = s.score || ""; document.getElementById("gradeFeedbackInput").value = s.feedback || ""; document.getElementById("gradeModal").classList.remove("hidden"); }
@@ -436,14 +562,61 @@
     async function saveFileRename() { const s = state.submissions[currentRenameSubId], n = document.getElementById("renameFileInput").value.trim(); if (!n) return; if (s.fileId) { const r = await fetch(state.settings.driveUrl || DEFAULT_DRIVE_URL, { method: "POST", body: JSON.stringify({ action: "rename", fileId: s.fileId, newFileName: n }) }); const o = await r.json(); if (!o.ok) return alert(o.error || "فشل"); } await db.ref("portal/submissions/" + currentRenameSubId).update({ fileName: n }); document.getElementById("renameModal").classList.add("hidden"); alert("✅ تم التحديث."); }
     function deleteSubmission(id) { if (confirm("حذف التسليم؟")) db.ref("portal/submissions/" + id).remove(); }
 
-    function syncQuickTimePanel() { const id = document.getElementById("quickDeadlineAssignmentSelect")?.value, item = state.assignments[id]; if (!item) return; document.getElementById("quickDeadlineInput").value = formatDateTimeInput(item.deadline); document.getElementById("quickTimeStatusBadge").textContent = isUploadBlockedByDeadline(item) ? "🔒 مغلق" : "🔓 مفتوح"; document.getElementById("adminDeadlineTitle").textContent = item.title; }
+    function syncQuickTimePanel() {
+      const id = document.getElementById("quickDeadlineAssignmentSelect")?.value, item = state.assignments[id]; if (!item) return;
+      const inp = document.getElementById("quickDeadlineInput"); if (inp && document.activeElement !== inp) inp.value = formatDateTimeInput(item.deadline);
+      const dl = Number(item.deadline || 0), rem = dl ? dl - Date.now() : 0;
+      const pct = dl ? Math.max(0, Math.min(100, Math.round((rem / (7 * 86400000)) * 100))) : 100;
+      document.getElementById("quickTimeStatusBadge").textContent = isUploadBlockedByDeadline(item) ? "🔒 مغلق" : "🔓 مفتوح";
+      document.getElementById("adminDeadlineTitle").textContent = item.title;
+      document.getElementById("adminDeadlinePct").textContent = dl ? `${pct}%` : "مفتوح";
+      document.getElementById("adminDeadlineFill").style.width = `${pct}%`;
+      document.getElementById("adminDeadlineFill").style.background = isUploadBlockedByDeadline(item) ? "#dc2626" : "#16a34a";
+      document.getElementById("adminDeadlineRemaining").textContent = dl ? (rem <= 0 ? "انتهى وقت التسليم" : "متبقي وقت") : "بدون موعد نهائي";
+      document.getElementById("adminDeadlineDate").textContent = dl ? "آخر موعد يوم السبت: " + new Date(dl).toLocaleString("ar-SA") : "";
+    }
     function applyQuickDeadlineInput() { setAssignmentDeadline(document.getElementById("quickDeadlineAssignmentSelect")?.value, document.getElementById("quickDeadlineInput")?.value); }
-    function shiftQuickAssignmentDeadline(h) { const id = document.getElementById("quickDeadlineAssignmentSelect")?.value; if (id) db.ref(`portal/assignments/${id}`).update({ deadline: Number(state.assignments[id]?.deadline || Date.now()) + h * 3600 * 1000, forceClosed: false }); }
-    function setAssignmentOpenState(id) { if (id) db.ref(`portal/assignments/${id}`).update({ forceClosed: false, allowLateUpload: true }); }
+    function shiftQuickAssignmentDeadline(h) {
+      const id = document.getElementById("quickDeadlineAssignmentSelect")?.value; if (!id) return;
+      const cur = state.assignments[id] || {};
+      const nextDl = Number(cur.deadline || Date.now()) + h * 3600 * 1000;
+      const updates = {};
+      updates[`portal/assignments/${id}/deadline`] = nextDl;
+      updates[`portal/assignments/${id}/createdAt`] = cur.createdAt || Date.now();
+      updates[`portal/assignments/${id}/forceClosed`] = false;
+      updates[`portal/assignments/${id}/allowLateUpload`] = true;
+      db.ref().update(updates);
+    }
+    function setAssignmentOpenState(id) {
+      if (!id) return;
+      const cur = state.assignments[id] || {};
+      const nextDl = (!cur.deadline || Number(cur.deadline) <= Date.now()) ? Date.now() + 24 * 3600 * 1000 : Number(cur.deadline);
+      const updates = {};
+      updates[`portal/assignments/${id}/deadline`] = nextDl;
+      updates[`portal/assignments/${id}/createdAt`] = cur.createdAt || Date.now();
+      updates[`portal/assignments/${id}/forceClosed`] = false;
+      updates[`portal/assignments/${id}/allowLateUpload`] = true;
+      Object.keys(state.sections || {}).forEach(secId => {
+        if (state.deadlineOverrides?.sections?.[secId]?.[id]) updates[`portal/deadlineOverrides/sections/${secId}/${id}`] = null;
+      });
+      db.ref().update(updates);
+    }
     function setAssignmentClosedState(id) { if (id) db.ref(`portal/assignments/${id}`).update({ forceClosed: true, allowLateUpload: false }); }
-    function setAssignmentDeadline(id, iso) { if (id) db.ref(`portal/assignments/${id}`).update({ deadline: iso ? new Date(iso).getTime() : 0, forceClosed: false }); }
-    function addAssignment() { const title = document.getElementById("newAssignmentTitle").value.trim(), dl = document.getElementById("newAssignmentDeadline").value; if (!title) return; db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline: dl ? new Date(dl).getTime() : 0, allowLateUpload: false, forceClosed: false, hidden: false }); document.getElementById("newAssignmentTitle").value = ""; }
-    function renderManageLists() { document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, a]) => `<li class="p-3 rounded-xl border bg-slate-50 flex justify-between items-center gap-2"><span class="font-bold">${a.title}</span><div class="flex gap-1.5"><button onclick="setAssignmentOpenState('${k}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">فتح</button><button onclick="setAssignmentClosedState('${k}')" class="px-2 py-1 rounded bg-rose-700 text-white text-xs font-bold">غلق</button><button onclick="db.ref('portal/assignments/${k}/hidden').set(${!(a.hidden === true)})" class="px-2 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold">${a.hidden ? "إظهار" : "إخفاء"}</button><button onclick="if(confirm('حذف؟'))db.ref('portal/assignments/${k}').remove()" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button></div></li>`).join(""); }
+    function setAssignmentDeadline(id, iso) { if (id) db.ref(`portal/assignments/${id}`).update({ deadline: iso ? new Date(iso).getTime() : 0, createdAt: state.assignments[id]?.createdAt || Date.now(), forceClosed: false, allowLateUpload: true }); }
+    async function setAllAssignmentsOpenState() {
+      const u = {}, now = Date.now();
+      Object.entries(state.assignments || {}).forEach(([k, cur]) => {
+        u[`portal/assignments/${k}/deadline`] = (!cur.deadline || Number(cur.deadline) <= now) ? now + 24 * 3600 * 1000 : Number(cur.deadline);
+        u[`portal/assignments/${k}/forceClosed`] = false;
+        u[`portal/assignments/${k}/allowLateUpload`] = true;
+      });
+      if (Object.keys(u).length) { await db.ref().update(u); alert("🔓 تم فتح جميع الواجبات وتحديث مواعيدها."); }
+    }
+    async function setAllAssignmentsClosedState() { const u = {}; Object.keys(state.assignments || {}).forEach(k => { u[`portal/assignments/${k}/forceClosed`] = true; u[`portal/assignments/${k}/allowLateUpload`] = false; }); if (Object.keys(u).length) { await db.ref().update(u); alert("🔒 تم غلق جميع الواجبات."); } }
+    async function extendAllAssignmentsDeadline(h) { const u = {}; Object.entries(state.assignments || {}).forEach(([k, item]) => { u[`portal/assignments/${k}/deadline`] = Number(item.deadline || Date.now()) + h * 3600 * 1000; u[`portal/assignments/${k}/forceClosed`] = false; u[`portal/assignments/${k}/allowLateUpload`] = true; }); if (Object.keys(u).length) { await db.ref().update(u); alert(`⏱️ تم تمديد الكل (+${h}س).`); } }
+    async function toggleAllAssignmentsHidden(hide) { const u = {}; Object.keys(state.assignments || {}).forEach(k => { u[`portal/assignments/${k}/hidden`] = Boolean(hide); }); if (Object.keys(u).length) { await db.ref().update(u); alert(hide ? "🙈 تم إخفاء الكل." : "👁️ تم إظهار الكل."); } }
+    function addAssignment() { const title = document.getElementById("newAssignmentTitle").value.trim(), dl = document.getElementById("newAssignmentDeadline").value; if (!title) return; db.ref("portal/assignments").push({ title, createdAt: Date.now(), deadline: dl ? new Date(dl).getTime() : 0, allowLateUpload: true, forceClosed: false, hidden: false }); document.getElementById("newAssignmentTitle").value = ""; }
+    function renderManageLists() { document.getElementById("assignmentsManageList").innerHTML = Object.entries(state.assignments).map(([k, a]) => `<li class="p-3 rounded-xl border bg-slate-50 flex justify-between items-center gap-2"><div><div class="font-bold">${a.title}</div><div class="text-[11px] text-slate-500">${a.deadline ? "آخر موعد يوم السبت: " + new Date(Number(a.deadline)).toLocaleString("ar-SA") : "بدون موعد"}</div></div><div class="flex gap-1.5 flex-wrap"><button onclick="setAssignmentOpenState('${k}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-xs font-bold">فتح</button><button onclick="setAssignmentClosedState('${k}')" class="px-2 py-1 rounded bg-rose-700 text-white text-xs font-bold">غلق</button><button onclick="db.ref('portal/assignments/${k}/hidden').set(${!(a.hidden === true)})" class="px-2 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold">${a.hidden ? "إظهار" : "إخفاء"}</button><button onclick="if(confirm('حذف؟'))db.ref('portal/assignments/${k}').remove()" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-xs font-bold">حذف</button></div></li>`).join(""); }
 
     function renderTracker() { const rows = Object.values(state.students).flatMap(m => Object.values(m || {})); document.getElementById("trackerTbody").innerHTML = rows.map(s => `<tr><td class="p-3 font-bold">${s.name}</td><td class="p-3">—</td><td class="p-3">مسجل</td><td class="p-3">—</td></tr>`).join(""); }
     function renderAssignmentsMatrix() { document.getElementById("matrixSummaryBadge").textContent = `التكليفات: ${Object.keys(state.assignments).length}`; }
