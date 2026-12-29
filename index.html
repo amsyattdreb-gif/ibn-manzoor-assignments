@@ -67,6 +67,10 @@
           <h2 class="text-base sm:text-xl font-extrabold text-emerald-900 leading-tight">دخول الطالب الآمن</h2>
           <p class="text-slate-500 text-[11px] sm:text-sm mt-0.5 leading-snug">أدخل رقم الهوية الوطنية، ورقم الجوال المسجل في منصة مدرستي مبتدئاً بـ 966.</p>
         </div>
+
+        <!-- Compact Portal Status Box on Login -->
+        <div id="loginUploadStatusBanner" class="rounded-xl border px-3 py-2 flex items-center gap-2.5 transition-colors"></div>
+
         <div id="externalDeadlineBarsGrid" class="space-y-1"></div>
         <div class="space-y-1.5">
           <div>
@@ -88,6 +92,9 @@
       </div>
 
       <div id="studentWorkspace" class="hidden space-y-4 min-w-0">
+        <!-- Prominent Student Upload Status Rectangle -->
+        <div id="studentUploadStatusBox" class="rounded-2xl border-2 px-4 py-3.5 sm:px-5 sm:py-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors"></div>
+
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div>
@@ -101,7 +108,6 @@
             <span class="text-[11px] text-slate-500">الملاحظة تُرفع مع الملف نفسه دون تكرار</span>
           </div>
         </div>
-
         <div id="studentAssignmentsCardsGrid" class="grid lg:grid-cols-2 gap-3.5 min-w-0"></div>
 
         <div class="rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-amber-950 space-y-1.5 shadow-sm">
@@ -185,7 +191,7 @@
         </div>
       </div>
 
-      <!-- Full Tabs Bar -->
+      <!-- Tabs -->
       <div class="flex flex-wrap gap-2 no-print">
         <button onclick="switchTeacherTab('tracker')" id="tabBtn-tracker" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white">إحصائيات الإنجاز والتأخر</button>
         <button onclick="switchTeacherTab('matrix')" id="tabBtn-matrix" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border">مصفوفة الطلاب والتكليفات</button>
@@ -202,16 +208,13 @@
             <select id="trackerSection" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
             <select id="trackerAssignment" onchange="syncQuickFromTracker();renderTracker();" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50"></select>
             <select id="trackerStatus" onchange="renderTracker()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50">
-              <option value="all">الكل</option>
-              <option value="done">المنجزون</option>
-              <option value="rejected">المرفوضون</option>
-              <option value="late">لم يسلّموا</option>
+              <option value="all">الكل</option><option value="done">المنجزون</option><option value="rejected">المرفوضون</option><option value="late">لم يسلّموا</option>
             </select>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="copyLateReminderMessage()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold hover:bg-amber-700">📋 نسخ تذكير المتأخرين</button>
-            <button type="button" onclick="openWeeklyReportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-bold hover:bg-slate-900">📄 تقرير أسبوعي A4</button>
-            <button type="button" onclick="exportTrackerCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold hover:bg-emerald-900">📥 تصدير</button>
+            <button type="button" onclick="copyLateReminderMessage()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold">📋 نسخ تذكير المتأخرين</button>
+            <button type="button" onclick="openWeeklyReportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-bold">📄 تقرير أسبوعي A4</button>
+            <button type="button" onclick="exportTrackerCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold">📥 تصدير</button>
           </div>
         </div>
         <div id="sectionProgressCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -250,11 +253,11 @@
           </div>
           <div class="flex flex-wrap gap-2 items-center">
             <span id="dupCountBadge" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-extrabold">مجموعات مكررة: 0</span>
-            <button id="btnToggleDup" type="button" onclick="toggleDuplicatesOnly()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold">🔍 عرض المكررات فقط</button>
-            <button type="button" onclick="removeDuplicateSubmissionsKeepLatest()" class="px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold">🧹 حذف المكررات (إبقاء الأحدث)</button>
-            <button onclick="exportAllSectionsAssignmentsExcel(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold">📑 كشوف Excel</button>
-            <button onclick="exportCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">📥 تصدير CSV</button>
-            <button onclick="exportFullJSON(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs sm:text-sm font-bold">💾 JSON</button>
+            <button id="btnToggleDup" type="button" onclick="toggleDuplicatesOnly()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold">🔍 عرض المكررات فقط</button>
+            <button type="button" onclick="removeDuplicateSubmissionsKeepLatest()" class="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs sm:text-sm font-bold">🧹 حذف المكررات (إبقاء الأحدث)</button>
+            <button onclick="exportAllSectionsAssignmentsExcel(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold">📑 كشوف Excel</button>
+            <button onclick="exportCSV(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold">📥 CSV</button>
+            <button onclick="exportFullJSON(); markBackupDone();" class="px-3.5 py-2 rounded-xl bg-emerald-900 text-white text-xs sm:text-sm font-bold">💾 JSON</button>
           </div>
         </div>
         <div class="flex flex-wrap gap-3 text-[11px] font-bold bg-slate-50 px-3 py-2 rounded-xl border no-print">
@@ -341,6 +344,8 @@
   <div id="weeklyReportModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-2xl space-y-4"><div id="weeklyReportContent"></div><button type="button" onclick="document.getElementById('weeklyReportModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button></div></div>
   <div id="whatsappLoginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-3"><p id="waStudentMeta" class="text-xs font-bold text-slate-500"></p><div id="waPhoneWrap"><input id="waPhoneInput" type="text" placeholder="9665xxxxxxxx" class="w-full rounded-xl border px-3 py-2 text-sm text-left" dir="ltr" /></div><textarea id="waMessageText" rows="6" class="w-full rounded-xl border p-3 text-sm bg-slate-50"></textarea><div class="flex gap-2"><button type="button" onclick="copyWhatsAppMessage()" class="flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">نسخ</button><button type="button" onclick="openWhatsAppDirect()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">واتساب</button><button type="button" onclick="closeWhatsAppLoginModal()" class="px-3 py-2 rounded-xl bg-slate-200 text-xs font-bold">إغلاق</button></div></div></div>
 
+  <footer class="text-center text-[10px] sm:text-[11px] text-slate-500 py-2 no-print px-3">منصة إدارة الواجبات والبحوث • ثانوية ابن منظور بجدة • جميع الحقوق محفوظة © 2026</footer>
+
   <script>
     const firebaseConfig = { apiKey: "AIzaSyDB714uqdnThUd7xqL6fzEn8vD3x6oWFqw", authDomain: "ibn-manzoor-assignments.firebaseapp.com", databaseURL: "https://ibn-manzoor-assignments-default-rtdb.firebaseio.com", projectId: "ibn-manzoor-assignments", storageBucket: "ibn-manzoor-assignments.firebasestorage.app", messagingSenderId: "467423672935", appId: "1:467423672935:web:522487fa0a3a6b3f0bb2c2" };
     const DEFAULT_DRIVE_URL = "https://script.google.com/macros/s/AKfycbz05sFm5OxX9NxB2YHHBeTn_0PmbvwUq1LnnPsOLEE4ixE-LUc5_txr9aH33L2EvfNl/exec";
@@ -374,6 +379,57 @@
       const now = Date.now(), dl = Number(item.deadline), created = Number(item.createdAt || (dl - 7 * 86400000)), rem = dl - now;
       const ratio = rem <= 0 ? 0 : Math.min(1, Math.max(0, rem / Math.max(dl - created, 3600000)));
       return { hasDeadline: true, pct: Math.round(ratio * 100), ratio, remainingText: rem <= 0 ? "انتهى وقت التسليم" : formatRemaining(rem), dateText: "آخر موعد يوم السبت: " + new Date(dl).toLocaleString("ar-SA") };
+    }
+
+    function computePortalUploadAvailability() {
+      const visible = Object.entries(state.assignments || {}).filter(([, a]) => !a.hidden);
+      if (!visible.length) {
+        return { state: "closed", title: "انتهى الوقت — توقف إرسال التكليفات", desc: "لا توجد تكليفات مفتوحة للرفع حالياً." };
+      }
+      const openCount = visible.filter(([, a]) => !isUploadBlockedByDeadline(a)).length;
+      if (openCount > 0) {
+        return {
+          state: "open",
+          title: "رفع التكليفات متاح الآن",
+          desc: `يوجد ${openCount} من ${visible.length} تكليف متاح لاستقبال الملفات.`
+        };
+      }
+      return {
+        state: "closed",
+        title: "انتهى الوقت — توقف إرسال التكليفات",
+        desc: "تم إغلاق جميع التكليفات الظاهرة؛ يرجى مراجعة المعلم أو التسليم حضورياً."
+      };
+    }
+
+    function renderUploadStatusRectangles() {
+      const info = computePortalUploadAvailability();
+      const isOpen = info.state === "open";
+      const box = document.getElementById("studentUploadStatusBox");
+      if (box) {
+        box.className = `rounded-2xl border-2 px-4 py-3.5 sm:px-5 sm:py-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors ${isOpen ? "bg-emerald-50 border-emerald-500 text-emerald-950" : "bg-rose-50 border-rose-500 text-rose-950"}`;
+        box.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl shadow-sm ${isOpen ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">${isOpen ? "📤" : "⛔"}</div>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-extrabold">${info.title}</div>
+              <div class="text-xs opacity-90">${info.desc}</div>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 self-start sm:self-center ${isOpen ? "bg-emerald-700 text-white" : "bg-rose-700 text-white"}">${isOpen ? "✅ متاح للرفع" : "🛑 متوقف"}</span>
+        `;
+      }
+
+      const loginBanner = document.getElementById("loginUploadStatusBanner");
+      if (loginBanner) {
+        loginBanner.className = `rounded-xl border px-3 py-2 flex items-center justify-between gap-2 transition-colors ${isOpen ? "bg-emerald-50 border-emerald-400 text-emerald-950" : "bg-rose-50 border-rose-400 text-rose-950"}`;
+        loginBanner.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base shrink-0">${isOpen ? "✅" : "⛔"}</span>
+            <span class="text-xs font-extrabold truncate">${info.title}</span>
+          </div>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md shrink-0 ${isOpen ? "bg-emerald-700 text-white" : "bg-rose-700 text-white"}">${isOpen ? "متاح" : "متوقف"}</span>
+        `;
+      }
     }
 
     function computeDuplicateGroups() {
@@ -456,7 +512,7 @@
     });
 
     function refreshAllUI() {
-      populateSelects(); populateCtrlSectionSelect(); renderExternalDeadlineBars(); syncQuickTimePanel();
+      populateSelects(); populateCtrlSectionSelect(); renderUploadStatusRectangles(); renderExternalDeadlineBars(); syncQuickTimePanel();
       renderSubmissionsTable(); renderTracker(); renderAssignmentsMatrix(); renderCurrentStudentsList(); renderManageLists(); checkBackupReminder();
       document.getElementById("statStudents").textContent = Object.values(state.students).reduce((a, m) => a + Object.keys(m || {}).length, 0);
       document.getElementById("statPending").textContent = Object.values(state.submissions).filter(s => getSubmissionStatus(s) === "pending").length;
@@ -505,7 +561,7 @@
       }).join("");
     }
 
-    function switchView(v) { document.getElementById("studentView").classList.toggle("hidden", v !== "student"); document.getElementById("teacherView").classList.toggle("hidden", v === "student"); if (v !== "student") { isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); } }
+    function switchView(v) { document.getElementById("studentView").classList.toggle("hidden", v !== "student"); document.getElementById("teacherView").classList.toggle("hidden", v === "student"); if (v !== "student") { isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); } renderUploadStatusRectangles(); }
     function openTeacherLogin() { document.getElementById("pinAttempt").value = ""; document.getElementById("pinError").classList.add("hidden"); document.getElementById("loginModal").classList.remove("hidden"); }
     function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
     function verifyTeacherPin() { if (document.getElementById("pinAttempt").value.trim() === (state.settings.adminPin || "1234")) { closeLoginModal(); switchView("teacher"); } else document.getElementById("pinError").classList.remove("hidden"); }
@@ -522,9 +578,9 @@
       activeStudent = found; isPreviewMode = false; studentFilter = "all";
       document.getElementById("previewModeBanner").classList.add("hidden"); document.getElementById("studentLoginCard").classList.add("hidden"); document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = found.name; document.getElementById("stuWelcomeSection").textContent = state.sections[found.sectionId] || found.sectionId;
-      renderStudentCardsWorkspace();
+      renderUploadStatusRectangles(); renderStudentCardsWorkspace();
     }
-    function logoutStudent() { activeStudent = null; isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); document.getElementById("studentWorkspace").classList.add("hidden"); document.getElementById("studentLoginCard").classList.remove("hidden"); }
+    function logoutStudent() { activeStudent = null; isPreviewMode = false; document.getElementById("previewModeBanner").classList.add("hidden"); document.getElementById("studentWorkspace").classList.add("hidden"); document.getElementById("studentLoginCard").classList.remove("hidden"); renderUploadStatusRectangles(); }
 
     function openStudentPreviewMode() {
       const opts = []; Object.entries(state.students).forEach(([s, m]) => Object.entries(m || {}).forEach(([id, st]) => opts.push({ id, sectionId: s, name: st.name, nationalId: "preview" })));
@@ -532,13 +588,14 @@
       activeStudent = opts[0] || { id: "preview", sectionId: "sec1", name: "طالب تجريبي", nationalId: "preview" }; isPreviewMode = true;
       document.getElementById("previewModeBanner").classList.remove("hidden"); switchView("student"); document.getElementById("studentLoginCard").classList.add("hidden"); document.getElementById("studentWorkspace").classList.remove("hidden");
       document.getElementById("stuWelcomeName").textContent = activeStudent.name; document.getElementById("stuWelcomeSection").textContent = state.sections[activeStudent.sectionId] || "";
-      renderStudentCardsWorkspace();
+      renderUploadStatusRectangles(); renderStudentCardsWorkspace();
     }
     function changePreviewStudent(i) { const opts = []; Object.entries(state.students).forEach(([s, m]) => Object.entries(m || {}).forEach(([id, st]) => opts.push({ id, sectionId: s, name: st.name, nationalId: "preview" }))); if (opts[Number(i)]) { activeStudent = opts[Number(i)]; document.getElementById("stuWelcomeName").textContent = activeStudent.name; renderStudentCardsWorkspace(); } }
     function exitStudentPreviewMode() { isPreviewMode = false; activeStudent = null; document.getElementById("previewModeBanner").classList.add("hidden"); switchView("teacher"); }
 
     function renderStudentCardsWorkspace() {
       if (!activeStudent) return;
+      renderUploadStatusRectangles();
       const entries = Object.entries(state.assignments).filter(([, a]) => !a.hidden);
       let missing = 0, rejected = 0, accepted = 0;
       const enriched = entries.map(([id, item]) => {
@@ -558,7 +615,7 @@
           <div ${blocked ? "" : `onclick="document.getElementById('f_${id}').click()"`} class="border-2 border-dashed rounded-xl p-3 text-center ${blocked ? "opacity-50 pointer-events-none bg-slate-100" : "border-emerald-300 bg-emerald-50/40 cursor-pointer"}"><div class="text-xs font-bold text-emerald-900">☁️ اختر ملف التكليف</div><input id="f_${id}" type="file" ${blocked ? "disabled" : ""} class="hidden" onchange="onCardFilePicked('${id}',this.files[0])" /><div id="badge_${id}" class="${picked ? "" : "hidden"} mt-1 text-xs font-bold">${picked ? `📎 ${picked.name}` : ""}</div></div>
           <input id="note_${id}" type="text" ${blocked ? "disabled" : ""} oninput="cardNoteDrafts['${id}']=this.value" value="${cardNoteDrafts[id] || ""}" placeholder="ملاحظة للمعلم تُرفع مع الملف نفسه (اختياري)..." class="w-full rounded-xl border px-3 py-2 text-xs sm:text-sm" />
           ${fb ? `<div class="rounded-xl p-2.5 text-xs font-bold ${fb.ok ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-rose-50 text-rose-800 border border-rose-200"}">${fb.msg}</div>` : ""}
-          <button type="button" ${blocked ? "disabled" : ""} onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl text-xs sm:text-sm font-bold ${blocked ? "bg-slate-300 text-slate-600 opacity-55" : "bg-emerald-700 text-white"}">${blocked ? "⛔ مغلق للتسليم" : "🚀 رفع الملف والملاحظة"}</button>
+          <button type="button" ${blocked ? "disabled" : ""} onclick="uploadCardSubmission('${id}')" class="w-full py-2 rounded-xl text-xs sm:text-sm font-bold ${blocked ? "bg-slate-300 text-slate-600 opacity-55" : "bg-emerald-700 text-white"}">${blocked ? "⛔ انتهى الوقت — توقف إرسال التكليفات" : "🚀 رفع الملف والملاحظة"}</button>
           <div class="space-y-1 max-h-36 overflow-y-auto">${list.map(s => `<div class="p-2 rounded-xl border bg-slate-50 text-xs flex justify-between gap-2"><span>v${s.version || 1}: ${s.fileName}${s.note ? ` — 💬 ${s.note}` : ""}</span><span class="shrink-0">${getSubmissionStatus(s) === "rejected" ? "❌ مرفوض" : "مقبول"}</span></div>`).join("")}</div>
         </div>`;
       }).join("") : `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-slate-400 border">لا توجد تكليفات.</div>`;
@@ -571,7 +628,7 @@
       if (!activeStudent) return;
       if (isPreviewMode) { cardFeedback[asnId] = { ok: true, msg: "👁️ معاينة فقط." }; return renderStudentCardsWorkspace(); }
       const item = state.assignments[asnId];
-      if (isUploadBlockedByDeadline(item)) { cardFeedback[asnId] = { ok: false, msg: "التسليم مغلق." }; return renderStudentCardsWorkspace(); }
+      if (isUploadBlockedByDeadline(item)) { cardFeedback[asnId] = { ok: false, msg: "⛔ انتهى الوقت — توقف إرسال التكليفات." }; return renderStudentCardsWorkspace(); }
       const file = cardFiles[asnId], note = (document.getElementById(`note_${asnId}`)?.value || "").trim();
       if (!file) { cardFeedback[asnId] = { ok: false, msg: "يرجى اختيار ملف أولاً." }; return renderStudentCardsWorkspace(); }
 
@@ -663,6 +720,7 @@
       document.getElementById("adminDeadlineRemaining").textContent = m.remainingText;
       document.getElementById("adminDeadlineDate").textContent = m.dateText;
       syncCtrlScopeInfo();
+      renderUploadStatusRectangles();
     }
     function syncQuickFromTracker() { const tr = document.getElementById("trackerAssignment"), q = document.getElementById("quickDeadlineAssignmentSelect"); if (tr?.value && q && [...q.options].some(o => o.value === tr.value)) { q.value = tr.value; syncQuickTimePanel(); } }
     function applyQuickDeadlineInput() { setAssignmentDeadline(document.getElementById("quickDeadlineAssignmentSelect")?.value, document.getElementById("quickDeadlineInput")?.value); }
